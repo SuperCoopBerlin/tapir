@@ -1208,11 +1208,11 @@ class UserCapability(models.Model):
     def get_display(self) -> str:
         name = self.capability.get_current_translation().name
 
-        if self.get_status() != CapabilityStatus.ACTIVE:
-            return f"❌ {name}"
-
         if self.get_status() == CapabilityStatus.EXPIRES_SOON:
             return f"⚠️ {name}"
+
+        if self.get_status() != CapabilityStatus.ACTIVE:
+            return f"❌ {name}"
 
         return name
 
