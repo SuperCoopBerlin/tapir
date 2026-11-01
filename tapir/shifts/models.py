@@ -1111,6 +1111,14 @@ class CapabilityStatus(models.TextChoices):
     NOT_STARTED = "not_started", _("Not started")
 
 
+status_classes = {
+    CapabilityStatus.ACTIVE: "bg-success",
+    CapabilityStatus.EXPIRES_SOON: "bg-warning",
+    CapabilityStatus.EXPIRED: "bg-danger",
+    CapabilityStatus.NOT_STARTED: "bg-warning",
+}
+
+
 class UserCapability(models.Model):
     shift_user_data = models.ForeignKey(
         ShiftUserData, on_delete=models.CASCADE, related_name="capability_assignments"
@@ -1168,12 +1176,6 @@ class UserCapability(models.Model):
         return CapabilityStatus(self.get_status()).label
 
     def get_badge_class(self) -> str:
-        status_classes = {
-            CapabilityStatus.ACTIVE: "bg-success",
-            CapabilityStatus.EXPIRES_SOON: "bg-warning",
-            CapabilityStatus.EXPIRED: "bg-danger",
-            CapabilityStatus.NOT_STARTED: "bg-warning",
-        }
         return status_classes[self.get_status()]
 
     def get_effective_end_date(self) -> datetime.date | None:
@@ -1262,12 +1264,6 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
         return CapabilityStatus(self.get_status()).label
 
     def get_badge_class(self) -> str:
-        status_classes = {
-            CapabilityStatus.ACTIVE: "bg-success",
-            CapabilityStatus.EXPIRES_SOON: "bg-warning",
-            CapabilityStatus.EXPIRED: "bg-danger",
-            CapabilityStatus.NOT_STARTED: "bg-warning",
-        }
         return status_classes[self.get_status()]
 
 
