@@ -1,0 +1,196 @@
+import datetime
+
+from tapir.accounts.tests.factories.factories import TapirUserFactory
+from tapir.shifts.models import CapabilityStatus
+from tapir.shifts.tests.factories import (
+    CapabilityFactory,
+    CapabilityTranslationFactory,
+    UserCapabilityFactory,
+    UserCapabilityValidityPeriodFactory,
+)
+from tapir.utils.tests_utils import TapirFactoryTestBase, mock_timezone_now
+
+
+class TestUserCapabilityGetStatus(TapirFactoryTestBase):
+    NOW = datetime.datetime(year=2024, month=6, day=15)
+
+    def setUp(self) -> None:
+        mock_timezone_now(self, self.NOW)
+
+    def test_getStatus_activeValidityPeriod_returnsActive(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+        user = TapirUserFactory()
+        user_capability = UserCapabilityFactory(
+            shift_user_data=user.shift_user_data, capability=capability
+        )
+
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+
+    def test_getStatus_noValidityPeriod_returnsExpired(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+
+        self.assertEqual(CapabilityStatus.EXPIRED, user_capability.get_status())
+
+    def test_getStatus_futureValidityPeriod_returnsNotStarted(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=9, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.NOT_STARTED, user_capability.get_status())
+
+    def test_getStatus_noValidityPeriodAndCapabilityCannotExpire_returnsActive(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=False
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+
+    def test_getStatus_expiresSoon_returnsExpiresSoon(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=7, day=13),
+        )
+
+        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+
+    def test_getStatus_expiresVeryShortly_returnsExpiresSoon(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=6, day=18),
+        )
+
+        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+
+    def test_getStatus_expiresAfter8Weeks_returnsActive(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=8, day=11),
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+
+    def test_getStatus_multipleValidityPeriodsAndCurrentIsActive_returnsActive(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        # expired
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2023, month=1, day=1),
+            end_date=datetime.date(year=2024, month=1, day=1),
+        )
+        # current
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=6, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+        # future
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2025, month=1, day=1),
+            end_date=datetime.date(year=2025, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+
+    def test_getStatus_expiredAndFutureValidityPeriods_returnsNotStarted(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        # expired
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2023, month=1, day=1),
+            end_date=datetime.date(year=2024, month=1, day=1),
+        )
+        # future
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=9, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.NOT_STARTED, user_capability.get_status())
+
+    def test_getStatus_boundaryCaseExactlyExpiring_returnsExpiresSoon(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=self.NOW,
+        )
+
+        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+
+    def test_getStatus_boundaryCaseStartingToday_returnsActive(self):
+        capability = CapabilityFactory.create()
+        CapabilityTranslationFactory.create(
+            capability=capability, language="de", expiring=True
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=6, day=15),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
