@@ -12,8 +12,11 @@ from tapir.shifts.models import (
     ShiftSlot,
     ShiftSlotTemplate,
     ShiftTemplate,
+    ShiftUserData,
     ShiftWatch,
     StaffingStatusChoices,
+    UserCapability,
+    UserCapabilityValidity,
 )
 
 
@@ -128,6 +131,15 @@ class CapabilityTranslationFactory(
 
     name = factory.Faker("sentence")
     description = factory.Faker("bs")
+    language = "de"
+    can_expire = False
+    default_validity = None
+
+    class Params:
+        expiring = factory.Trait(
+            can_expire=True,
+            default_validity=factory.Faker("pyint", min_value=1, max_value=36),
+        )
 
 
 class CapabilityFactory(factory.django.DjangoModelFactory[Capability]):
@@ -144,3 +156,30 @@ class CapabilityFactory(factory.django.DjangoModelFactory[Capability]):
         for language in languages:
             CapabilityTranslationFactory.create(capability=self, language=language)
         self.save()
+
+
+class ShiftUserDataFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = ShiftUserData
+        django_get_or_create = ("user",)
+
+    user = factory.SubFactory(TapirUserFactory)
+    shift_partner = None
+    is_frozen = False
+
+
+class UserCapabilityFactory(factory.django.DjangoModelFactory[UserCapability]):
+    class Meta:
+        model = UserCapability
+
+    shift_user_data = factory.SubFactory(ShiftUserDataFactory)
+    capability = factory.SubFactory(CapabilityFactory)
+
+
+class UserCapabilityValidityPeriodFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = UserCapabilityValidity
+
+    user_capability = factory.SubFactory(UserCapabilityFactory)
+    start_date = factory.Faker("date_object")
+    end_date = None
