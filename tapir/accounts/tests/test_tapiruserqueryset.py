@@ -1,4 +1,3 @@
-from django.test import TestCase
 from django.utils import timezone
 
 from tapir.accounts.models import TapirUser
@@ -9,10 +8,11 @@ from tapir.shifts.tests.factories import (
     ShiftFactory,
     ShiftTemplateFactory,
 )
+from tapir.utils.tests_utils import TapirFactoryTestBase
 
 
-class TestRegisteredToABCDShiftSlotWithCapability(TestCase):
-    def test_user_registered_to_shift_slot_with_capability(self):
+class TestRegisteredToABCDShiftSlotWithCapability(TapirFactoryTestBase):
+    def test_registeredToABCDShiftSlotWithCapability_isRegistered_inQuerySet(self):
         user = TapirUserFactory.create()
         capability = CapabilityFactory.create()
 
@@ -33,7 +33,9 @@ class TestRegisteredToABCDShiftSlotWithCapability(TestCase):
 
         self.assertIn(user, result)
 
-    def test_user_not_registered_to_shift_slot_with_capability(self):
+    def test_registeredToABCDShiftSlotWithCapability_isNotRegistered_notInQuerySet(
+        self,
+    ):
         user = TapirUserFactory.create()
         capability = CapabilityFactory.create()
         other_capability = CapabilityFactory.create()
@@ -54,7 +56,7 @@ class TestRegisteredToABCDShiftSlotWithCapability(TestCase):
 
         self.assertNotIn(user, result)
 
-    def test_user_registered_to_shift_with_capability(self):
+    def test_registeredToShiftSlotWithCapability_isRegistered_inQuerySet(self):
         user = TapirUserFactory.create()
         capability = CapabilityFactory.create()
 
@@ -72,7 +74,7 @@ class TestRegisteredToABCDShiftSlotWithCapability(TestCase):
 
         self.assertIn(user, result)
 
-    def test_user_not_registered_to_shift_with_capability(self):
+    def test_registeredToShiftSlotWithCapability_isNotRegistered_notInQuerySet(self):
         user = TapirUserFactory.create()
         capability = CapabilityFactory.create()
         other_capability = CapabilityFactory.create()
