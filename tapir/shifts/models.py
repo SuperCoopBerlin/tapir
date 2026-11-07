@@ -1188,7 +1188,11 @@ class UserCapability(models.Model):
     def get_effective_end_date(self) -> datetime.date | None:
         """
         Returns the effective end date of this User-capability.
-        Returns None if there is a consecutive validity period without gap.
+
+        If a later validity period exists (with or without a gap in between),
+        the end date of the next validity period is returned. Otherwise the
+        end date of the current validity period is returned.
+        Returns None if there is no current validity period or it has no end date.
         """
         current = self.get_current_validity_period()
         if current is None:
@@ -1197,10 +1201,11 @@ class UserCapability(models.Model):
         if current.end_date is None:
             return None
 
-        # check if following validity without gap exists
-        next_validity = self.validity_periods.filter(
-            start_date=current.end_date + timedelta(days=1)
-        ).first()
+        next_validity = (
+            self.validity_periods.filter(start_date__gt=current.end_date)
+            .order_by("start_date")
+            .first()
+        )
         if next_validity is not None:
             return next_validity.end_date
 

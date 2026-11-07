@@ -68,21 +68,21 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
 
-    def test_getStatus_expiresSoon_returnsExpiresSoon(self):
+    def test_getStatus_ValidityPeriodJustStarted_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
-        CapabilityTranslationFactory.create(
-            capability=capability,
-            language="de",
+        CapabilityTranslationFactory.create(capability=capability, language="de")
+        user = TapirUserFactory()
+        user_capability = UserCapabilityFactory(
+            shift_user_data=user.shift_user_data, capability=capability
         )
 
-        user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityPeriodFactory.create(
             user_capability=user_capability,
-            start_date=datetime.date(year=2024, month=1, day=1),
-            end_date=datetime.date(year=2024, month=7, day=13),
+            start_date=self.NOW,
+            end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
 
     def test_getStatus_expiresVeryShortly_returnsExpiresSoon(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -140,6 +140,29 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         UserCapabilityValidityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(year=2025, month=1, day=1),
+            end_date=datetime.date(year=2025, month=12, day=31),
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+
+    def test_getStatus_multipleValidityPeriodsWithGap_returnsActive(self):
+        capability = CapabilityFactory.create(expiring=True)
+        CapabilityTranslationFactory.create(
+            capability=capability,
+            language="de",
+        )
+
+        user_capability = UserCapabilityFactory.create(capability=capability)
+        # current
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2024, month=6, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+        # future
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(year=2025, month=3, day=15),
             end_date=datetime.date(year=2025, month=12, day=31),
         )
 
