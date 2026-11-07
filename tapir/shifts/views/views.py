@@ -909,40 +909,38 @@ class UserCapabilityValidityCreateView(
     form_class = UserCapabilityValidityForm
     permission_required = PERMISSION_SHIFTS_MANAGE
 
+    def get_initial(self):
+        initial = super().get_initial()
+        initial["user_capability"] = self.kwargs["pk"]
+        return initial
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        shift_user_data = get_object_or_404(
-            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
-        )
+        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
 
-        context["title"] = _("Add Validity Period")
         context["page_title"] = _("Add validity period for: %(name)s") % {
             "name": UserUtils.build_display_name(
-                shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
+                user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
             )
         }
         context["card_title"] = _("Add validity period for: %(name)s") % {
             "name": UserUtils.build_display_name(
-                shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
+                user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
             )
         }
         return context
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        shift_user_data = get_object_or_404(
-            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
-        )
-        kwargs["target_user"] = shift_user_data.user
+        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
+        kwargs["target_user"] = user_capability.shift_user_data.user
         return kwargs
 
     def get_success_url(self):
-        shift_user_data = get_object_or_404(
-            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
-        )
+        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
         return (
             reverse("shifts:usercapabilityvalidity_list")
-            + f"?shift_user_data_id={shift_user_data.id}"
+            + f"?shift_user_data_id={user_capability.shift_user_data.id}"
         )
 
 

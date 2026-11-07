@@ -261,12 +261,12 @@ urlpatterns = [
         name="usercapabilityvalidity_list",
     ),
     path(
-        "capabilities/validities/<int:shift_user_data_pk>/add/",
+        "user_capability/<int:pk>/create_validity_period/",
         views.UserCapabilityValidityCreateView.as_view(),
         name="usercapabilityvalidity_create",
     ),
     path(
-        "capabilities/validities/<int:pk>/delete/",
+        "user_capability/validity_period/<int:pk>/delete",
         views.UserCapabilityValidityDeleteView.as_view(),
         name="usercapabilityvalidity_delete",
     ),
