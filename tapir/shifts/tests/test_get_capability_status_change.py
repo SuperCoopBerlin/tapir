@@ -3,6 +3,7 @@ import pytest
 from tapir.shifts.services.shift_watch_creation_service import ShiftWatchCreator
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
+    CapabilityTranslationFactory,
     ShiftFactory,
     ShiftSlotFactory,
 )
@@ -13,12 +14,12 @@ def set_up_slots(db):
     shift = ShiftFactory.create(nb_slots=0)
 
     coordinator_capability = CapabilityFactory.create()
-    coordinator_capability.capabilitytranslation_set.create(
-        name="SHIFT_COORDINATOR", language="en"
+    CapabilityTranslationFactory.create(
+        capability=coordinator_capability, name="SHIFT_COORDINATOR_A", language="en"
     )
     cheese_capability = CapabilityFactory.create()
-    cheese_capability.capabilitytranslation_set.create(
-        name="HANDLING_CHEESE", language="en"
+    CapabilityTranslationFactory.create(
+        capability=cheese_capability, name="HANDLING_CHEESE_A", language="en"
     )
 
     slot_1 = ShiftSlotFactory.create(id=1, shift=shift)
@@ -46,22 +47,22 @@ def set_up_slots(db):
             [1, 2],
             [2],
             ["coordinator_cap"],
-            ["Member with capability added: SHIFT_COORDINATOR"],
+            ["Member with capability added: SHIFT_COORDINATOR_A"],
         ),
         (
             [2],
             [1, 2],
             ["coordinator_cap"],
-            ["Member with capability unregistered: SHIFT_COORDINATOR"],
+            ["Member with capability unregistered: SHIFT_COORDINATOR_A"],
         ),
         ([1, 2], [1, 2], ["coordinator_cap"], []),
-        ([3], [2], ["cheese_cap"], ["Member with capability added: HANDLING_CHEESE"]),
+        ([3], [2], ["cheese_cap"], ["Member with capability added: HANDLING_CHEESE_A"]),
         ([3], [2], ["coordinator_cap"], []),
         (
             [2],
             [3],
             ["cheese_cap"],
-            ["Member with capability unregistered: HANDLING_CHEESE"],
+            ["Member with capability unregistered: HANDLING_CHEESE_A"],
         ),
     ],
 )

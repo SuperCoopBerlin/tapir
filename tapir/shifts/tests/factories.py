@@ -150,13 +150,10 @@ class CapabilityFactory(factory.django.DjangoModelFactory[Capability]):
 
     @factory.post_generation
     def translations(self: Capability, create, languages, **kwargs):
-        if not create:
+        if not create or not languages:
             return
-        if languages is None:
-            languages = ["en"]
         for language in languages:
             CapabilityTranslationFactory.create(capability=self, language=language)
-        self.save()
 
 
 class ShiftUserDataFactory(factory.django.DjangoModelFactory):
