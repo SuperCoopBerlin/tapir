@@ -911,7 +911,9 @@ class UserCapabilityValidityCreateView(
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        shift_user_data = get_object_or_404(ShiftUserData, pk=self.kwargs["pk"])
+        shift_user_data = get_object_or_404(
+            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
+        )
 
         context["title"] = _("Add Validity Period")
         context["page_title"] = _("Add validity period for: %(name)s") % {
@@ -928,12 +930,16 @@ class UserCapabilityValidityCreateView(
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        shift_user_data = get_object_or_404(ShiftUserData, pk=self.kwargs["pk"])
+        shift_user_data = get_object_or_404(
+            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
+        )
         kwargs["target_user"] = shift_user_data.user
         return kwargs
 
     def get_success_url(self):
-        shift_user_data = get_object_or_404(ShiftUserData, pk=self.kwargs["pk"])
+        shift_user_data = get_object_or_404(
+            ShiftUserData, pk=self.kwargs["shift_user_data_pk"]
+        )
         return (
             reverse("shifts:usercapabilityvalidity_list")
             + f"?shift_user_data_id={shift_user_data.id}"
