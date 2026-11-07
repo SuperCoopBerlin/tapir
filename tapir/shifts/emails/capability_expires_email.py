@@ -1,6 +1,5 @@
 from django.utils.translation import gettext_lazy as _
 
-from tapir.coop.config import URL_MEMBER_MANUAL
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
 from tapir.shifts.models import UserCapability
@@ -37,7 +36,7 @@ class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
         return {
             "capability": self.usercapability.capability,
             "end_date": self.usercapability.get_effective_end_date(),
-            "url_member_manual": URL_MEMBER_MANUAL,
+            "url_member_manual": "https://wiki.supercoop.de/wiki/Qualification",
         }
 
     @classmethod
