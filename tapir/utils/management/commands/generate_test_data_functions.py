@@ -36,6 +36,7 @@ from tapir.settings import (
     REG_PERSON_BASE_DN,
 )
 from tapir.shifts.models import (
+    Capability,
     CapabilityTranslation,
     CreateShiftAttendanceTemplateLogEntry,
     Shift,
@@ -229,11 +230,20 @@ def generate_shift_user_datas(tapir_users):
         name="Teamleader"
     ).capability
     capability_cashier = CapabilityTranslation.objects.get(name="Cashier").capability
+    expiring_capability = Capability.objects.create()
+    CapabilityTranslation.objects.create(
+        capability=expiring_capability,
+        language="en",
+        name="Safety and Hygiene",
+        can_expire=True,
+        default_validity=24,
+    )
 
     today = timezone.now().date()
 
     shift_user_datas = ShiftUserData.objects.bulk_create(shift_user_datas)
     for shift_user_data in shift_user_datas:
+        shift_user_data.capabilities.add(expiring_capability)
         if random.randint(1, 7) == 1:
             shift_user_data.capabilities.add(capability_teamleader)
         if random.randint(1, 4) == 1:
@@ -427,9 +437,6 @@ def generate_test_shift_templates():
         name="Teamleader"
     ).capability
     capability_cashier = CapabilityTranslation.objects.get(name="Cashier").capability
-    capability_cashier.can_expire = True
-    capability_cashier.default_validity = 24
-    capability_cashier.save()
 
     slot_templates = []
     for shift_template in shift_templates:
