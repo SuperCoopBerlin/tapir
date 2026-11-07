@@ -12,6 +12,7 @@ from django.forms import (
     ModelMultipleChoiceField,
 )
 from django.forms.widgets import HiddenInput
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2MultipleWidget, Select2Widget
 
@@ -942,6 +943,8 @@ class UserCapabilityValidityForm(forms.ModelForm):
                 .distinct()
                 .select_related("capability")
             )
+        if not self.instance.pk and not self.initial.get("start_date"):
+            self.initial["start_date"] = timezone.localdate()
 
         self.fields["user_capability"].label_from_instance = (
             lambda obj: f"{obj.capability.get_current_translation().name}"
