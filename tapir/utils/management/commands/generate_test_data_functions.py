@@ -230,15 +230,27 @@ def generate_shift_user_datas(tapir_users):
         name="Teamleader"
     ).capability
     capability_cashier = CapabilityTranslation.objects.get(name="Cashier").capability
-    expiring_capability = Capability.objects.create(
-        can_expire=True, default_validity=24, show_only_when_not_active=True
-    )
-    CapabilityTranslation.objects.create(
-        capability=expiring_capability,
-        language="en",
-        name="Safety and Hygiene",
+
+    # because data of Capability is not reset to keep the capabilities from the migration, we check if this
+    # capability was already created in a previous run
+    translation = (
+        CapabilityTranslation.objects.filter(language="en", name="Safety and Hygiene")
+        .select_related("capability")
+        .first()
     )
 
+    if translation:
+        expiring_capability = translation.capability
+    else:
+        expiring_capability = Capability.objects.create(
+            can_expire=True, default_validity=24, show_only_when_not_active=True
+        )
+        CapabilityTranslation.objects.create(
+            capability=expiring_capability,
+            language="en",
+            name="Safety and Hygiene",
+        )
+    print(Capability.objects.filter(can_expire=True).count())
     today = timezone.now().date()
 
     shift_user_datas = ShiftUserData.objects.bulk_create(shift_user_datas)
