@@ -12,7 +12,6 @@ from django.forms import (
     ModelMultipleChoiceField,
 )
 from django.forms.widgets import HiddenInput
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2MultipleWidget, Select2Widget
 
@@ -39,7 +38,6 @@ from tapir.shifts.models import (
     ShiftUserData,
     ShiftWatch,
     TeamleaderPageContent,
-    UserCapability,
     UserCapabilityValidity,
     get_staffingstatus_choices,
     get_staffingstatus_defaults,
@@ -907,12 +905,25 @@ class TeamleaderPageForm(forms.Form):
             self.fields["draft_content"].initial = draft_content.content
 
 
-class UserCapabilityValidityForm(forms.ModelForm):
+class UserChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return obj.get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)
 
-    user_capability = forms.ModelChoiceField(
-        queryset=UserCapability.objects.none(),
-        label=_("Capability Assignment"),
-        help_text=_("Select an already assigned capability"),
+
+class CapabilityChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        translation = obj.get_current_translation()
+        return translation.name if translation else f"Capability #{obj.pk}"
+
+
+class UserCapabilityValidityForm(forms.ModelForm):
+    user = UserChoiceField(
+        queryset=TapirUser.objects.all(),
+        label=_("Member"),
+    )
+    capability = CapabilityChoiceField(
+        queryset=Capability.objects.prefetch_related("capabilitytranslation_set"),
+        label=_("Qualification"),
     )
     start_date = DateField(
         label=_("Start date"),
@@ -928,27 +939,19 @@ class UserCapabilityValidityForm(forms.ModelForm):
 
     class Meta:
         model = UserCapabilityValidity
-        fields = ["user_capability", "start_date", "end_date"]
+        fields = ["user", "capability", "start_date", "end_date"]
 
-    def __init__(self, *args, **kwargs):
-        self.target_user = kwargs.pop("target_user", None)
-        super().__init__(*args, **kwargs)
-
-        if self.target_user:
-            self.fields["user_capability"].queryset = (
-                UserCapability.objects.filter(
-                    shift_user_data__user=self.target_user,
-                    capability__can_expire=True,
+    def clean(self):
+        cleaned_data = super().clean()
+        user = cleaned_data.get("user")
+        if user:
+            try:
+                cleaned_data["shift_user_data"] = ShiftUserData.objects.get(user=user)
+            except ShiftUserData.DoesNotExist:
+                raise forms.ValidationError(
+                    _("Für diesen Benutzer existieren keine Shift-Benutzerdaten.")
                 )
-                .distinct()
-                .select_related("capability")
-            )
-        if not self.instance.pk and not self.initial.get("start_date"):
-            self.initial["start_date"] = timezone.localdate()
-
-        self.fields["user_capability"].label_from_instance = (
-            lambda obj: f"{obj.capability.get_current_translation().name}"
-        )
+        return cleaned_data
 
     def clean(self):
         cleaned_data = super().clean()

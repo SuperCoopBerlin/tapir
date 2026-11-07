@@ -260,10 +260,25 @@ urlpatterns = [
         views.UserCapabilityValidityListView.as_view(),
         name="usercapabilityvalidity_list",
     ),
+    # path(
+    #     "user_capability/<int:pk>/create_validity_period/",
+    #     views.UserCapabilityValidityCreateView.as_view(),
+    #     name="usercapabilityvalidity_create",
+    # ),
     path(
-        "user_capability/<int:pk>/create_validity_period/",
+        "validity/create/",
         views.UserCapabilityValidityCreateView.as_view(),
-        name="usercapabilityvalidity_create",
+        name="validity_create",
+    ),
+    path(
+        "validity/create/user/<int:user_pk>/",
+        views.UserCapabilityValidityCreateView.as_view(),
+        name="validity_create_user",
+    ),
+    path(
+        "validity/create/user/<int:user_pk>/capability/<int:capability_pk>/",
+        views.UserCapabilityValidityCreateView.as_view(),
+        name="validity_create_user_capability",
     ),
     path(
         "user_capability/validity_period/<int:pk>/delete",

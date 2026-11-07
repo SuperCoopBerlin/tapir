@@ -6,7 +6,7 @@
             {% translate "Validity periods" %}
         </a>
     {% else %}
-        <a href="{% url 'shifts:usercapabilityvalidity_create' record.id %}">
+        <a href="{% url 'shifts:validity_create_user_capability' record.shift_user_data.user.id record.capability.id %}">
             {% translate "Create validity period" %}
         </a>
     {% endif %}

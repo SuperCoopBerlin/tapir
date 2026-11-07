@@ -753,6 +753,7 @@ class UserCapabilityListView(
             shift_user_data = ShiftUserData.objects.get(pk=shift_user_data_id)
             context["shift_user_data"] = shift_user_data
             context["target_user"] = shift_user_data.user
+            context["user_capability"] = UserCapability.objects.filter()
 
             context["page_title"] = _("Capabilities of %(name)s") % {
                 "name": UserUtils.build_display_name(
@@ -911,30 +912,42 @@ class UserCapabilityValidityCreateView(
 
     def get_initial(self):
         initial = super().get_initial()
-        initial["user_capability"] = self.kwargs["pk"]
+        if "user_pk" in self.kwargs:
+            initial["user"] = self.kwargs["user_pk"]
+        if "capability_pk" in self.kwargs:
+            initial["capability"] = self.kwargs["capability_pk"]
         return initial
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
+    # def get_context_data(self, **kwargs):
+    #     context = super().get_context_data(**kwargs)
+    #     user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
+    #
+    #     context["page_title"] = _("Add validity period for: %(name)s") % {
+    #         "name": UserUtils.build_display_name(
+    #             user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
+    #         )
+    #     }
+    #     context["card_title"] = _("Add validity period for: %(name)s") % {
+    #         "name": UserUtils.build_display_name(
+    #             user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
+    #         )
+    #     }
+    #     return context
 
-        context["page_title"] = _("Add validity period for: %(name)s") % {
-            "name": UserUtils.build_display_name(
-                user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
-            )
-        }
-        context["card_title"] = _("Add validity period for: %(name)s") % {
-            "name": UserUtils.build_display_name(
-                user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
-            )
-        }
-        return context
+    # def get_form_kwargs(self):
+    #     kwargs = super().get_form_kwargs()
+    #     user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
+    #     kwargs["target_user"] = user_capability.shift_user_data.user
+    #     return kwargs
 
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
-        kwargs["target_user"] = user_capability.shift_user_data.user
-        return kwargs
+    def form_valid(self, form):
+        user_capability, _created = UserCapability.objects.get_or_create(
+            shift_user_data=form.cleaned_data["shift_user_data"],
+            capability=form.cleaned_data["capability"],
+        )
+        form.instance.user_capability = user_capability
+
+        return super().form_valid(form)
 
     def get_success_url(self):
         user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
