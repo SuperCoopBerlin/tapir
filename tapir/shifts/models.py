@@ -1247,6 +1247,21 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
     def __str__(self):
         return f"{self.user_capability} ({self.start_date} - {self.end_date})"
 
+    def clean(self):
+        super().clean()
+        capability = self.user_capability.capability
+
+        if not capability.can_expire and (self.start_date or self.end_date):
+            raise ValidationError(
+                _(
+                    "For a capability that cannot expire, no start or end date may be set."
+                )
+            )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
     def time_until_expiration(self) -> timedelta | None:
         if self.end_date is None:
             return None
