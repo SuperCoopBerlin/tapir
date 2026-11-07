@@ -1,7 +1,7 @@
 import datetime
 
 from django.core import mail
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.shifts.emails.shift_watch_mail import ShiftWatchEmailBuilder
@@ -26,7 +26,9 @@ class ShiftWatchReminderCommandTests(TapirFactoryTestBase, TapirEmailTestMixin):
     NUM_REQUIRED_ATTENDANCE = 2
 
     def setUp(self):
-        self.user = TapirUserFactory.create(email=self.USER_EMAIL_ADDRESS)
+        self.user = TapirUserFactory.create(
+            email=self.USER_EMAIL_ADDRESS, preferred_language="en"
+        )
         # create shift empty from the beginning
         self.shift = ShiftFactory.create(
             nb_slots=3,
@@ -37,7 +39,9 @@ class ShiftWatchReminderCommandTests(TapirFactoryTestBase, TapirEmailTestMixin):
 
     def assert_email_sent(self, expected_status_choice: str):
         self.assertEqual(len(mail.outbox), 1)
-        self.assertIn(str(expected_status_choice), mail.outbox[0].body)
+        with translation.override("en"):
+            expected_text = str(expected_status_choice)
+        self.assertIn(expected_text, mail.outbox[0].body)
         self.assertEmailOfClass_GotSentTo(
             ShiftWatchEmailBuilder, self.USER_EMAIL_ADDRESS, mail.outbox[0]
         )
