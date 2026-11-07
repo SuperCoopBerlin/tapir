@@ -289,6 +289,12 @@ class Capability(models.Model):
         blank=True,
         help_text=_("Default validity period in days if no explicit end date is set."),
     )
+    show_only_when_not_active = models.BooleanField(
+        default=False,
+        help_text=_(
+            "Whether the qualification is hidden by default and only shown when expires soon or expired"
+        ),
+    )
 
     def get_current_translation(self) -> CapabilityTranslation | None:
         current_language = get_language()
@@ -1054,6 +1060,7 @@ class ShiftUserData(models.Model):
             for capability_assignment in self.capability_assignments.select_related(
                 "capability"
             ).prefetch_related("capability__capabilitytranslation_set")
+            if capability_assignment.is_shown()
         ]
 
         return ", ".join(capabilities_display)
@@ -1206,6 +1213,11 @@ class UserCapability(models.Model):
 
         today = timezone.now().date()
         return effective_end_date - today
+
+    def is_shown(self):
+        if not self.capability.show_only_when_not_active:
+            return True
+        return self.get_status() != CapabilityStatus.ACTIVE
 
     def get_display(self) -> str:
         name = self.capability.get_current_translation().name

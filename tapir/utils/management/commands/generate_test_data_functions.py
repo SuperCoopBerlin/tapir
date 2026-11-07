@@ -231,8 +231,7 @@ def generate_shift_user_datas(tapir_users):
     ).capability
     capability_cashier = CapabilityTranslation.objects.get(name="Cashier").capability
     expiring_capability = Capability.objects.create(
-        can_expire=True,
-        default_validity=24,
+        can_expire=True, default_validity=24, show_only_when_not_active=True
     )
     CapabilityTranslation.objects.create(
         capability=expiring_capability,

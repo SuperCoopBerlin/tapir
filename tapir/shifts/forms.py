@@ -954,12 +954,15 @@ class UserCapabilityValidityForm(forms.ModelForm):
         user_capability = cleaned_data.get("user_capability")
 
         if start_date and not end_date and user_capability:
-            capability = user_capability.capability.get_current_translation()
+            capabilitytranslation = user_capability.capability.get_current_translation()
 
-            if capability and capability.default_validity:
+            if (
+                capabilitytranslation
+                and capabilitytranslation.capability.default_validity
+            ):
 
                 end_date = start_date + datetime.timedelta(
-                    days=capability.default_validity * 30
+                    days=capabilitytranslation.capability.default_validity * 30
                 )
                 cleaned_data["end_date"] = end_date
 
