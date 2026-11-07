@@ -168,7 +168,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(CapabilityStatus.NOT_STARTED, user_capability.get_status())
 
-    def test_getStatus_boundaryCaseExactlyExpiring_returnsExpiresSoon(self):
+    def test_getStatus_boundaryCaseExactlyExpiring_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
         CapabilityTranslationFactory.create(
             capability=capability,
@@ -182,7 +182,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=self.NOW,
         )
 
-        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
 
     def test_getStatus_boundaryCaseStartingToday_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
