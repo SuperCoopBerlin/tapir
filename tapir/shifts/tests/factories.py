@@ -132,20 +132,21 @@ class CapabilityTranslationFactory(
     name = factory.Faker("sentence")
     description = factory.Faker("bs")
     language = "de"
+
+
+class CapabilityFactory(factory.django.DjangoModelFactory[Capability]):
     can_expire = False
     default_validity = None
+
+    class Meta:
+        model = Capability
+        skip_postgeneration_save = True
 
     class Params:
         expiring = factory.Trait(
             can_expire=True,
             default_validity=factory.Faker("pyint", min_value=1, max_value=36),
         )
-
-
-class CapabilityFactory(factory.django.DjangoModelFactory[Capability]):
-    class Meta:
-        model = Capability
-        skip_postgeneration_save = True
 
     @factory.post_generation
     def translations(self: Capability, create, languages, **kwargs):

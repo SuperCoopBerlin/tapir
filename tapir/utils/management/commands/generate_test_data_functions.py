@@ -230,13 +230,14 @@ def generate_shift_user_datas(tapir_users):
         name="Teamleader"
     ).capability
     capability_cashier = CapabilityTranslation.objects.get(name="Cashier").capability
-    expiring_capability = Capability.objects.create()
+    expiring_capability = Capability.objects.create(
+        can_expire=True,
+        default_validity=24,
+    )
     CapabilityTranslation.objects.create(
         capability=expiring_capability,
         language="en",
         name="Safety and Hygiene",
-        can_expire=True,
-        default_validity=24,
     )
 
     today = timezone.now().date()

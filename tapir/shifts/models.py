@@ -278,6 +278,18 @@ class ShiftTemplate(models.Model):
 
 
 class Capability(models.Model):
+    can_expire = models.BooleanField(
+        _("Can Expire"),
+        default=False,
+        help_text=_("Whether this capability can expire."),
+    )
+    default_validity = models.PositiveIntegerField(
+        _("Default Validity Period (months)"),
+        null=True,
+        blank=True,
+        help_text=_("Default validity period in days if no explicit end date is set."),
+    )
+
     def get_current_translation(self) -> CapabilityTranslation | None:
         current_language = get_language()
         translations = list(self.capabilitytranslation_set.all())
@@ -292,6 +304,12 @@ class Capability(models.Model):
         translations.sort(key=cmp_to_key(compare_languages_english_goes_first))
         return translations[0]
 
+    def clean(self):
+        if self.can_expire and not self.default_validity:
+            raise ValidationError(
+                _("Default validity period is required for expiring capabilities.")
+            )
+
 
 class CapabilityTranslation(models.Model):
     language = models.CharField(
@@ -303,23 +321,6 @@ class CapabilityTranslation(models.Model):
     name = models.CharField(_("Name"), max_length=255)
     description = models.TextField(_("Description"))
     capability = models.ForeignKey(Capability, on_delete=models.CASCADE)
-    can_expire = models.BooleanField(
-        _("Can Expire"),
-        default=False,
-        help_text=_("Whether this capability can expire."),
-    )
-    default_validity = models.PositiveIntegerField(
-        _("Default Validity Period (months)"),
-        null=True,
-        blank=True,
-        help_text=_("Default validity period in days if no explicit end date is set."),
-    )
-
-    def clean(self):
-        if self.can_expire and not self.default_validity:
-            raise ValidationError(
-                _("Default validity period is required for expiring capabilities.")
-            )
 
 
 class RequiredCapabilitiesMixin:
@@ -1160,8 +1161,7 @@ class UserCapability(models.Model):
     def get_status(self):
         today = timezone.now().date()
         current = self.get_current_validity_period()
-
-        if current is None and self.capability.get_current_translation().can_expire:
+        if current is None and self.capability.can_expire:
             future = self.validity_periods.filter(start_date__gt=today).first()
             if future is not None:
                 return CapabilityStatus.NOT_STARTED

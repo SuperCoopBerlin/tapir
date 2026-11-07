@@ -852,7 +852,7 @@ class UserCapabilityValidityListView(
 
         # Nur Gültigkeitszeiträume von Capabilities mit can_expire=True
         queryset = queryset.filter(
-            user_capability__capability__capabilitytranslation__can_expire=True
+            user_capability__capability__can_expire=True
         ).distinct()
 
         if not self.request.user.has_perm(PERMISSION_SHIFTS_MANAGE):

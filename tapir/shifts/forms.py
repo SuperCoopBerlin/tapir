@@ -937,7 +937,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
             self.fields["user_capability"].queryset = (
                 UserCapability.objects.filter(
                     shift_user_data__user=self.target_user,
-                    capability__capabilitytranslation__can_expire=True,
+                    capability__can_expire=True,
                 )
                 .distinct()
                 .select_related("capability")
