@@ -1262,6 +1262,8 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
 
     def clean(self):
         super().clean()
+        if self.user_capability_id is None:
+            return
         capability = self.user_capability.capability
 
         if not capability.can_expire and (self.start_date or self.end_date):
