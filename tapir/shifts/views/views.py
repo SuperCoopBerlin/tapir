@@ -755,19 +755,19 @@ class UserCapabilityListView(
             context["target_user"] = shift_user_data.user
             context["user_capability"] = UserCapability.objects.filter()
 
-            context["page_title"] = _("Capabilities of %(name)s") % {
+            context["page_title"] = _("Qualifications of %(name)s") % {
                 "name": UserUtils.build_display_name(
                     shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
                 )
             }
-            context["card_title"] = _("Capabilities of %(name)s") % {
+            context["card_title"] = _("Qualifications of %(name)s") % {
                 "name": UserUtils.build_display_name(
                     shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
                 )
             }
         else:
-            context["page_title"] = _("Capabilities")
-            context["card_title"] = _("Capabilities")
+            context["page_title"] = _("Qualifications")
+            context["card_title"] = _("Qualifications")
 
         return context
 
