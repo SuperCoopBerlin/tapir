@@ -250,7 +250,6 @@ def generate_shift_user_datas(tapir_users):
             language="en",
             name="Safety and Hygiene",
         )
-    print(Capability.objects.filter(can_expire=True).count())
     today = timezone.now().date()
 
     shift_user_datas = ShiftUserData.objects.bulk_create(shift_user_datas)
