@@ -1,17 +1,17 @@
 from datetime import date
 
-from django.test import TestCase
+from django.core.exceptions import ValidationError
+from django.urls import reverse
 
-from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.shifts.forms import UserCapabilityValidityForm
 from tapir.shifts.models import UserCapabilityValidity
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
-    CapabilityTranslationFactory,
     ShiftUserDataFactory,
     UserCapabilityFactory,
     UserCapabilityValidityPeriodFactory,
 )
+from tapir.utils.tests_utils import TapirFactoryTestBase
 
 
 class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
@@ -43,7 +43,7 @@ class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
             },
         )
 
-        self.assertEqual(response.status_code, 302)
+        self.assertStatusCode(response.status_code, HTTPStatus.FOUND)
         self.assertEqual(
             UserCapabilityValidity.objects.all().count(),
             1,
@@ -68,7 +68,7 @@ class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
             },
         )
 
-        self.assertEqual(response.status_code, 302)
+        self.assertStatusCode(response, HTTPStatus.FOUND)
         self.assertEqual(
             UserCapabilityValidity.objects.all().count(),
             1,
