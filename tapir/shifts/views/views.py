@@ -928,20 +928,6 @@ class UserCapabilityValidityCreateView(
             + f"?shift_user_data_id={shift_user_data.id}"
         )
 
-    def get_user_capability(self):
-        return get_object_or_404(
-            UserCapability,
-            shift_user_data__user__pk=self.kwargs["user_pk"],
-            capability__pk=self.kwargs["capability_pk"],
-        )
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs["instance"] = UserCapabilityValidity(
-            user_capability=self.get_user_capability()
-        )
-        return kwargs
-
 
 class UserCapabilityValidityDeleteView(
     LoginRequiredMixin,
