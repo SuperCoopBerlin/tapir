@@ -12,6 +12,7 @@ from django.forms import (
     ModelMultipleChoiceField,
 )
 from django.forms.widgets import HiddenInput
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2MultipleWidget, Select2Widget
@@ -953,7 +954,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
         user = self.initial.get("user")
         if user and capability:
             running = UserCapability.objects.filter(
-                shift_user_data=ShiftUserData.objects.get(user=user),
+                shift_user_data=get_object_or_404(ShiftUserData, user=user),
                 capability=capability,
             ).first()
             if running:
@@ -971,12 +972,8 @@ class UserCapabilityValidityForm(forms.ModelForm):
         end_date = cleaned_data.get("end_date")
 
         if user:
-            try:
-                shift_user_data = ShiftUserData.objects.get(user=user)
-            except ShiftUserData.DoesNotExist:
-                raise forms.ValidationError(
-                    _("For this user exists no shift-user data.")
-                )
+
+            shift_user_data = get_object_or_404(ShiftUserData, user=user)
             cleaned_data["shift_user_data"] = shift_user_data
 
             if capability:
