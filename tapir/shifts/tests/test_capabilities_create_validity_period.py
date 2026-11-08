@@ -2,6 +2,7 @@ import datetime
 from http import HTTPStatus
 
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from tapir.shifts.models import UserCapabilityValidity
 from tapir.shifts.tests.factories import (
@@ -173,4 +174,65 @@ class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
         form = response.context["form"]
         self.assertEqual(form.initial["start_date"], datetime.date(2026, 6, 1))
 
-    # Regressionstests: diese Fälle funktionieren bereits und sollen es bleiben
+    def test_clean_defaultValidityOverlapsExisting_isInvalid(self):
+        user_capability = UserCapabilityFactory(
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
+        )
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=datetime.date(2026, 1, 1),
+            end_date=datetime.date(2026, 6, 30),
+        )
+
+        self.login_as_member_office_user()
+
+        response = self.client.post(
+            reverse(
+                self.VIEW_NAME,
+                kwargs={"user_pk": self.user.pk, "capability_pk": self.capability.pk},
+            ),
+            data={
+                "user": self.user.pk,
+                "capability": self.capability.pk,
+                "start_date": "2026-03-01",
+                "end_date": "2026-12-01",
+            },
+        )
+
+        self.assertStatusCode(response, HTTPStatus.OK)
+        form = response.context["form"]
+
+        self.assertIn(
+            "This time period overlaps with an existing assignment.",
+            form.errors["__all__"],
+        )
+        self.assertEqual(
+            UserCapabilityValidity.objects.all().count(),
+            1,
+            "No other than the existing Validity Period should have been created",
+        )
+
+    def test_clean_startAfterEnd_isInvalid(self):
+        self.shift_user_data.capabilities.set([self.capability])
+        self.shift_user_data.save()
+        self.login_as_member_office_user()
+        response = self.client.post(
+            reverse(
+                self.VIEW_NAME,
+                kwargs={"user_pk": self.user.pk, "capability_pk": self.capability.pk},
+            ),
+            data={
+                "user": self.user.pk,
+                "capability": self.capability.pk,
+                "start_date": "2026-05-01",
+                "end_date": "2026-04-01",
+            },
+        )
+
+        self.assertStatusCode(response, HTTPStatus.OK)
+        form = response.context["form"]
+        self.assertIn(
+            _("Start date must be prior to end date"),
+            form.errors["__all__"],
+        )
