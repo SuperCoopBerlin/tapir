@@ -941,19 +941,13 @@ class UserCapabilityValidityCreateView(
     #     return kwargs
 
     def form_valid(self, form):
-        user_capability, _created = UserCapability.objects.get_or_create(
-            shift_user_data=form.cleaned_data["shift_user_data"],
-            capability=form.cleaned_data["capability"],
-        )
-        form.instance.user_capability = user_capability
-
         return super().form_valid(form)
 
     def get_success_url(self):
-        user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
+        shift_user_data = self.object.user_capability.shift_user_data
         return (
             reverse("shifts:usercapabilityvalidity_list")
-            + f"?shift_user_data_id={user_capability.shift_user_data.id}"
+            + f"?shift_user_data_id={shift_user_data.id}"
         )
 
 

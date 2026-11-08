@@ -12,6 +12,7 @@ from django.forms import (
     ModelMultipleChoiceField,
 )
 from django.forms.widgets import HiddenInput
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2MultipleWidget, Select2Widget
 
@@ -38,6 +39,7 @@ from tapir.shifts.models import (
     ShiftUserData,
     ShiftWatch,
     TeamleaderPageContent,
+    UserCapability,
     UserCapabilityValidity,
     get_staffingstatus_choices,
     get_staffingstatus_defaults,
@@ -922,7 +924,9 @@ class UserCapabilityValidityForm(forms.ModelForm):
         label=_("Member"),
     )
     capability = CapabilityChoiceField(
-        queryset=Capability.objects.prefetch_related("capabilitytranslation_set"),
+        queryset=Capability.objects.filter(can_expire=True).prefetch_related(
+            "capabilitytranslation_set"
+        ),
         label=_("Qualification"),
     )
     start_date = DateField(
@@ -941,53 +945,85 @@ class UserCapabilityValidityForm(forms.ModelForm):
         model = UserCapabilityValidity
         fields = ["user", "capability", "start_date", "end_date"]
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not self.instance.pk and not self.initial.get("start_date"):
+            self.initial["start_date"] = timezone.localdate()
+        capability = self.initial.get("capability")
+        user = self.initial.get("user")
+        if user and capability:
+            running = UserCapability.objects.filter(
+                shift_user_data=ShiftUserData.objects.get(user=user),
+                capability=capability,
+            ).first()
+            if running:
+                effective_end = running.get_effective_end_date()
+                if effective_end is not None:
+                    self.initial["start_date"] = effective_end + datetime.timedelta(
+                        days=1
+                    )
+
     def clean(self):
         cleaned_data = super().clean()
         user = cleaned_data.get("user")
-        if user:
-            try:
-                cleaned_data["shift_user_data"] = ShiftUserData.objects.get(user=user)
-            except ShiftUserData.DoesNotExist:
-                raise forms.ValidationError(
-                    _("Für diesen Benutzer existieren keine Shift-Benutzerdaten.")
-                )
-        return cleaned_data
-
-    def clean(self):
-        cleaned_data = super().clean()
+        capability = cleaned_data.get("capability")
         start_date = cleaned_data.get("start_date")
         end_date = cleaned_data.get("end_date")
-        user_capability = cleaned_data.get("user_capability")
 
-        if start_date and not end_date and user_capability:
-            capabilitytranslation = user_capability.capability.get_current_translation()
+        if user:
+            try:
+                shift_user_data = ShiftUserData.objects.get(user=user)
+            except ShiftUserData.DoesNotExist:
+                raise forms.ValidationError(
+                    _("For this user exists no shift-user data.")
+                )
+            cleaned_data["shift_user_data"] = shift_user_data
 
-            if (
-                capabilitytranslation
-                and capabilitytranslation.capability.default_validity
-            ):
+            if capability:
+                existing = UserCapability.objects.filter(
+                    shift_user_data=shift_user_data,
+                    capability=capability,
+                ).first()
+                # Vorläufige Instanz, falls noch keine UserCapability existiert
+                self.instance.user_capability = existing or UserCapability(
+                    shift_user_data=shift_user_data,
+                    capability=capability,
+                )
 
+        if start_date and not end_date and capability:
+            translation = capability.get_current_translation()
+            if translation and capability.default_validity:
                 end_date = start_date + datetime.timedelta(
-                    days=capabilitytranslation.capability.default_validity * 30
+                    days=capability.default_validity * 30
                 )
                 cleaned_data["end_date"] = end_date
 
         if start_date and end_date and start_date > end_date:
-            raise ValidationError(_("Start date must be before end date."))
+            raise forms.ValidationError(_("Start date must be before end date."))
 
-        # Check for overlapping time periods
-        if user_capability and start_date and end_date:
+        # Überschneidungsprüfung nur, wenn die UserCapability bereits gespeichert ist
+        if self.instance.user_capability.pk and start_date and end_date:
             overlapping = UserCapabilityValidity.objects.filter(
-                user_capability=user_capability,
+                user_capability=self.instance.user_capability,
             ).exclude(Q(end_date__lt=start_date) | Q(start_date__gt=end_date))
 
-            # Exclude the current instance when editing
             if self.instance.pk:
                 overlapping = overlapping.exclude(pk=self.instance.pk)
 
             if overlapping.exists():
-                raise ValidationError(
+                raise forms.ValidationError(
                     _("This time period overlaps with an existing assignment.")
                 )
 
         return cleaned_data
+
+    def save(self, commit=True):
+        # Zugehörige UserCapability erst beim Speichern anlegen
+        user_capability = self.instance.user_capability
+        if user_capability.pk is None:
+            user_capability, _ = UserCapability.objects.get_or_create(
+                shift_user_data=user_capability.shift_user_data,
+                capability=user_capability.capability,
+            )
+            self.instance.user_capability = user_capability
+        return super().save(commit=commit)
