@@ -984,7 +984,6 @@ class UserCapabilityValidityForm(forms.ModelForm):
                     shift_user_data=shift_user_data,
                     capability=capability,
                 ).first()
-                # Vorläufige Instanz, falls noch keine UserCapability existiert
                 self.instance.user_capability = existing or UserCapability(
                     shift_user_data=shift_user_data,
                     capability=capability,
@@ -1018,7 +1017,6 @@ class UserCapabilityValidityForm(forms.ModelForm):
         return cleaned_data
 
     def save(self, commit=True):
-        # Zugehörige UserCapability erst beim Speichern anlegen
         user_capability = self.instance.user_capability
         if user_capability.pk is None:
             user_capability, _ = UserCapability.objects.get_or_create(
