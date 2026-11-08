@@ -18,7 +18,9 @@ class UserCapabilityValidityFormTest(TestCase):
     def setUp(self):
         self.shift_user_data = ShiftUserDataFactory()
         self.user = self.shift_user_data.user
-        self.capability = CapabilityFactory(can_expire=True, default_validity=None)
+        self.capability = CapabilityFactory(
+            can_expire=True, default_validity=None, translations=["en"]
+        )
 
     def _data(self, start, end=None, user_pk=None, capability_pk=None):
         return {
