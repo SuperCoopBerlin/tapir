@@ -1,4 +1,5 @@
 import datetime
+import json
 
 from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -921,14 +922,14 @@ class CapabilityChoiceField(forms.ModelChoiceField):
 
 class UserCapabilityValidityForm(forms.ModelForm):
     user = UserChoiceField(
-        queryset=TapirUser.objects.all(),
-        label=_("Member"),
+        queryset=TapirUser.objects.all(), label=_("Member"), required=True
     )
     capability = CapabilityChoiceField(
         queryset=Capability.objects.filter(can_expire=True).prefetch_related(
             "capabilitytranslation_set"
         ),
         label=_("Qualification"),
+        required=True,
     )
     start_date = DateField(
         label=_("Start date"),
@@ -937,14 +938,19 @@ class UserCapabilityValidityForm(forms.ModelForm):
     )
     end_date = DateField(
         label=_("End date"),
-        required=False,
+        required=True,
         widget=DateInputTapir,
-        help_text=_("Leave empty to create validity with the default validity period"),
+        help_text=_(
+            "The end date is set automatically based on the default duration of the certification, but you can adjust it manually."
+        ),
     )
 
     class Meta:
         model = UserCapabilityValidity
         fields = ["user", "capability", "start_date", "end_date"]
+
+    class Media:
+        js = ("shifts/usercapabilityvalidity_form.js",)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -952,6 +958,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
             self.initial["start_date"] = timezone.localdate()
         capability = self.initial.get("capability")
         user = self.initial.get("user")
+
         if user and capability:
             # set day after last available validity period
             running = UserCapability.objects.filter(
@@ -964,6 +971,14 @@ class UserCapabilityValidityForm(forms.ModelForm):
                     self.initial["start_date"] = effective_end + datetime.timedelta(
                         days=1
                     )
+        validities = {
+            str(c.pk): c.default_validity
+            for c in self.fields["capability"].queryset
+            if c.default_validity and c.get_current_translation()
+        }
+        self.fields["end_date"].widget.attrs["data-default-validities"] = json.dumps(
+            validities
+        )
 
     def clean(self):
         cleaned_data = super().clean()
@@ -987,17 +1002,6 @@ class UserCapabilityValidityForm(forms.ModelForm):
                     capability=capability,
                 )
 
-        if start_date and not end_date and capability:
-            translation = capability.get_current_translation()
-            if translation and capability.default_validity:
-                end_date = start_date + datetime.timedelta(
-                    days=capability.default_validity * 30
-                )
-                cleaned_data["end_date"] = end_date
-
-        if start_date and end_date and start_date > end_date:
-            raise forms.ValidationError(_("Start date must be before end date."))
-
         # Überschneidungsprüfung nur, wenn die UserCapability bereits gespeichert ist
         if self.instance.user_capability.pk and start_date and end_date:
             overlapping = UserCapabilityValidity.objects.filter(
@@ -1017,7 +1021,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
     def save(self, commit=True):
         user_capability = self.instance.user_capability
         if user_capability.pk is None:
-            user_capability, _ = UserCapability.objects.get_or_create(
+            user_capability = UserCapability.objects.get_or_create(
                 shift_user_data=user_capability.shift_user_data,
                 capability=user_capability.capability,
             )
