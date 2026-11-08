@@ -953,6 +953,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
         capability = self.initial.get("capability")
         user = self.initial.get("user")
         if user and capability:
+            # set day after last available validity period
             running = UserCapability.objects.filter(
                 shift_user_data=get_object_or_404(ShiftUserData, user=user),
                 capability=capability,
