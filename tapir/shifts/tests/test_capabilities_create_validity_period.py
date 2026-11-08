@@ -136,11 +136,15 @@ class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
 
         self.assertStatusCode(response, HTTPStatus.OK)
         form = response.context["form"]
-        self.assertIn("capability", form.errors)
+
+        self.assertIn(
+            "This time period overlaps with an existing assignment.",
+            form.errors["__all__"],
+        )
         self.assertEqual(
             UserCapabilityValidity.objects.all().count(),
-            0,
-            "No Validity Period should have been created",
+            1,
+            "No other than the existing Validity Period should have been created",
         )
 
     def test_init_existingPeriod_suggestsDayAfterEnd(self):
