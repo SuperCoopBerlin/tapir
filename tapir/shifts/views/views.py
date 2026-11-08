@@ -918,28 +918,6 @@ class UserCapabilityValidityCreateView(
             initial["capability"] = self.kwargs["capability_pk"]
         return initial
 
-    # def get_context_data(self, **kwargs):
-    #     context = super().get_context_data(**kwargs)
-    #     user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
-    #
-    #     context["page_title"] = _("Add validity period for: %(name)s") % {
-    #         "name": UserUtils.build_display_name(
-    #             user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
-    #         )
-    #     }
-    #     context["card_title"] = _("Add validity period for: %(name)s") % {
-    #         "name": UserUtils.build_display_name(
-    #             user_capability.shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
-    #         )
-    #     }
-    #     return context
-
-    # def get_form_kwargs(self):
-    #     kwargs = super().get_form_kwargs()
-    #     user_capability = get_object_or_404(UserCapability, pk=self.kwargs["pk"])
-    #     kwargs["target_user"] = user_capability.shift_user_data.user
-    #     return kwargs
-
     def form_valid(self, form):
         return super().form_valid(form)
 
