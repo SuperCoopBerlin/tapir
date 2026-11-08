@@ -14,23 +14,67 @@ from tapir.shifts.tests.factories import (
 )
 
 
-class UserCapabilityValidityFormTest(TestCase):
+class UserCapabilityValidityFormAdditionalTest(TapirFactoryTestBase):
+    VIEW_NAME = "shifts:validity_create_user_capability"
+
     def setUp(self):
-        self.shift_user_data = ShiftUserDataFactory()
-        self.user = self.shift_user_data.user
         self.capability = CapabilityFactory(
             can_expire=True, default_validity=None, translations=["en"]
         )
+        self.shift_user_data = ShiftUserDataFactory()
+        self.shift_user_data.capabilities.set([self.capability])
+        self.shift_user_data.save()
+        self.user = self.shift_user_data.user
 
-    def _data(self, start, end=None, user_pk=None, capability_pk=None):
-        return {
-            "user": user_pk if user_pk is not None else self.user.pk,
-            "capability": (
-                capability_pk if capability_pk is not None else self.capability.pk
+
+
+    def test_clean_normalCase_createsValidityPeriod(self):
+        self.login_as_member_office_user()
+        response = self.client.post(
+            reverse(
+                self.VIEW_NAME,
+                kwargs={"user_pk": self.user.pk, "capability_pk": self.capability.pk},
             ),
-            "start_date": start,
-            "end_date": end or "",
-        }
+            data={
+                "user": self.user.pk,
+                "capability": self.capability.pk,
+                "start_date": "2026-03-01",
+                "end_date": "2027-03-31",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(
+            UserCapabilityValidity.objects.all().count(),
+            1,
+            "One Validity Period should have been created",
+        )
+
+    def test_clean_userwithoutThisUserCapability_createsNewUserCapability(self):
+        self.shift_user_data.capabilities.set([])
+        self.shift_user_data.save()
+        self.assertEqual(self.shift_user_data.capabilities.all().count(), 0)
+        self.login_as_member_office_user()
+        response = self.client.post(
+            reverse(
+                self.VIEW_NAME,
+                kwargs={"user_pk": self.user.pk, "capability_pk": self.capability.pk},
+            ),
+            data={
+                "user": self.user.pk,
+                "capability": self.capability.pk,
+                "start_date": "2026-03-01",
+                "end_date": "2027-03-31",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(
+            UserCapabilityValidity.objects.all().count(),
+            1,
+            "One Validity Period should have been created",
+        )
+        self.assertEqual(self.shift_user_data.capabilities.all().count(), 1)
 
     # Fehlerfälle: aktuell sollten diese Tests fehlschlagen
 
