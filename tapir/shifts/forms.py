@@ -1021,7 +1021,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
     def save(self, commit=True):
         user_capability = self.instance.user_capability
         if user_capability.pk is None:
-            user_capability = UserCapability.objects.get_or_create(
+            user_capability, _created = UserCapability.objects.get_or_create(
                 shift_user_data=user_capability.shift_user_data,
                 capability=user_capability.capability,
             )
