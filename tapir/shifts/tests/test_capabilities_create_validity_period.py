@@ -1,6 +1,6 @@
 from datetime import date
+from http import HTTPStatus
 
-from django.core.exceptions import ValidationError
 from django.urls import reverse
 
 from tapir.shifts.forms import UserCapabilityValidityForm
