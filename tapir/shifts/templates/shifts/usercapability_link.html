@@ -1,13 +1,14 @@
 {% load core %}
 {% load i18n %}
 {% if record.capability.can_expire %}
-    {% if record.validity_periods.all %}
-        <a href="{% url 'shifts:usercapabilityvalidity_list' %}?shift_user_data_id={{ record.shift_user_data.id }}&capability_id={{ record.capability.id }}">
-            {% translate "Validity periods" %}
-        </a>
-    {% else %}
-        <a href="{% url 'shifts:validity_create_user_capability' record.shift_user_data.user.id record.capability.id %}">
-            {% translate "Create validity period" %}
+    {% if record.validity_periods.exists %}
+        <a class="{% tapir_button_link %} btn-sm"
+           href="{% url 'shifts:usercapabilityvalidity_list' %}?shift_user_data_id={{ record.shift_user_data.id }}&capability_id={{ record.capability.id }}">
+            <span class="material-icons">list</span>
         </a>
     {% endif %}
+    <a class="{% tapir_button_link %} btn-sm"
+       href="{% url 'shifts:validity_create_user_capability' record.shift_user_data.user.id record.capability.id %}">
+        <span class="material-icons">create</span>
+    </a>
 {% endif %}
