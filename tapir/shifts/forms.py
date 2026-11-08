@@ -986,21 +986,21 @@ class UserCapabilityValidityForm(forms.ModelForm):
         capability = cleaned_data.get("capability")
         start_date = cleaned_data.get("start_date")
         end_date = cleaned_data.get("end_date")
+        if not user or not capability:
+            return cleaned_data
 
-        if user:
+        shift_user_data = get_object_or_404(ShiftUserData, user=user)
+        cleaned_data["shift_user_data"] = shift_user_data
 
-            shift_user_data = get_object_or_404(ShiftUserData, user=user)
-            cleaned_data["shift_user_data"] = shift_user_data
-
-            if capability:
-                existing = UserCapability.objects.filter(
-                    shift_user_data=shift_user_data,
-                    capability=capability,
-                ).first()
-                self.instance.user_capability = existing or UserCapability(
-                    shift_user_data=shift_user_data,
-                    capability=capability,
-                )
+        if capability:
+            existing = UserCapability.objects.filter(
+                shift_user_data=shift_user_data,
+                capability=capability,
+            ).first()
+            self.instance.user_capability = existing or UserCapability(
+                shift_user_data=shift_user_data,
+                capability=capability,
+            )
 
         # Überschneidungsprüfung nur, wenn die UserCapability bereits gespeichert ist
         if self.instance.user_capability.pk and start_date and end_date:
