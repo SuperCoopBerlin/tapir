@@ -1,0 +1,142 @@
+import datetime
+from unittest import mock
+
+from django.core import mail
+from django.core.management import call_command
+
+from tapir.shifts.tests.factories import (
+    CapabilityFactory,
+    ShiftUserDataFactory,
+    UserCapabilityFactory,
+    UserCapabilityValidityPeriodFactory,
+)
+from tapir.utils.tests_utils import TapirFactoryTestBase, mock_timezone_now
+
+
+class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
+    COMMAND_NAME = "send_capability_expires_mail"
+
+    NOW = datetime.datetime(year=2026, month=2, day=1)
+
+    def setUp(self):
+        self.NOW = mock_timezone_now(self, self.NOW)
+
+        sleep_patcher = mock.patch("time.sleep")
+        sleep_patcher.start()
+        self.addCleanup(sleep_patcher.stop)
+
+        self.today = self.NOW.date()
+
+        self.capability_expiring_1 = CapabilityFactory(
+            expiring=True, translations=["en"]
+        )
+        self.capability_expiring_2 = CapabilityFactory(
+            expiring=True, translations=["en"]
+        )
+        self.capability_not_expiring_soon = CapabilityFactory(
+            expiring=True, translations=["en"]
+        )
+
+        self.user_1_data = ShiftUserDataFactory()
+        self.user_1 = self.user_1_data.user
+        self.user_2_data = ShiftUserDataFactory()
+        self.user_2 = self.user_2_data.user
+
+    def _create_capability_ending_in(self, shift_user_data, capability, days):
+        user_capability = UserCapabilityFactory(
+            shift_user_data=shift_user_data,
+            capability=capability,
+        )
+        UserCapabilityValidityPeriodFactory.create(
+            user_capability=user_capability,
+            start_date=self.today - datetime.timedelta(days=30),
+            end_date=self.today + datetime.timedelta(days=days),
+        )
+
+    def _get_capability_name(self, capability):
+        return capability.get_current_translation().name
+
+    def test_commandSendReminder_capabilityExpiresInWindow_mailSent(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=56
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(1, len(mail.outbox))
+        self.assertEqual([self.user_1.email], mail.outbox[0].to)
+
+    def test_commandSendReminder_mailContainsCapabilityName(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=56
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        mail_content = mail.outbox[0].body
+        self.assertIn(
+            self._get_capability_name(self.capability_expiring_1),
+            mail_content,
+        )
+
+    def test_commandSendReminder_multipleCapabilitiesExpire_oneMailPerUser(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=56
+        )
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_2, days=56
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(2, len(mail.outbox))
+
+    def test_commandSendReminder_multipleCapabilitiesExpire_eachMailContainsOnlyOwnCapabilities(
+        self,
+    ):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=56
+        )
+        self._create_capability_ending_in(
+            self.user_2_data, self.capability_expiring_2, days=56
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(2, len(mail.outbox))
+
+        mails_by_recipient = {tuple(m.to): m.body for m in mail.outbox}
+        body_user_1 = mails_by_recipient[(self.user_1.email,)]
+        body_user_2 = mails_by_recipient[(self.user_2.email,)]
+
+        self.assertIn(
+            self._get_capability_name(self.capability_expiring_1), body_user_1
+        )
+        self.assertNotIn(
+            self._get_capability_name(self.capability_expiring_2), body_user_1
+        )
+
+        self.assertIn(
+            self._get_capability_name(self.capability_expiring_2), body_user_2
+        )
+        self.assertNotIn(
+            self._get_capability_name(self.capability_expiring_1), body_user_2
+        )
+
+    def test_commandSendReminder_capabilityExpiresFarInFuture_noMailSent(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=200
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(0, len(mail.outbox))
+
+    def test_commandSendReminder_capabilityAlreadyExpired_noMailSent(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=-10
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(0, len(mail.outbox))
