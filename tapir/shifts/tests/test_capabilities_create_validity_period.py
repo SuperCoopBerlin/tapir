@@ -11,7 +11,7 @@ from tapir.shifts.tests.factories import (
     CapabilityFactory,
     ShiftUserDataFactory,
     UserCapabilityFactory,
-    UserCapabilityValidityPeriodFactory,
+    UserCapabilityPeriodFactory,
 )
 from tapir.utils.tests_utils import (
     PermissionTestMixin,
@@ -141,7 +141,7 @@ class UserCapabilityValidityFormAdditionalTest(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
-        UserCapabilityValidityPeriodFactory.create(
+        UserCapabilityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(2026, 3, 1),
             end_date=datetime.date(2026, 3, 31),
@@ -182,7 +182,7 @@ class UserCapabilityValidityFormAdditionalTest(
             capability=self.capability,
         )
 
-        UserCapabilityValidityPeriodFactory.create(
+        UserCapabilityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 5, 31),
@@ -206,7 +206,7 @@ class UserCapabilityValidityFormAdditionalTest(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
-        UserCapabilityValidityPeriodFactory.create(
+        UserCapabilityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 6, 30),
@@ -366,7 +366,7 @@ class UserCapabilityValidityFormAdditionalTest(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
-        UserCapabilityValidityPeriodFactory.create(
+        UserCapabilityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 5, 31),
@@ -398,7 +398,7 @@ class UserCapabilityValidityFormAdditionalTest(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
-        UserCapabilityValidityPeriodFactory.create(
+        UserCapabilityPeriodFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(2026, 3, 1),
             end_date=datetime.date(2026, 3, 31),
