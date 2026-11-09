@@ -722,7 +722,7 @@ class UserCapabilityListView(
     paginate_by = 25
 
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().order_by("pk")
 
         if not self.request.user.has_perm(PERMISSION_SHIFTS_MANAGE):
             queryset = queryset.filter(
