@@ -1068,7 +1068,6 @@ class ShiftUserData(models.Model):
             for capability_assignment in self.capability_assignments.select_related(
                 "capability"
             ).prefetch_related("capability__capabilitytranslation_set")
-            if capability_assignment.is_shown()
         ]
 
         return ", ".join(capabilities_display)
