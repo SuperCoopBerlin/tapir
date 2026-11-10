@@ -1192,7 +1192,7 @@ class UserCapability(models.Model):
         return CapabilityStatus.ACTIVE
 
     def get_status_label(self) -> str:
-        return CapabilityStatus(self.get_status()).label
+        return self.get_status().label
 
     def get_badge_class(self) -> str:
         return status_classes[self.get_status()]
@@ -1273,10 +1273,6 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
                     "For a capability that cannot expire, no start or end date may be set."
                 )
             )
-
-    def save(self, *args, **kwargs):
-        self.full_clean()
-        super().save(*args, **kwargs)
 
     def time_until_expiration(self) -> timedelta | None:
         if self.end_date is None:
