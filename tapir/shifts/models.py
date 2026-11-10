@@ -1148,6 +1148,12 @@ class UserCapability(models.Model):
     class Meta:
         verbose_name = _("Shift User Capability Assignment")
         verbose_name_plural = _("Shift User Capability Assignments")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["shift_user_data", "capability"],
+                name="shiftuserdata_capability_constraint",
+            )
+        ]
 
     def __str__(self):
         return f"{self.shift_user_data.user.get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)} - {self.capability.get_current_translation().name}"
