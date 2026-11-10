@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.db.models import Sum
+from django.db.models import Max, Sum
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 from django.urls import reverse
@@ -1196,7 +1196,7 @@ class UserCapability(models.Model):
         """
         Returns the effective end date of this User-capability.
 
-        If a later validity period exists (with or without a gap in between),
+        If one or more later validity periods exist (with or without a gap in between),
         the end date of the next validity period is returned. Otherwise the
         end date of the current validity period is returned.
         Returns None if there is no current validity period or it has no end date.
@@ -1205,18 +1205,15 @@ class UserCapability(models.Model):
         if current is None:
             return None
 
-        if current.end_date is None:
-            return None
-
-        next_validity = (
-            self.validity_periods.filter(start_date__gt=current.end_date)
-            .order_by("start_date")
-            .first()
+        next_validities = self.validity_periods.filter(
+            start_date__gt=current.start_date
         )
-        if next_validity is not None:
-            return next_validity.end_date
 
-        return current.end_date
+        max_later_end = next_validities.aggregate(max_end=Max("end_date"))["max_end"]
+        if max_later_end is None:
+            return current.end_date
+
+        return max(current.end_date, max_later_end)
 
     def time_until_expiration(self) -> timedelta | None:
         effective_end_date = self.get_effective_end_date()
