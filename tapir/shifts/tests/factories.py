@@ -174,7 +174,7 @@ class UserCapabilityFactory(factory.django.DjangoModelFactory[UserCapability]):
     capability = factory.SubFactory(CapabilityFactory)
 
 
-class UserCapabilityPeriodFactory(factory.django.DjangoModelFactory):
+class UserCapabilityValidityFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = UserCapabilityValidity
 

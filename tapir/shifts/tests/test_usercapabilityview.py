@@ -7,7 +7,7 @@ from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
     UserCapabilityFactory,
-    UserCapabilityPeriodFactory,
+    UserCapabilityValidityFactory,
 )
 from tapir.utils.tests_utils import TapirFactoryTestBase, mock_timezone_now
 
@@ -27,7 +27,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         other_user_capability = UserCapabilityFactory(
             shift_user_data=other_user.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=other_user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -36,7 +36,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory(
             shift_user_data=logged_in_user.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -54,7 +54,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         other_user_capability = UserCapabilityFactory(
             shift_user_data=other_user_1.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=other_user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -63,7 +63,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory(
             shift_user_data=other_user_2.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -82,7 +82,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         other_user_capability = UserCapabilityFactory(
             shift_user_data=other_user.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=other_user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -91,7 +91,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory(
             shift_user_data=logged_in_user.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -109,7 +109,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         other_user_capability = UserCapabilityFactory(
             shift_user_data=other_user_1.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=other_user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
@@ -118,7 +118,7 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory(
             shift_user_data=other_user_2.shift_user_data, capability=capability
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=user_capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),

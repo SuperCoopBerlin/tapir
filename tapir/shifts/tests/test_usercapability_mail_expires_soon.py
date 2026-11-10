@@ -8,7 +8,7 @@ from tapir.shifts.tests.factories import (
     CapabilityFactory,
     ShiftUserDataFactory,
     UserCapabilityFactory,
-    UserCapabilityPeriodFactory,
+    UserCapabilityValidityFactory,
 )
 from tapir.utils.tests_utils import TapirFactoryTestBase, mock_timezone_now
 
@@ -47,7 +47,7 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
             shift_user_data=shift_user_data,
             capability=capability,
         )
-        UserCapabilityPeriodFactory.create(
+        UserCapabilityValidityFactory.create(
             user_capability=user_capability,
             start_date=self.today - datetime.timedelta(days=30),
             end_date=self.today + datetime.timedelta(days=days),
