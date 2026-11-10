@@ -1153,8 +1153,7 @@ class UserCapability(models.Model):
         return f"{self.shift_user_data.user.get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)} - {self.capability.get_current_translation().name}"
 
     def get_current_validity_period(self) -> UserCapabilityValidity | None:
-        """Gibt den aktuellen (aktiven) Gültigkeitszeitraum zurück."""
-        today = timezone.now().date()
+        today = timezone.localdate()
         return self.validity_periods.filter(
             start_date__lte=today,
             end_date__gte=today,
@@ -1173,7 +1172,7 @@ class UserCapability(models.Model):
         return days_left is not None and min_timedelta < days_left <= max_timedelta
 
     def get_status(self):
-        today = timezone.now().date()
+        today = timezone.localdate()
         current = self.get_current_validity_period()
         if current is None and self.capability.can_expire:
             future = self.validity_periods.filter(start_date__gt=today).first()
@@ -1220,7 +1219,7 @@ class UserCapability(models.Model):
         if effective_end_date is None:
             return None
 
-        today = timezone.now().date()
+        today = timezone.localdate()
         return effective_end_date - today
 
     def is_shown(self):
@@ -1277,7 +1276,7 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
         if self.end_date is None:
             return None
 
-        today = timezone.now().date()
+        today = timezone.localdate()
         return self.end_date - today
 
     def expires_soon(self, weeks: int = 8):
@@ -1285,7 +1284,7 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
         return days_left is not None and days_left <= timedelta(weeks=weeks)
 
     def get_status(self):
-        today = timezone.now().date()
+        today = timezone.localdate()
 
         if today < self.start_date:
             return CapabilityStatus.NOT_STARTED
