@@ -1291,7 +1291,7 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
         if today < self.start_date:
             return CapabilityStatus.NOT_STARTED
 
-        if today > self.end_date:
+        if self.end_date and today > self.end_date:
             return CapabilityStatus.EXPIRED
 
         if self.expires_soon():
