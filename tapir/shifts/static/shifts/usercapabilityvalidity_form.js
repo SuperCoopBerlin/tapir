@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const validities = JSON.parse(endInput.dataset.defaultValidities || "{}");
     let endManuallySet = endInput.value !== "";
 
-    // Manuelle Eingabe merken, damit wir nichts überschreiben
     endInput.addEventListener("input", () => {
         endManuallySet = endInput.value !== "";
     });
