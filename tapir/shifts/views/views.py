@@ -881,7 +881,7 @@ class UserCapabilityValidityListView(
                 )
             }
             context["card_title"] = _(
-                "Validity periods for qualifications %(name)s"
+                "Validity periods for qualifications of %(name)s"
             ) % {
                 "name": UserUtils.build_display_name(
                     shift_user_data.user, UserUtils.DISPLAY_NAME_TYPE_FULL
