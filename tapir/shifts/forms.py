@@ -994,7 +994,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
         self.instance.shift_user_data = shift_user_data
         self.instance.capability = capability
 
-        # Überschneidungsprüfung nur, wenn die UserCapability bereits gespeichert ist
+        # check overlap
         if start_date and end_date:
             overlapping = UserCapabilityValidity.objects.filter(
                 shift_user_data=shift_user_data,
