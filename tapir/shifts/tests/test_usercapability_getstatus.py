@@ -238,6 +238,21 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
 
+    def test_getStatus_validityOfOtherUser_isIgnored(self):
+        capability = CapabilityFactory.create(expiring=True)
+        user_data = ShiftUserDataFactory.create()
+        other_user_data = ShiftUserDataFactory.create()
+        user_capability = UserCapabilityFactory.create(
+            capability=capability, shift_user_data=user_data
+        )
+        UserCapabilityValidityFactory.create(
+            shift_user_data=other_user_data,
+            capability=capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+        self.assertEqual(CapabilityStatus.EXPIRED, user_capability.get_status())
+
     def test_getEffectiveEndDate_multipleValidies_returnsEnddateOfLastValidity(self):
         capability = CapabilityFactory.create(expiring=True, translations=["en"])
 
@@ -263,6 +278,30 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(
             datetime.date(year=2025, month=12, day=31),
+            user_capability.get_effective_end_date(),
+        )
+
+    def test_getEffectiveEndDate_ValidityOfOtherUsers_ignored(self):
+        capability = CapabilityFactory.create(expiring=True)
+        user_data = ShiftUserDataFactory.create()
+        other_user_data = ShiftUserDataFactory.create()
+        user_capability = UserCapabilityFactory.create(
+            shift_user_data=user_data, capability=capability
+        )
+        UserCapabilityValidityFactory.create(
+            shift_user_data=user_data,
+            capability=capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=6, day=30),
+        )
+        UserCapabilityValidityFactory.create(
+            shift_user_data=other_user_data,
+            capability=capability,
+            start_date=datetime.date(year=2024, month=7, day=1),
+            end_date=datetime.date(year=2025, month=12, day=31),
+        )
+        self.assertEqual(
+            datetime.date(year=2024, month=6, day=30),
             user_capability.get_effective_end_date(),
         )
 
