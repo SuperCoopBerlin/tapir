@@ -1,10 +1,11 @@
 import datetime
 
 from tapir.accounts.tests.factories.factories import TapirUserFactory
-from tapir.shifts.models import CapabilityStatus
+from tapir.shifts.models import CapabilityStatus, UserCapability, UserCapabilityValidity
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
     CapabilityTranslationFactory,
+    ShiftUserDataFactory,
     UserCapabilityFactory,
     UserCapabilityValidityFactory,
 )
@@ -264,3 +265,46 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             datetime.date(year=2025, month=12, day=31),
             user_capability.get_effective_end_date(),
         )
+
+    def test_getStatus_revokedCapability_keepsValidityPeriods(self):
+        capability = CapabilityFactory.create(expiring=True)
+        shift_user_data = ShiftUserDataFactory.create()
+        user_capability = UserCapabilityFactory.create(
+            shift_user_data=shift_user_data, capability=capability
+        )
+        validity = UserCapabilityValidityFactory.create(
+            shift_user_data=shift_user_data,
+            capability=capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        user_capability.delete()
+
+        self.assertFalse(shift_user_data.capabilities.filter(pk=capability.pk).exists())
+        self.assertTrue(UserCapabilityValidity.objects.filter(pk=validity.pk).exists())
+        with self.assertRaises(ValueError):
+            user_capability.get_status()
+
+    def test_getStatus_storedCapability_StatusActive(self):
+        capability = CapabilityFactory.create(expiring=True)
+        shift_user_data = ShiftUserDataFactory.create()
+        UserCapabilityFactory.create(
+            shift_user_data=shift_user_data, capability=capability
+        )
+        UserCapabilityValidityFactory.create(
+            shift_user_data=shift_user_data,
+            capability=capability,
+            start_date=datetime.date(year=2024, month=1, day=1),
+            end_date=datetime.date(year=2024, month=12, day=31),
+        )
+
+        UserCapability.objects.filter(
+            shift_user_data=shift_user_data, capability=capability
+        ).delete()
+
+        user_capability = UserCapabilityFactory.create(
+            shift_user_data=shift_user_data, capability=capability
+        )
+
+        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())

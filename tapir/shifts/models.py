@@ -1186,6 +1186,8 @@ class UserCapability(models.Model):
         return days_left is not None and min_timedelta < days_left <= max_timedelta
 
     def get_status(self):
+        if self.pk is None:
+            raise ValueError("UserCapability was deleted. Status not available")
         today = timezone.localdate()
         current = self.get_current_validity_period()
         if current is None and self.capability.can_expire:

@@ -4,6 +4,7 @@ from unittest import mock
 from django.core import mail
 from django.core.management import call_command
 
+from tapir.shifts.models import UserCapability
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
     ShiftUserDataFactory,
@@ -141,3 +142,17 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         call_command(self.COMMAND_NAME)
 
         self.assertEqual(0, len(mail.outbox))
+
+    def test_commandSendReminder_capabilityRemovedButValidityStillExists_mailSent(self):
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=56
+        )
+
+        call_command(self.COMMAND_NAME)
+        self.assertEqual(1, len(mail.outbox))
+
+        UserCapability.objects.filter(
+            shift_user_data=self.user_1_data, capability=self.capability_expiring_1
+        ).delete()
+        call_command(self.COMMAND_NAME)
+        self.assertEqual(1, len(mail.outbox))
