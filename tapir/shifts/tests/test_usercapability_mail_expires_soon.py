@@ -43,12 +43,13 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         self.user_2 = self.user_2_data.user
 
     def _create_capability_ending_in(self, shift_user_data, capability, days):
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=shift_user_data,
             capability=capability,
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=shift_user_data,
+            capability=capability,
             start_date=self.today - datetime.timedelta(days=30),
             end_date=self.today + datetime.timedelta(days=days),
         )

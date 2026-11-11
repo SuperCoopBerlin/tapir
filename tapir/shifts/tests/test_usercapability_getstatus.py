@@ -26,7 +26,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         )
 
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user.shift_user_data,
             start_date=datetime.date(year=2024, month=1, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
@@ -50,7 +51,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=9, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
@@ -77,7 +79,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         )
 
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=user.shift_user_data,
+            capability=capability,
             start_date=self.NOW,
             end_date=datetime.date(year=2024, month=12, day=31),
         )
@@ -93,7 +96,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=1, day=1),
             end_date=datetime.date(year=2024, month=6, day=18),
         )
@@ -109,7 +113,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=1, day=1),
             end_date=datetime.date(year=2024, month=8, day=11),
         )
@@ -126,19 +131,22 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory.create(capability=capability)
         # expired
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2023, month=1, day=1),
             end_date=datetime.date(year=2024, month=1, day=1),
         )
         # current
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=6, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
         # future
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2025, month=1, day=1),
             end_date=datetime.date(year=2025, month=12, day=31),
         )
@@ -155,13 +163,15 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory.create(capability=capability)
         # current
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=6, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
         # future
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2025, month=3, day=15),
             end_date=datetime.date(year=2025, month=12, day=31),
         )
@@ -178,13 +188,15 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         user_capability = UserCapabilityFactory.create(capability=capability)
         # expired
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2023, month=1, day=1),
             end_date=datetime.date(year=2024, month=1, day=1),
         )
         # future
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=9, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
@@ -200,7 +212,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=1, day=1),
             end_date=self.NOW,
         )
@@ -216,7 +229,8 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=6, day=15),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
@@ -228,17 +242,20 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2024, month=6, day=15),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2025, month=1, day=1),
             end_date=datetime.date(year=2025, month=5, day=31),
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            capability=capability,
+            shift_user_data=user_capability.shift_user_data,
             start_date=datetime.date(year=2025, month=6, day=1),
             end_date=datetime.date(year=2025, month=12, day=31),
         )

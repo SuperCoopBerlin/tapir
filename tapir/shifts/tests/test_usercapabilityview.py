@@ -24,20 +24,22 @@ class TestUserCapabilityView(TapirFactoryTestBase):
     def test_normal_member_can_only_see_own_usercapabilities(self):
         other_user = TapirUserFactory.create()
         capability = CapabilityFactory.create(expiring=True)
-        other_user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=other_user_capability,
+            shift_user_data=other_user.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
         logged_in_user = self.login_as_normal_user()
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=logged_in_user.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=logged_in_user.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
@@ -51,20 +53,22 @@ class TestUserCapabilityView(TapirFactoryTestBase):
     def test_member_office_can_see_all_usercapabilities(self):
         other_user_1 = TapirUserFactory.create()
         capability = CapabilityFactory.create(expiring=True)
-        other_user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user_1.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=other_user_capability,
+            shift_user_data=other_user_1.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
         other_user_2 = TapirUserFactory.create()
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user_2.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=other_user_2.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
@@ -79,20 +83,22 @@ class TestUserCapabilityView(TapirFactoryTestBase):
     def test_normal_member_can_only_see_own_usercapabilityperiods(self):
         other_user = TapirUserFactory.create()
         capability = CapabilityFactory.create(expiring=True)
-        other_user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=other_user_capability,
+            shift_user_data=other_user.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
         logged_in_user = self.login_as_normal_user()
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=logged_in_user.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=logged_in_user.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
@@ -103,23 +109,25 @@ class TestUserCapabilityView(TapirFactoryTestBase):
         self.assertNotIn(other_user.last_name, response_content)
         self.assertIn(logged_in_user.last_name, response_content)
 
-    def test_member_office_can_see_all_usercapabilitiyperiods(self):
+    def test_member_office_can_see_all_usercapabilityperiods(self):
         other_user_1 = TapirUserFactory.create()
         capability = CapabilityFactory.create(expiring=True)
-        other_user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user_1.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=other_user_capability,
+            shift_user_data=other_user_1.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )
         other_user_2 = TapirUserFactory.create()
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=other_user_2.shift_user_data, capability=capability
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=other_user_2.shift_user_data,
+            capability=capability,
             start_date=datetime.date(year=2026, month=1, day=1),
             end_date=datetime.date(year=2026, month=12, day=31),
         )

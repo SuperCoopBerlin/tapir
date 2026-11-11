@@ -3,6 +3,7 @@ import json
 
 from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
 from django.db.models import Q
 from django.forms import (
     BooleanField,
@@ -990,22 +991,14 @@ class UserCapabilityValidityForm(forms.ModelForm):
             return cleaned_data
 
         shift_user_data = get_object_or_404(ShiftUserData, user=user)
-        cleaned_data["shift_user_data"] = shift_user_data
-
-        if capability:
-            existing = UserCapability.objects.filter(
-                shift_user_data=shift_user_data,
-                capability=capability,
-            ).first()
-            self.instance.user_capability = existing or UserCapability(
-                shift_user_data=shift_user_data,
-                capability=capability,
-            )
+        self.instance.shift_user_data = shift_user_data
+        self.instance.capability = capability
 
         # Überschneidungsprüfung nur, wenn die UserCapability bereits gespeichert ist
-        if self.instance.user_capability.pk and start_date and end_date:
+        if start_date and end_date:
             overlapping = UserCapabilityValidity.objects.filter(
-                user_capability=self.instance.user_capability,
+                shift_user_data=shift_user_data,
+                capability=capability,
             ).exclude(Q(end_date__lt=start_date) | Q(start_date__gt=end_date))
 
             if self.instance.pk:
@@ -1019,11 +1012,10 @@ class UserCapabilityValidityForm(forms.ModelForm):
         return cleaned_data
 
     def save(self, commit=True):
-        user_capability = self.instance.user_capability
-        if user_capability.pk is None:
-            user_capability, _created = UserCapability.objects.get_or_create(
-                shift_user_data=user_capability.shift_user_data,
-                capability=user_capability.capability,
-            )
-            self.instance.user_capability = user_capability
+        with transaction.atomic():
+            if commit:
+                UserCapability.objects.get_or_create(
+                    shift_user_data=self.instance.shift_user_data,
+                    capability=self.instance.capability,
+                )
         return super().save(commit=commit)

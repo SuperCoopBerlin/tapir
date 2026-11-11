@@ -137,12 +137,13 @@ class UserCapabilityValidityFormAdditionalTest(
         )
 
     def test_clean_endDateEqualsExistingStart_isInvalid(self):
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
             start_date=datetime.date(2026, 3, 1),
             end_date=datetime.date(2026, 3, 31),
         )
@@ -177,13 +178,14 @@ class UserCapabilityValidityFormAdditionalTest(
 
     def test_init_existingPeriod_suggestsDayAfterEnd(self):
 
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
 
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 5, 31),
         )
@@ -202,12 +204,13 @@ class UserCapabilityValidityFormAdditionalTest(
         self.assertEqual(form.initial["start_date"], datetime.date(2026, 6, 1))
 
     def test_clean_defaultValidityOverlapsExisting_isInvalid(self):
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 6, 30),
         )
@@ -362,12 +365,13 @@ class UserCapabilityValidityFormAdditionalTest(
         )
 
     def test_clean_adjacentToExistingPeriod_createsValidityPeriod(self):
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
             start_date=datetime.date(2026, 1, 1),
             end_date=datetime.date(2026, 5, 31),
         )
@@ -394,12 +398,13 @@ class UserCapabilityValidityFormAdditionalTest(
         )
 
     def test_clean_newPeriodContainsExisting_isInvalid(self):
-        user_capability = UserCapabilityFactory(
+        UserCapabilityFactory(
             shift_user_data=self.shift_user_data,
             capability=self.capability,
         )
         UserCapabilityValidityFactory.create(
-            user_capability=user_capability,
+            shift_user_data=self.shift_user_data,
+            capability=self.capability,
             start_date=datetime.date(2026, 3, 1),
             end_date=datetime.date(2026, 3, 31),
         )

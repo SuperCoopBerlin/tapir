@@ -742,7 +742,6 @@ class UserCapabilityListView(
             "capability",
         ).prefetch_related(
             "capability__capabilitytranslation_set",
-            "validity_periods",
         )
 
     def get_context_data(self, **kwargs):
@@ -780,15 +779,15 @@ class UserCapabilityValidityTable(django_tables2.Table):
         template_name = TAPIR_TABLE_TEMPLATE
         fields = [
             "id",
-            "user_capability__shift_user_data__user",
-            "user_capability__capability__get_current_translation__name",
+            "shift_user_data__user",
+            "capability__get_current_translation__name",
             "start_date",
             "end_date",
         ]
         sequence = (
             "id",
-            "user_capability__shift_user_data__user",
-            "user_capability__capability__get_current_translation__name",
+            "shift_user_data__user",
+            "capability__get_current_translation__name",
             "start_date",
             "end_date",
             "status",
@@ -797,11 +796,9 @@ class UserCapabilityValidityTable(django_tables2.Table):
         order_by = "-start_date"
         attrs = {"class": TAPIR_TABLE_CLASSES}
 
-    user_capability__shift_user_data__user = django_tables2.Column(
-        verbose_name=_("Member")
-    )
+    shift_user_data__user = django_tables2.Column(verbose_name=_("Member"))
 
-    user_capability__capability__get_current_translation__name = django_tables2.Column(
+    capability__get_current_translation__name = django_tables2.Column(
         verbose_name=_("Qualification")
     )
     status = django_tables2.TemplateColumn(
@@ -825,11 +822,9 @@ class UserCapabilityValidityTable(django_tables2.Table):
     def before_render(self, request):
         self.request = request
 
-    def render_user_capability__shift_user_data__user(
-        self, value, record: UserCapabilityValidity
-    ):
+    def render_shift_user_data__user(self, value, record: UserCapabilityValidity):
         return UserUtils.build_html_link_for_viewer(
-            record.user_capability.shift_user_data.user, self.request.user
+            record.shift_user_data.user, self.request.user
         )
 
     def render_start_date(self, value, record: UserCapabilityValidity):
@@ -852,24 +847,20 @@ class UserCapabilityValidityListView(
         queryset = super().get_queryset()
 
         # Nur Gültigkeitszeiträume von Capabilities mit can_expire=True
-        queryset = queryset.filter(
-            user_capability__capability__can_expire=True
-        ).distinct()
+        queryset = queryset.filter(capability__can_expire=True).distinct()
 
         if not self.request.user.has_perm(PERMISSION_SHIFTS_MANAGE):
             queryset = queryset.filter(
-                user_capability__shift_user_data__id=self.request.user.shift_user_data.id
+                shift_user_data__id=self.request.user.shift_user_data.id
             )
 
         shift_user_data_id = self.request.GET.get("shift_user_data_id", None)
         if shift_user_data_id is not None:
-            queryset = queryset.filter(
-                user_capability__shift_user_data__id=shift_user_data_id
-            )
+            queryset = queryset.filter(shift_user_data__id=shift_user_data_id)
 
         return (
-            queryset.select_related("user_capability__capability")
-            .prefetch_related("user_capability__capability")
+            queryset.select_related("capability")
+            .prefetch_related("capability")
             .order_by("-start_date")
         )
 
@@ -922,7 +913,7 @@ class UserCapabilityValidityCreateView(
         return super().form_valid(form)
 
     def get_success_url(self):
-        shift_user_data = self.object.user_capability.shift_user_data
+        shift_user_data = self.object.shift_user_data
         return (
             reverse("shifts:usercapabilityvalidity_list")
             + f"?shift_user_data_id={shift_user_data.id}"

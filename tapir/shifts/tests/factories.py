@@ -178,6 +178,7 @@ class UserCapabilityValidityFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = UserCapabilityValidity
 
-    user_capability = factory.SubFactory(UserCapabilityFactory)
+    shift_user_data = factory.SubFactory(ShiftUserDataFactory)
+    capability = factory.SubFactory(CapabilityFactory)
     start_date = factory.Faker("date_object")
     end_date = factory.Faker("date_object")

@@ -254,7 +254,7 @@ def generate_shift_user_datas(tapir_users):
 
     shift_user_datas = ShiftUserData.objects.bulk_create(shift_user_datas)
     for shift_user_data in shift_user_datas:
-        user_capability = UserCapability.objects.create(
+        UserCapability.objects.create(
             shift_user_data=shift_user_data, capability=expiring_capability
         )
         validity_periods = []
@@ -299,7 +299,8 @@ def generate_shift_user_datas(tapir_users):
 
         for period in validity_periods:
             UserCapabilityValidity.objects.create(
-                user_capability=user_capability,
+                shift_user_data=shift_user_data,
+                capability=expiring_capability,
                 start_date=period["start_date"],
                 end_date=period["end_date"],
             )

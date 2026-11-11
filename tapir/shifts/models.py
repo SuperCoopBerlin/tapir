@@ -21,6 +21,7 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
+from tapir.utils import user_utils
 from tapir.utils.models import PREFERRED_LANGUAGES, DurationModelMixin
 from tapir.utils.shortcuts import (
     compare_languages_english_goes_first,
@@ -1158,6 +1159,13 @@ class UserCapability(models.Model):
     def __str__(self):
         return f"{self.shift_user_data.user.get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)} - {self.capability.get_current_translation().name}"
 
+    @property
+    def validity_periods(self):
+        return UserCapabilityValidity.objects.filter(
+            shift_user_data_id=self.shift_user_data.id,
+            capability_id=self.capability.id,
+        )
+
     def get_current_validity_period(self) -> UserCapabilityValidity | None:
         today = timezone.localdate()
         return self.validity_periods.filter(
@@ -1246,10 +1254,15 @@ class UserCapability(models.Model):
 
 
 class UserCapabilityValidity(DurationModelMixin, models.Model):
-    user_capability = models.ForeignKey(
-        UserCapability,
+    shift_user_data = models.ForeignKey(
+        ShiftUserData,
         on_delete=models.CASCADE,
-        related_name="validity_periods",
+        related_name="capability_valditiy_periods",
+    )
+    capability = models.ForeignKey(
+        Capability,
+        on_delete=models.CASCADE,
+        related_name="user_valdidity_periods",
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -1257,17 +1270,24 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
 
     class Meta:
         ordering = ["start_date"]
+        indexes = [
+            models.Index(
+                fields=["shift_user_data", "capability"], name="ucv_user_capability_idx"
+            )
+        ]
 
     def __str__(self):
-        return f"{self.user_capability} ({self.start_date} - {self.end_date})"
+        user = self.shift_user_data.user.get_display_name(
+            user_utils.DISPLAY_NAME_TYPE_FULL
+        )
+        return f"{user} - {self.capability.get_current_translation().name} ({self.start_date} - {self.end_date})"
 
     def clean(self):
         super().clean()
-        if self.user_capability_id is None:
+        if self.capability_id is None:
             return
-        capability = self.user_capability.capability
 
-        if not capability.can_expire and (self.start_date or self.end_date):
+        if not self.capability.can_expire and (self.start_date or self.end_date):
             raise ValidationError(
                 _(
                     "For a capability that cannot expire, no start or end date may be set."
