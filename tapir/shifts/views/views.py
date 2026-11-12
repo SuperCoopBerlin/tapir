@@ -710,7 +710,7 @@ class UserCapabilityTable(django_tables2.Table):
         )
 
     def render_effective_end_date(self, value, record: UserCapability):
-        return (UserCapabilityService.get_effective_end_date(record),)
+        return UserCapabilityService.get_effective_end_date(record)
 
 
 class UserCapabilityListView(
