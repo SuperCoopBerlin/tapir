@@ -98,11 +98,13 @@
     <div class="row m-1">
         <div class="col-12 col-sm-4 fw-bold text-sm-end">{% translate "Qualifications" %}:</div>
         <div class="col-12 col-sm-8">
-            {% if user.shift_user_data.capabilities.all %}
-                {{ user.shift_user_data.get_capabilities_display }}
-            {% else %}
-                {% translate "None" context "No qualifications" %}
-            {% endif %}
+            {% for uc in user.shift_user_data.capability_assignments.all %}
+                {% if perms.accounts.manage and uc.capability.can_expire %}
+                    <a href="{% url 'shifts:validity_create_user_capability' user.pk uc.capability.pk %}">{{ uc.get_display_html }}</a>
+                {% else %}{{ uc.get_display_html }}{% endif %}{% if not forloop.last %},
+                {% endif %}
+            {% empty %}{% translate "None" context "No qualifications" %}
+            {% endfor %}
             <a href="{% url 'shifts:usercapability_overview' %}?shift_user_data_id={{ user.shift_user_data.id }}"
                class="{% tapir_button_link %} btn-sm"
                id="capabalities_button">

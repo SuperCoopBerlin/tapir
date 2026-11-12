@@ -95,7 +95,7 @@
                             <div>&nbsp;</div>
                             {% if attendance.user.shift_user_data.capabilities.all|length > 0 %}
                                 <span class="small-text">
-                                    {% translate "Has qualifications: " %}{{ attendance.user.shift_user_data.get_capabilities_display }}
+                                    {% translate "Has qualifications: " %}{{ attendance.user.shift_user_data.get_capabilities_display_name }}
                                 </span>
                             {% endif %}
                         {% endif %}

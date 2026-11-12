@@ -268,7 +268,7 @@
                                     {% endif %}
                                     <div class="small-text" style="line-height:1.0;">
                                         {% if attendance.user.shift_user_data.capabilities.all|length > 0 %}
-                                            <i class="material-icons small-text" style="vertical-align: middle;">school</i> {{ attendance.user.shift_user_data.get_capabilities_display }}
+                                            <i class="material-icons small-text" style="vertical-align: middle;">school</i> {{ attendance.user.shift_user_data.get_capabilities_display_name }}
                                         {% endif %}
                                     </div>
                                 {% endif %}

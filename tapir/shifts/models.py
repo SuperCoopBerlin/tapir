@@ -1067,7 +1067,7 @@ class ShiftUserData(models.Model):
 
     def get_capabilities_display(self):
         capabilities_display = [
-            capability_assignment.get_display()
+            capability_assignment.get_display_name()
             for capability_assignment in self.capability_assignments.select_related(
                 "capability"
             ).prefetch_related("capability__capabilitytranslation_set")
@@ -1179,7 +1179,7 @@ class UserCapability(models.Model):
             return True
         return UserCapabilityService.get_status(self) != CapabilityStatus.ACTIVE
 
-    def get_display(self) -> str:
+    def get_display_name(self) -> str:
         name = self.capability.get_current_translation().name
         status = UserCapabilityService.get_status(self)
         if status == CapabilityStatus.EXPIRES_SOON:
@@ -1189,6 +1189,19 @@ class UserCapability(models.Model):
             return f"❌ {name}"
 
         return name
+
+    def get_display_html(self):
+        name = self.capability.get_current_translation().name
+        status = UserCapabilityService.get_status(self)
+
+        if status == CapabilityStatus.ACTIVE or not self.capability.can_expire:
+            return format_html("{}", name)
+
+        icon = "⚠️" if status == CapabilityStatus.EXPIRES_SOON else "❌"
+        tooltip = CapabilityStatus(status).label
+        span = format_html('<span title="{}">{} {}</span>', tooltip, icon, name)
+
+        return span
 
 
 class UserCapabilityValidity(DurationModelMixin, models.Model):

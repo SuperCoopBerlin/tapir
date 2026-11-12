@@ -947,7 +947,7 @@ class UserCapabilityValidityDeleteView(
     def get_success_url(self):
         shift_user_data = get_object_or_404(
             UserCapabilityValidity, pk=self.kwargs["pk"]
-        ).user_capability.shift_user_data
+        ).shift_user_data
         return (
             reverse("shifts:usercapabilityvalidity_list")
             + f"?shift_user_data_id={shift_user_data.id}"
