@@ -21,7 +21,6 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
-from tapir.utils import user_utils
 from tapir.utils.models import PREFERRED_LANGUAGES, DurationModelMixin
 from tapir.utils.shortcuts import (
     compare_languages_english_goes_first,
@@ -1280,7 +1279,7 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
 
     def __str__(self):
         user = self.shift_user_data.user.get_display_name(
-            user_utils.DISPLAY_NAME_TYPE_FULL
+            UserUtils.DISPLAY_NAME_TYPE_FULL
         )
         return f"{user} - {self.capability.get_current_translation().name} ({self.start_date} - {self.end_date})"
 
