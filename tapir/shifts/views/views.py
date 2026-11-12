@@ -6,12 +6,13 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.management import call_command
 from django.db import transaction
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, OuterRef, Q, Subquery, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.template.defaulttags import register
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 from django.views import generic
 from django.views.generic import (
@@ -681,7 +682,8 @@ class UserCapabilityTable(django_tables2.Table):
     shift_user_data__user = django_tables2.Column(verbose_name=_("Member"))
 
     capability__get_current_translation__name = django_tables2.Column(
-        verbose_name=_("Qualification")
+        verbose_name=_("Qualification"),
+        order_by=("qualification_sort",),
     )
 
     status = django_tables2.TemplateColumn(
@@ -722,7 +724,19 @@ class UserCapabilityListView(
     paginate_by = 25
 
     def get_queryset(self):
-        queryset = super().get_queryset().order_by("pk")
+        queryset = (
+            super()
+            .get_queryset()
+            .order_by("pk")
+            .annotate(
+                qualification_sort=Subquery(
+                    CapabilityTranslation.objects.filter(
+                        capability=OuterRef("capability"),
+                        language=get_language(),
+                    ).values("name")
+                )
+            )
+        )
 
         if not self.request.user.has_perm(PERMISSION_SHIFTS_MANAGE):
             queryset = queryset.filter(
