@@ -287,7 +287,9 @@ class Capability(models.Model):
         _("Default Validity Period (months)"),
         null=True,
         blank=True,
-        help_text=_("Default validity period in days if no explicit end date is set."),
+        help_text=_(
+            "Default validity period in months if no explicit end date is set."
+        ),
     )
     show_only_when_not_active = models.BooleanField(
         default=False,
