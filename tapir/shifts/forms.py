@@ -47,6 +47,7 @@ from tapir.shifts.models import (
     get_staffingstatus_choices,
     get_staffingstatus_defaults,
 )
+from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.utils.forms import DateInputTapir
 from tapir.utils.user_utils import UserUtils
 
@@ -967,7 +968,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
                 capability=capability,
             ).first()
             if running:
-                effective_end = running.get_effective_end_date()
+                effective_end = UserCapabilityService.get_effective_end_date(running)
                 if effective_end is not None:
                     self.initial["start_date"] = effective_end + datetime.timedelta(
                         days=1

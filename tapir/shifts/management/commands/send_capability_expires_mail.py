@@ -7,6 +7,7 @@ from django.db import transaction
 from tapir.core.services.send_mail_service import SendMailService
 from tapir.shifts.emails.capability_expires_email import CapabilityExpiresEmailBuilder
 from tapir.shifts.models import UserCapability
+from tapir.shifts.services.usercapability import UserCapabilityService
 
 
 class Command(BaseCommand):
@@ -14,7 +15,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         for usercapability in UserCapability.objects.all():
-            if usercapability.expires_soon(
+            if UserCapabilityService.expires_soon(
+                user_capability=usercapability,
                 min_timedelta=timedelta(weeks=7, days=6),
                 max_timedelta=timedelta(weeks=8),
             ):

@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.db.models import Max, Sum
+from django.db.models import Sum
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 from django.urls import reverse
@@ -21,6 +21,7 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
+from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.utils.models import PREFERRED_LANGUAGES, DurationModelMixin
 from tapir.utils.shortcuts import (
     compare_languages_english_goes_first,
@@ -1167,90 +1168,24 @@ class UserCapability(models.Model):
             capability_id=self.capability.id,
         )
 
-    def get_current_validity_period(self) -> UserCapabilityValidity | None:
-        today = timezone.localdate()
-        return self.validity_periods.filter(
-            start_date__lte=today,
-            end_date__gte=today,
-        ).first()
-
-    def expires_soon(
-        self,
-        min_timedelta: None | timedelta = None,
-        max_timedelta: None | timedelta = None,
-    ) -> bool:
-        if min_timedelta is None:
-            min_timedelta = timedelta(0)
-        if max_timedelta is None:
-            max_timedelta = timedelta(weeks=8)
-        days_left = self.time_until_expiration()
-        return days_left is not None and min_timedelta < days_left <= max_timedelta
-
-    def get_status(self):
-        if self.pk is None:
-            raise ValueError("UserCapability was deleted. Status not available")
-        today = timezone.localdate()
-        current = self.get_current_validity_period()
-        if current is None and self.capability.can_expire:
-            future = self.validity_periods.filter(start_date__gt=today).first()
-            if future is not None:
-                return CapabilityStatus.NOT_STARTED
-            return CapabilityStatus.EXPIRED
-
-        if self.expires_soon():
-            return CapabilityStatus.EXPIRES_SOON
-
-        return CapabilityStatus.ACTIVE
-
     def get_status_label(self) -> str:
-        return self.get_status().label
+        return UserCapabilityService.get_status(self).label
 
     def get_badge_class(self) -> str:
-        return status_classes[self.get_status()]
-
-    def get_effective_end_date(self) -> datetime.date | None:
-        """
-        Returns the effective end date of this User-capability.
-
-        If one or more later validity periods exist (with or without a gap in between),
-        the end date of the next validity period is returned. Otherwise the
-        end date of the current validity period is returned.
-        Returns None if there is no current validity period or it has no end date.
-        """
-        current = self.get_current_validity_period()
-        if current is None:
-            return None
-
-        next_validities = self.validity_periods.filter(
-            start_date__gt=current.start_date
-        )
-
-        max_later_end = next_validities.aggregate(max_end=Max("end_date"))["max_end"]
-        if max_later_end is None:
-            return current.end_date
-
-        return max(current.end_date, max_later_end)
-
-    def time_until_expiration(self) -> timedelta | None:
-        effective_end_date = self.get_effective_end_date()
-        if effective_end_date is None:
-            return None
-
-        today = timezone.localdate()
-        return effective_end_date - today
+        return status_classes[UserCapabilityService.get_status(self)]
 
     def is_shown(self):
         if not self.capability.show_only_when_not_active:
             return True
-        return self.get_status() != CapabilityStatus.ACTIVE
+        return UserCapabilityService.get_status(self) != CapabilityStatus.ACTIVE
 
     def get_display(self) -> str:
         name = self.capability.get_current_translation().name
-
-        if self.get_status() == CapabilityStatus.EXPIRES_SOON:
+        status = UserCapabilityService.get_status(self)
+        if status == CapabilityStatus.EXPIRES_SOON:
             return f"⚠️ {name}"
 
-        if self.get_status() != CapabilityStatus.ACTIVE:
+        if status != CapabilityStatus.ACTIVE:
             return f"❌ {name}"
 
         return name

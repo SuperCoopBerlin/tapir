@@ -2,6 +2,7 @@ import datetime
 
 from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.shifts.models import CapabilityStatus, UserCapability, UserCapabilityValidity
+from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
     CapabilityTranslationFactory,
@@ -33,7 +34,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_noValidityPeriod_returnsExpired(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -41,7 +44,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
 
-        self.assertEqual(CapabilityStatus.EXPIRED, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.EXPIRED, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_futureValidityPeriod_returnsNotStarted(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -58,7 +63,10 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.NOT_STARTED, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.NOT_STARTED,
+            UserCapabilityService.get_status(user_capability),
+        )
 
     def test_getStatus_noValidityPeriodAndCapabilityCannotExpire_returnsActive(self):
         capability = CapabilityFactory.create(expiring=False)
@@ -69,7 +77,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         user_capability = UserCapabilityFactory.create(capability=capability)
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_ValidityPeriodJustStarted_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -86,7 +96,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_expiresVeryShortly_returnsExpiresSoon(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -103,7 +115,10 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=6, day=18),
         )
 
-        self.assertEqual(CapabilityStatus.EXPIRES_SOON, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.EXPIRES_SOON,
+            UserCapabilityService.get_status(user_capability),
+        )
 
     def test_getStatus_expiresAfter8Weeks_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -120,7 +135,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=8, day=11),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_multipleValidityPeriodsAndCurrentIsActive_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -152,7 +169,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2025, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_multipleValidityPeriodsWithGap_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -177,7 +196,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2025, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_expiredAndFutureValidityPeriods_returnsNotStarted(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -202,7 +223,10 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.NOT_STARTED, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.NOT_STARTED,
+            UserCapabilityService.get_status(user_capability),
+        )
 
     def test_getStatus_boundaryCaseExactlyExpiring_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -219,7 +243,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=self.NOW,
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_boundaryCaseStartingToday_returnsActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -236,7 +262,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getStatus_validityOfOtherUser_isIgnored(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -251,7 +279,9 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             start_date=datetime.date(year=2024, month=1, day=1),
             end_date=datetime.date(year=2024, month=12, day=31),
         )
-        self.assertEqual(CapabilityStatus.EXPIRED, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.EXPIRED, UserCapabilityService.get_status(user_capability)
+        )
 
     def test_getEffectiveEndDate_multipleValidies_returnsEnddateOfLastValidity(self):
         capability = CapabilityFactory.create(expiring=True, translations=["en"])
@@ -278,7 +308,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(
             datetime.date(year=2025, month=12, day=31),
-            user_capability.get_effective_end_date(),
+            UserCapabilityService.get_effective_end_date(user_capability),
         )
 
     def test_getEffectiveEndDate_ValidityOfOtherUsers_ignored(self):
@@ -302,7 +332,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         )
         self.assertEqual(
             datetime.date(year=2024, month=6, day=30),
-            user_capability.get_effective_end_date(),
+            UserCapabilityService.get_effective_end_date(user_capability),
         )
 
     def test_getStatus_revokedCapability_keepsValidityPeriods(self):
@@ -323,7 +353,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         self.assertFalse(shift_user_data.capabilities.filter(pk=capability.pk).exists())
         self.assertTrue(UserCapabilityValidity.objects.filter(pk=validity.pk).exists())
         with self.assertRaises(ValueError):
-            user_capability.get_status()
+            UserCapabilityService.get_status(user_capability)
 
     def test_getStatus_storedCapability_StatusActive(self):
         capability = CapabilityFactory.create(expiring=True)
@@ -346,4 +376,6 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             shift_user_data=shift_user_data, capability=capability
         )
 
-        self.assertEqual(CapabilityStatus.ACTIVE, user_capability.get_status())
+        self.assertEqual(
+            CapabilityStatus.ACTIVE, UserCapabilityService.get_status(user_capability)
+        )

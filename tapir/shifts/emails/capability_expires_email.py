@@ -3,6 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
 from tapir.shifts.models import UserCapability
+from tapir.shifts.services.usercapability import UserCapabilityService
 
 
 class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
@@ -37,7 +38,9 @@ class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
     def get_extra_context(self) -> dict:
         return {
             "capability": self.usercapability.capability,
-            "end_date": self.usercapability.get_effective_end_date(),
+            "end_date": UserCapabilityService.get_effective_end_date(
+                self.usercapability
+            ),
             "url_member_manual": "https://wiki.supercoop.de/wiki/Qualification",
         }
 

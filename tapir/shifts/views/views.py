@@ -71,6 +71,7 @@ from tapir.shifts.models import (
     UserCapabilityValidity,
 )
 from tapir.shifts.services.shift_watch_creation_service import ShiftWatchCreator
+from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.shifts.templatetags.shifts import shift_name_as_class
 from tapir.utils.expection_utils import TapirException
 from tapir.utils.user_utils import UserUtils
@@ -709,7 +710,7 @@ class UserCapabilityTable(django_tables2.Table):
         )
 
     def render_effective_end_date(self, value, record: UserCapability):
-        return record.get_effective_end_date()
+        return (UserCapabilityService.get_effective_end_date(record),)
 
 
 class UserCapabilityListView(
