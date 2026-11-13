@@ -756,6 +756,14 @@ class UserCapabilityFilter(django_filters.FilterSet):
         ]
         return queryset.filter(id__in=user_capability_id)
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        user = getattr(self.request, "user", None)
+        if user and not user.has_perm(PERMISSION_SHIFTS_MANAGE):
+            self.filters["shift_user_data_id"].queryset = ShiftUserData.objects.filter(
+                pk=user.shift_user_data.pk
+            )
+
 
 class UserCapabilityListView(
     LoginRequiredMixin,

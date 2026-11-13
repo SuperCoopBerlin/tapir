@@ -16,21 +16,23 @@
     <div class="card mb-2">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5>{{ card_title }}</h5>
-            <div>
-                <button class="{% tapir_button_link_to_action %} m-1"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseFilter"
-                        aria-expanded="false"
-                        aria-controls="collapseFilter">
-                    {% translate "Filters" %}
-                    <span class="material-icons">unfold_more</span>
-                </button>
-            </div>
+            {% if perms.accounts.manage %}
+                <div>
+                    <button class="{% tapir_button_link_to_action %} m-1"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapseFilter"
+                            aria-expanded="false"
+                            aria-controls="collapseFilter">
+                        {% translate "Filters" %}
+                        <span class="material-icons">unfold_more</span>
+                    </button>
+                </div>
+            {% endif %}
         </div>
         <ul class="list-group list-group-flush">
             <li class="list-group-item collapse" id="collapseFilter">
-                {% if filter %}
+                {% if filter and perms.accounts.manage %}
                     <form action="" method="get" class="form user-capability-form">
                         {% bootstrap_form filter.form %}
                         <button type="submit" class="{% tapir_button_link %}">
