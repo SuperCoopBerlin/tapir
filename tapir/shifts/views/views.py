@@ -1,6 +1,7 @@
 import datetime
 from typing import Any
 
+import django_filters
 import django_tables2
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
@@ -24,6 +25,7 @@ from django.views.generic import (
     UpdateView,
 )
 from django.views.generic.edit import FormView
+from django_filters.views import FilterView
 from django_tables2 import SingleTableView
 from django_tables2.export import ExportMixin
 
@@ -55,6 +57,7 @@ from tapir.shifts.forms import (
 )
 from tapir.shifts.models import (
     SHIFT_ATTENDANCE_STATES,
+    CapabilityStatus,
     CapabilityTranslation,
     RecurringShiftWatch,
     Shift,
@@ -713,15 +716,38 @@ class UserCapabilityTable(django_tables2.Table):
         return UserCapabilityService.get_effective_end_date(record)
 
 
+class UserCapabilityFilter(django_filters.FilterSet):
+    class Meta:
+        model = UserCapability
+        fields = ["capability"]
+
+    status = django_filters.ChoiceFilter(
+        choices=CapabilityStatus.choices,
+        method="status_filter",
+        label=_("Status"),
+    )
+
+    @staticmethod
+    def status_filter(queryset, name, value):
+        user_capability_id = [
+            user_capability.id
+            for user_capability in queryset
+            if UserCapabilityService.get_status(user_capability) == value
+        ]
+        return queryset.filter(id__in=user_capability_id)
+
+
 class UserCapabilityListView(
     LoginRequiredMixin,
     ExportMixin,
+    FilterView,
     SingleTableView,
 ):
     model = UserCapability
     table_class = UserCapabilityTable
     template_name = "shifts/usercapability_overview.html"
     context_object_name = "capabilities"
+    filterset_class = UserCapabilityFilter
     paginate_by = 25
 
     def get_queryset(self):
