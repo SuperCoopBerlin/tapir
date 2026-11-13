@@ -927,6 +927,13 @@ class UserCapabilityValidityCreateView(
     def form_valid(self, form):
         return super().form_valid(form)
 
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["page_title"] = _("Create validity period for qualification")
+        context["card_title"] = _("Create validity period for qualification")
+
+        return context
+
     def get_success_url(self):
         shift_user_data = self.object.shift_user_data
         return (
