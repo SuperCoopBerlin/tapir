@@ -48,6 +48,7 @@ from tapir.settings import (
 )
 from tapir.shifts.emails.teamleader_page_updated_email import TeamleaderPageUpdatedEmail
 from tapir.shifts.forms import (
+    CapabilityChoiceField,
     CreateShiftAccountEntryForm,
     RecurringShiftWatchForm,
     ShiftUserDataForm,
@@ -57,6 +58,7 @@ from tapir.shifts.forms import (
 )
 from tapir.shifts.models import (
     SHIFT_ATTENDANCE_STATES,
+    Capability,
     CapabilityStatus,
     CapabilityTranslation,
     RecurringShiftWatch,
@@ -716,11 +718,19 @@ class UserCapabilityTable(django_tables2.Table):
         return UserCapabilityService.get_effective_end_date(record)
 
 
+class CapabilityModelChoiceFilter(django_filters.ModelChoiceFilter):
+    field_class = CapabilityChoiceField
+
+
 class UserCapabilityFilter(django_filters.FilterSet):
     class Meta:
         model = UserCapability
         fields = ["capability"]
 
+    capability = CapabilityModelChoiceFilter(
+        queryset=Capability.objects.all(),
+        label=_("Qualification"),
+    )
     status = django_filters.ChoiceFilter(
         choices=CapabilityStatus.choices,
         method="status_filter",
