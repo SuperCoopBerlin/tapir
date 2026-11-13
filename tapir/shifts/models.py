@@ -1065,7 +1065,7 @@ class ShiftUserData(models.Model):
 
     objects = ShiftUserDataQuerySet.as_manager()
 
-    def get_capabilities_display(self):
+    def get_capabilities_display_name(self):
         capabilities_display = [
             capability_assignment.get_display_name()
             for capability_assignment in self.capability_assignments.select_related(
