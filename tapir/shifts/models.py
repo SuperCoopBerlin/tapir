@@ -1238,7 +1238,7 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
         if self.capability_id is None:
             return
 
-        if not self.capability.can_expire and (self.start_date or self.end_date):
+        if not self.capability.can_expire:
             raise ValidationError(
                 _(
                     "For a capability that cannot expire, no start or end date may be set."
