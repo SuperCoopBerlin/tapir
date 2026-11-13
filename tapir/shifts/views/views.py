@@ -51,6 +51,7 @@ from tapir.shifts.forms import (
     CapabilityChoiceField,
     CreateShiftAccountEntryForm,
     RecurringShiftWatchForm,
+    ShiftUserDataChoiceField,
     ShiftUserDataForm,
     ShiftWatchForm,
     TeamleaderPageForm,
@@ -722,11 +723,20 @@ class CapabilityModelChoiceFilter(django_filters.ModelChoiceFilter):
     field_class = CapabilityChoiceField
 
 
+class ShiftUserDataModelChoiceFilter(django_filters.ModelChoiceFilter):
+    field_class = ShiftUserDataChoiceField
+
+
 class UserCapabilityFilter(django_filters.FilterSet):
     class Meta:
         model = UserCapability
-        fields = ["capability"]
+        fields = ["capability", "shift_user_data_id"]
 
+    shift_user_data_id = ShiftUserDataModelChoiceFilter(
+        field_name="shift_user_data",
+        queryset=ShiftUserData.objects.select_related("user").all(),
+        label=_("Member"),
+    )
     capability = CapabilityModelChoiceFilter(
         queryset=Capability.objects.all(),
         label=_("Qualification"),
@@ -780,13 +790,13 @@ class UserCapabilityListView(
                 shift_user_data__id=self.request.user.shift_user_data.id
             )
 
-        shift_user_data_id = self.request.GET.get("shift_user_data_id", None)
-        if shift_user_data_id is not None:
-            queryset = queryset.filter(shift_user_data__id=shift_user_data_id)
+        shift_user_data_id = self.request.GET.get("shift_user_data_id")
+        if shift_user_data_id:
+            queryset = queryset.filter(shift_user_data_id=shift_user_data_id)
 
-        capability_id = self.request.GET.get("capability_id", None)
-        if capability_id is not None:
-            queryset = queryset.filter(capability__id=capability_id)
+        capability_id = self.request.GET.get("capability_id")
+        if capability_id:
+            queryset = queryset.filter(capability_id=capability_id)
 
         return queryset.select_related(
             "shift_user_data__user",
@@ -798,8 +808,8 @@ class UserCapabilityListView(
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        shift_user_data_id = self.request.GET.get("shift_user_data_id", None)
-        if shift_user_data_id is not None:
+        shift_user_data_id = self.request.GET.get("shift_user_data_id")
+        if shift_user_data_id:
             shift_user_data = ShiftUserData.objects.get(pk=shift_user_data_id)
             context["shift_user_data"] = shift_user_data
             context["target_user"] = shift_user_data.user

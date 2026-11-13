@@ -922,6 +922,11 @@ class CapabilityChoiceField(forms.ModelChoiceField):
         return translation.name if translation else f"Capability #{obj.pk}"
 
 
+class ShiftUserDataChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return UserChoiceField.label_from_instance(self, obj.user)
+
+
 class UserCapabilityValidityForm(forms.ModelForm):
     user = UserChoiceField(
         queryset=TapirUser.objects.all(), label=_("Member"), required=True
