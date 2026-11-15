@@ -26,28 +26,28 @@
                 <h5 class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <span>{% translate "Personal Data" %}</span>
                     <span class="d-flex justify-content-end flex-fill flex-wrap gap-2">
-                        <a class="{% tapir_button_link_to_action %}"
+                        <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                            href="{% url 'accounts:mail_settings' object.pk %}">
                             <span class="material-icons">mail</span>{% translate "Mails" %}
                         </a>
                         {% if perms.group.manage %}
-                            <a class="{% tapir_button_link_to_action %}"
+                            <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                                href="{% url 'accounts:edit_user_ldap_groups' object.pk %}">
                                 <span class="material-icons">badge</span>{% translate "Edit groups" %}
                             </a>
                         {% endif %}
-                        <a class="{% tapir_button_link_to_action %}"
+                        <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                            href="{% url 'accounts:edit_username' object.pk %}">
                             <span class="material-icons">fingerprint</span>{% translate "Edit username" %}
                         </a>
                         {% if perms.accounts.manage %}
-                            <a class="{% tapir_button_link_to_action %}"
+                            <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                                href="{% url 'accounts:user_update' object.pk %}"
                                id="tapir_user_edit_button">
                                 <span class="material-icons">edit</span>{% translate "Edit" %}
                             </a>
                         {% else %}
-                            <a class="{% tapir_button_link_to_action %}"
+                            <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                                href="{% url 'accounts:user_update_self' object.pk %}">
                                 <span class="material-icons">edit</span>{% translate "Edit name and pronouns" %}
                             </a>
@@ -138,7 +138,9 @@
                                 <form method="post"
                                       action="{% url 'accounts:send_user_welcome_email' object.pk %}">
                                     {% csrf_token %}
-                                    <button type="submit" class="{% tapir_button_action %} ms-3">
+                                    <button type="submit"
+                                            class="{% tapir_button_action %} ms-3"
+                                            {% if object.is_anonymized %}disabled{% endif %}>
                                         <span class="material-icons">send</span>{% translate "Resend account activation email" %}
                                     </button>
                                 </form>

@@ -16,11 +16,11 @@
                        href="{% url 'coop:user_profile_pdf' share_owner.pk %}">
                         <span class="material-icons">picture_as_pdf</span>{% translate "Summary" %}
                     </a>
-                    <a class="{% tapir_button_link %}"
+                    <a class="{% tapir_button_link %} {% if object.is_anonymized %}disabled{% endif %}"
                        href="{% url 'coop:shareowner_membership_confirmation' share_owner.pk %}">
                         <span class="material-icons">file_present</span>{% translate "Membership confirmation" %}
                     </a>
-                    <a class="{% tapir_button_link_to_action %}"
+                    <a class="{% tapir_button_link_to_action %} {% if object.is_anonymized %}disabled{% endif %}"
                        href="{% url 'coop:shareowner_update' share_owner.pk %}"
                        id="share_owner_edit_button">
                         <span class="material-icons">edit</span>{% translate "Edit" %}
