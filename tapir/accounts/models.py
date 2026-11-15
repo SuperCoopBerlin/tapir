@@ -94,6 +94,10 @@ class TapirUser(AbstractUser):
         max_length=16,
     )
 
+    anonymized_at = models.DateTimeField(
+        _("Anonymized at"), null=True, blank=True, editable=False
+    )
+
     objects = TapirUserManager()
 
     def __init__(self, *args, **kwargs):
@@ -125,6 +129,9 @@ class TapirUser(AbstractUser):
         return ", ".join(user_perms)
 
     def get_groups_display(self):
+        ldap_user = self.get_ldap_user()
+        if ldap_user is None:
+            return None
         group_names = self.get_ldap_user().group_names
         if len(group_names) == 0:
             return _("None")
@@ -141,6 +148,9 @@ class TapirUser(AbstractUser):
 
     def __build_cached_perms(self):
         self.__cached_perms = {}
+        ldap_user = self.get_ldap_user()
+        if ldap_user is None:
+            return
         for (
             permission_name,
             groups_that_have_this_permission,
@@ -208,6 +218,8 @@ class TapirUser(AbstractUser):
 
     def save(self, **kwargs):
         super().save(**kwargs)
+        if self.is_anonymized:
+            return
         ldap_user = self.get_ldap_user()
         if ldap_user:
             self.get_ldap_user().connection.modify_s(
@@ -245,6 +257,10 @@ class TapirUser(AbstractUser):
             return
         # It is important to check case-insensitive because the ldap auth uses case-insensitive search to look for users.
         raise ValidationError({"username": _("This username is already taken.")})
+
+    @property
+    def is_anonymized(self):
+        return self.anonymized_at is not None
 
 
 class UpdateTapirUserLogEntry(UpdateModelLogEntry):
