@@ -5,6 +5,7 @@ from django.contrib.auth.hashers import make_password
 from django.db import transaction
 from django.utils import timezone
 
+from tapir.log.models import LogEntry
 from tapir.utils.shortcuts import get_admin_ldap_connection
 
 logger = logging.getLogger(__name__)
@@ -49,6 +50,7 @@ class MemberAnonymizationService:
                 transaction.on_commit(lambda: self._delete_ldap_entry(old_dn))
 
         self.user.refresh_from_db()
+        LogEntry.objects.filter(user=self.user).delete()
         self.user.ldap_user = None
 
     def _anonymize_database(self):
