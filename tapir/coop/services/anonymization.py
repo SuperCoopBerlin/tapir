@@ -5,6 +5,7 @@ from django.contrib.auth.hashers import make_password
 from django.db import transaction
 from django.utils import timezone
 
+from tapir.accounts.models import TapirUser
 from tapir.coop.models import ShareOwner
 from tapir.log.models import LogEntry
 from tapir.utils.shortcuts import get_admin_ldap_connection
@@ -34,7 +35,7 @@ class UserAnonymizationService:
         "last_login": None,
     }
 
-    def __init__(self, user):
+    def __init__(self, user: TapirUser):
         self.user = user
 
     def anonymize(self):
@@ -97,7 +98,7 @@ class ShareOwnerAnonymizationService:
         "country": "",
     }
 
-    def __init__(self, share_owner):
+    def __init__(self, share_owner: ShareOwner):
         self.share_owner = share_owner
 
     def anonymize(self):
