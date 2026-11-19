@@ -96,6 +96,14 @@ class ShareOwner(models.Model):
     )
     create_account_reminder_email_sent = models.BooleanField(default=False)
 
+    anonymized_at = models.DateTimeField(
+        _("Anonymized at"), null=True, blank=True, default=None
+    )
+
+    @property
+    def is_anonymized(self):
+        return self.anonymized_at is not None
+
     class ShareOwnerQuerySet(models.QuerySet):
         def with_name(self, search_string: str):
             searches = [s for s in search_string.split(" ") if s != ""]
