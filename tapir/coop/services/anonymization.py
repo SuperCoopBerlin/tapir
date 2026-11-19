@@ -107,9 +107,6 @@ class ShareOwnerAnonymizationService:
             return
 
         with transaction.atomic():
-            if share_owner.user_id is not None:
-                UserAnonymizationService(share_owner.user).anonymize()
-
             type(share_owner).objects.filter(pk=share_owner.pk).update(
                 **self.CLEARED_FIELDS,
                 anonymized_at=timezone.now(),
