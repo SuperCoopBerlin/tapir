@@ -215,4 +215,9 @@ urlpatterns = [
         views.UserProfilePDFView.as_view(),
         name="user_profile_pdf",
     ),
+    path(
+        "member/<int:pk>/anonymize/",
+        views.AnonymizeView.as_view(),
+        name="member_anonymize",
+    ),
 ]

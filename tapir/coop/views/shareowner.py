@@ -19,7 +19,7 @@ from django.http import (
     HttpResponseForbidden,
     HttpResponseRedirect,
 )
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template import Context, Template, loader
 from django.urls import reverse
 from django.utils import timezone
@@ -71,6 +71,7 @@ from tapir.coop.models import (
     UpdateShareOwnerLogEntry,
     UpdateShareOwnershipLogEntry,
 )
+from tapir.coop.services.anonymization import AnonymizationService
 from tapir.coop.services.investing_status_service import InvestingStatusService
 from tapir.coop.services.membership_pause_service import MembershipPauseService
 from tapir.coop.services.number_of_shares_service import NumberOfSharesService
@@ -1127,3 +1128,37 @@ class UserProfilePDFView(
         filename = f"user-{self.object.pk}-profile.pdf"
         response["Content-Disposition"] = f'inline; filename="{filename}"'
         return response
+
+
+class AnonymizeView(PermissionRequiredMixin, View):
+    model = ShareOwner
+    permission_required = PERMISSION_COOP_MANAGE
+
+    def get_success_url(self):
+        return self.get_object().get_absolute_url()
+
+    def get_object(self):
+        return get_object_or_404(ShareOwner, pk=self.kwargs["pk"])
+
+    def get(self, request, *args, **kwargs):
+        obj = self.get_object()
+        return render(
+            request,
+            "coop/confirm_anonymize.html",
+            {
+                "target": obj,
+                "already_anonymized": obj.is_anonymized,
+                "cancel_url": self.get_success_url(),
+            },
+        )
+
+    def post(self, request, *args, **kwargs):
+        obj = self.get_object()
+        if obj.is_anonymized:
+            messages.info(request, _("Already anonymised"))
+        elif request.POST.get("confirm") == "yes":
+            AnonymizationService(obj).anonymize()
+            messages.success(request, _("The personal data has been deleted."))
+        else:
+            messages.warning(request, _("Something went wrong."))
+        return redirect(self.get_success_url())

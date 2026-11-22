@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}
+{% load utils %}
+{% load django_bootstrap5 %}
+{% load i18n %}
+{% load core %}
+{% block title %}
+    {% translate "Delete Personal data" %} {{ object }}
+{% endblock title %}
+{% block content %}
+    <div class="container">
+        <div class="card mb-2">
+            <h5 class="card-header">
+                <span>{% translate "Delete Personal data" %}</span>
+            </h5>
+            <div class="card-body">
+                {% if already_anonymized %}
+                    <p>{% translate "This data has been anonymised already" %}</p>
+                    <a href="{{ cancel_url }}">{% translate "Back" %}</a>
+                {% else %}
+                    <p>
+                        {% blocktranslate with target=target trimmed %}
+                            For <strong>{{ target }}</strong>, all personal data
+                            will be permanently deleted. The login will be blocked, the LDAP entry removed
+                            and log entries deleted.
+                        {% endblocktranslate %}
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-end">
+                            <button type="submit"
+                                    name="confirm"
+                                    value="yes"
+                                    class="btn tapir-btn btn-danger">
+                                <span class="material-icons">delete</span>
+                                {% translate "Delete permanently" %}
+                            </button>
+                            <a class="{% tapir_button_link %}" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock content %}
