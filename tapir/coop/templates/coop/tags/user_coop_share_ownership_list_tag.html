@@ -12,6 +12,10 @@
             </span>
             {% if perms.accounts.manage %}
                 <span class="d-flex justify-content-end flex-fill flex-wrap gap-2">
+                    <a class="{% tapir_button_custom 'danger' %}"
+                       href="{% url 'coop:member_anonymize' share_owner.pk %}">
+                        <span class="material-icons">bomb</span>{% translate "Delete personal data" %}
+                    </a>
                     <a class="{% tapir_button_link %}"
                        href="{% url 'coop:user_profile_pdf' share_owner.pk %}">
                         <span class="material-icons">picture_as_pdf</span>{% translate "Summary" %}
