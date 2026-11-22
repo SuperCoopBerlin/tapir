@@ -167,7 +167,7 @@ class TapirUser(AbstractUser):
 
         return self.share_owner.get_member_number()
 
-    def get_info(self):
+    def get_info(self) -> TapirUser:
         return self
 
     def get_is_company(self):

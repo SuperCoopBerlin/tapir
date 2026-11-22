@@ -238,7 +238,7 @@ class ShareOwner(models.Model):
             self.street, self.street_2, self.postcode, self.city
         )
 
-    def get_info(self):
+    def get_info(self) -> TapirUser | ShareOwner:
         return self.user if self.user else self
 
     def get_absolute_url(self):
