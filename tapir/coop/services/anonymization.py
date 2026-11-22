@@ -13,20 +13,80 @@ from tapir.utils.shortcuts import get_admin_ldap_connection
 logger = logging.getLogger(__name__)
 
 
-class UserAnonymizationService:
+class AnonymizationService:
+
+    def __init__(self, person: TapirUser | ShareOwner):
+        self.person = person.get_info()
+
+    def anonymize(self):
+        if self.person.is_anonymized:
+            return
+
+        if isinstance(self.person, ShareOwner):
+            ShareOwnerAnonymizationService(self.person).anonymize()
+        elif isinstance(self.person, TapirUser):
+            UserAnonymizationService(self.person).anonymize()
+
+
+PERSONAL_FIELDS = {
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "usage_name": "",
+    "pronouns": "",
+    "phone_number": "",
+    "birthdate": None,
+    "street": "",
+    "street_2": "",
+    "postcode": "",
+    "city": "",
+    "country": "",
+}
+
+
+class BaseAnonymizationService:
+    CLEARED_FIELDS: dict = {}
+
+    def __init__(self, instance):
+        self.instance = instance
+
+    def is_already_anonymized(self) -> bool:
+        return bool(getattr(self.instance, "anonymized_at", None))
+
+    def get_update_fields(self) -> dict:
+        return {**self.CLEARED_FIELDS, "anonymized_at": timezone.now()}
+
+    # Hooks für Unterklassen
+    def before_anonymize(self):
+        pass
+
+    def after_anonymize(self):
+        pass
+
+    def anonymize(self):
+        if self.is_already_anonymized():
+            return
+
+        with transaction.atomic():
+            self.before_anonymize()
+            type(self.instance).objects.filter(pk=self.instance.pk).update(
+                **self.get_update_fields()
+            )
+
+        self.instance.refresh_from_db()
+        self.after_anonymize()
+
+
+class ShareOwnerAnonymizationService(BaseAnonymizationService):
     CLEARED_FIELDS = {
-        "first_name": "",
-        "last_name": "",
-        "email": "",
-        "usage_name": "",
-        "pronouns": "",
-        "phone_number": "",
-        "birthdate": None,
-        "street": "",
-        "street_2": "",
-        "postcode": "",
-        "city": "",
-        "country": "",
+        **PERSONAL_FIELDS,
+        "company_name": "",
+    }
+
+
+class UserAnonymizationService(BaseAnonymizationService):
+    CLEARED_FIELDS = {
+        **PERSONAL_FIELDS,
         "co_purchaser": "",
         "co_purchaser_mail": "",
         "co_purchaser_2": "",
@@ -35,41 +95,36 @@ class UserAnonymizationService:
         "last_login": None,
     }
 
-    def __init__(self, user: TapirUser):
-        self.user = user
+    def is_already_anonymized(self) -> bool:
+        return self.instance.is_anonymized
 
-    def anonymize(self):
-        if self.user.is_anonymized:
-            return
+    def get_update_fields(self) -> dict:
+        return {
+            **super().get_update_fields(),
+            "username": f"deleted_{self.instance.pk}",
+            "password": make_password(None),
+            "is_active": False,
+        }
 
-        # store dn before deleting
-        old_dn = self.user.build_ldap_dn()
-        has_ldap_entry = self.user.get_ldap_user() is not None
+    def before_anonymize(self):
+        user = self.instance
+        # DN und LDAP-Status müssen vor dem Umbenennen (username) ermittelt werden
+        self._old_dn = user.build_ldap_dn()
+        has_ldap_entry = user.get_ldap_user() is not None
 
-        with transaction.atomic():
-            self._anonymize_database()
-            if has_ldap_entry:
-                transaction.on_commit(lambda: self._delete_ldap_entry(old_dn))
-
-        self.user.refresh_from_db()
-        share_owner = ShareOwner.objects.filter(user=self.user).first()
-        if share_owner is not None:
-            ShareOwnerAnonymizationService(share_owner).anonymize()
-        LogEntry.objects.filter(user=self.user).delete()
-        self.user.ldap_user = None
-
-    def _anonymize_database(self):
-        user = self.user
         user.groups.clear()
         user.user_permissions.clear()
 
-        type(user).objects.filter(pk=user.pk).update(
-            username=f"deleted_{user.pk}",
-            password=make_password(None),
-            is_active=False,
-            anonymized_at=timezone.now(),
-            **self.CLEARED_FIELDS,
-        )
+        if has_ldap_entry:
+            transaction.on_commit(lambda: self._delete_ldap_entry(self._old_dn))
+
+    def after_anonymize(self):
+        user = self.instance
+        share_owner = ShareOwner.objects.filter(user=user).first()
+        if share_owner is not None:
+            ShareOwnerAnonymizationService(share_owner).anonymize()
+        LogEntry.objects.filter(user=user).delete()
+        user.ldap_user = None
 
     def _delete_ldap_entry(self, dn):
         connection = get_admin_ldap_connection()
@@ -79,37 +134,3 @@ class UserAnonymizationService:
             logger.info("LDAP-entry %s does not exist.", dn)
         except ldap.LDAPError:
             logger.exception("LDAP entry %s could not be deleted.", dn)
-
-
-class ShareOwnerAnonymizationService:
-    CLEARED_FIELDS = {
-        "company_name": "",
-        "first_name": "",
-        "last_name": "",
-        "email": "",
-        "usage_name": "",
-        "pronouns": "",
-        "phone_number": "",
-        "birthdate": None,
-        "street": "",
-        "street_2": "",
-        "postcode": "",
-        "city": "",
-        "country": "",
-    }
-
-    def __init__(self, share_owner: ShareOwner):
-        self.share_owner = share_owner
-
-    def anonymize(self):
-        share_owner = self.share_owner
-        if getattr(share_owner, "anonymized_at", None):
-            return
-
-        with transaction.atomic():
-            type(share_owner).objects.filter(pk=share_owner.pk).update(
-                **self.CLEARED_FIELDS,
-                anonymized_at=timezone.now(),
-            )
-
-        share_owner.refresh_from_db()
