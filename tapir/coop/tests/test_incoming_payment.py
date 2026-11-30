@@ -119,8 +119,8 @@ class TestIncomingPayments(TapirFactoryTestBase):
             paying_member=paying_member.share_owner,
             credited_member=credited_member.share_owner,
             amount=100,
-            payment_date=timezone.now().date(),
-            creation_date=timezone.now().date(),
+            payment_date=timezone.localdate(),
+            creation_date=timezone.localdate(),
             created_by=self.accounting_team_member,
         )
 
@@ -149,7 +149,7 @@ class TestIncomingPayments(TapirFactoryTestBase):
                 "paying_member": self.normal_member_1.share_owner.id,
                 "credited_member": self.normal_member_1.share_owner.id,
                 "amount": 100,
-                "payment_date": timezone.now().date(),
+                "payment_date": timezone.localdate(),
             },
             follow=True,
         )
@@ -159,7 +159,7 @@ class TestIncomingPayments(TapirFactoryTestBase):
         self.assertEqual(CreatePaymentLogEntry.objects.count(), 1)
         log_entry = CreatePaymentLogEntry.objects.first()
         self.assertEqual(log_entry.amount, 100)
-        self.assertEqual(log_entry.payment_date, timezone.now().date())
+        self.assertEqual(log_entry.payment_date, timezone.localdate())
 
     def test_member_office_cannot_create_payment(self):
         self.login_as_user(self.member_office_member)
@@ -169,7 +169,7 @@ class TestIncomingPayments(TapirFactoryTestBase):
                 "paying_member": self.normal_member_1.share_owner.id,
                 "credited_member": self.normal_member_1.share_owner.id,
                 "amount": 100,
-                "payment_date": timezone.now().date(),
+                "payment_date": timezone.localdate(),
             },
             follow=True,
         )

@@ -64,7 +64,7 @@ class JsonUser:
         self.date_joined = get_timezone_aware_datetime(
             JsonUser.fake.date_time_between(
                 start_date=datetime.date(year=2020, month=9, day=1),
-                end_date=timezone.now().date(),
+                end_date=timezone.localdate(),
             ),
             datetime.time(hour=1, minute=1),
         )

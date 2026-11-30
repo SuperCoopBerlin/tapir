@@ -478,7 +478,7 @@ def generate_test_shift_templates():
     print("Generated test shift templates")
 
 
-SHIFT_GENERATION_START = timezone.now().date() - datetime.timedelta(days=100)
+SHIFT_GENERATION_START = timezone.localdate() - datetime.timedelta(days=100)
 
 
 def generate_shifts():
@@ -586,7 +586,7 @@ def generate_purchase_baskets():
     current_date: datetime.date = max(
         current_date, datetime.date(year=2023, month=1, day=1)
     )
-    today = timezone.now().date()
+    today = timezone.localdate()
 
     weeks = []
 
@@ -657,7 +657,7 @@ def generate_credit_account():
     current_date: datetime.date = max(
         current_date, datetime.date(year=2023, month=1, day=1)
     )
-    today = timezone.now().date()
+    today = timezone.localdate()
 
     weeks = []
 

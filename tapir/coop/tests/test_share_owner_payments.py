@@ -19,11 +19,11 @@ class TestShareOwnerPayments(TapirFactoryTestBase):
             "Total expected should be 3x share price + entry fee, or 3x100+10",
         )
         ShareOwnership.objects.create(
-            share_owner=member, start_date=timezone.now().date()
+            share_owner=member, start_date=timezone.localdate()
         )
         self.assertEqual(member.get_total_expected_payment(), 410)
         ShareOwnership.objects.create(
-            share_owner=ShareOwnerFactory.create(), start_date=timezone.now().date()
+            share_owner=ShareOwnerFactory.create(), start_date=timezone.localdate()
         )
         self.assertEqual(member.get_total_expected_payment(), 410)
 
@@ -61,7 +61,7 @@ class TestShareOwnerPayments(TapirFactoryTestBase):
             paying_member=member,
             credited_member=member,
             amount=amount,
-            payment_date=timezone.now().date(),
-            creation_date=timezone.now().date(),
+            payment_date=timezone.localdate(),
+            creation_date=timezone.localdate(),
             created_by=TapirUserFactory.create(is_in_member_office=True),
         )

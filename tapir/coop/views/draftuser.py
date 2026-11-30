@@ -185,7 +185,7 @@ class CreateShareOwnerFromDraftUserView(
                 number_of_shares=NumberOfSharesService.get_number_of_active_shares(
                     share_owner
                 ),
-                date=timezone.now().date(),
+                date=timezone.localdate(),
             )
 
             email_builder = (
@@ -211,7 +211,7 @@ def create_share_owner_and_shares_from_draft_user(draft_user: DraftUser) -> Shar
 
     copy_user_info(draft_user, share_owner)
     share_owner.save()
-    starting_date = timezone.now().date()
+    starting_date = timezone.localdate()
 
     ShareOwnership.objects.bulk_create(
         [

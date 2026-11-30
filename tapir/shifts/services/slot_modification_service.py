@@ -86,7 +86,7 @@ class SlotModificationService:
         cls, parameter_set: ParameterSet, slot_template: ShiftSlotTemplate
     ):
         shift_is_in_the_future_filter = Q(
-            shift__start_time__date__gte=timezone.now().date()
+            shift__start_time__date__gte=timezone.localdate()
         )
         if parameter_set.target_slot_name is None:
             slot_template.generated_slots.filter(shift_is_in_the_future_filter).delete()

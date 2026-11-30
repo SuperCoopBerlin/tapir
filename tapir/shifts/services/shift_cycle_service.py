@@ -89,7 +89,7 @@ class ShiftCycleService:
     @staticmethod
     def apply_cycles_from(start: datetime.date, end: datetime.date | None = None):
         if end is None:
-            end = timezone.now().date()
+            end = timezone.localdate()
 
         new_cycle_start_date = start
         while end >= new_cycle_start_date:
@@ -101,7 +101,7 @@ class ShiftCycleService:
     @classmethod
     def get_start_date_of_current_cycle(cls, today: datetime.date | None = None):
         if today is None:
-            today = timezone.now().date()
+            today = timezone.localdate()
 
         cycle_start_date = cls.get_reference_date_for_cycles(today)
         # get the date for the coming cycle
@@ -117,7 +117,7 @@ class ShiftCycleService:
     @staticmethod
     def get_reference_date_for_cycles(today: datetime.date | None = None):
         if today is None:
-            today = timezone.now().date()
+            today = timezone.localdate()
 
         if min(cycle_start_dates) > today:
             return min(cycle_start_dates)

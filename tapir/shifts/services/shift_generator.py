@@ -24,10 +24,10 @@ class ShiftGenerator:
         filter_shift_template_ids: set[int] = None,
     ):
         if start_date is None:
-            start_date = timezone.now().date()
+            start_date = timezone.localdate()
 
         if end_date is None:
-            end_date = timezone.now().date() + GENERATE_UP_TO
+            end_date = timezone.localdate() + GENERATE_UP_TO
 
         current_monday = get_monday(start_date)
         last_monday = get_monday(end_date)

@@ -27,7 +27,7 @@ class TestSlotTemplateEdit(TapirFactoryTestBase):
         slot_template.warnings = []
         slot_template.save()
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=10)
+            timezone.localdate() + datetime.timedelta(days=10)
         )
         slot = shift.slots.first()
         self.assertQuerySetEqual(
@@ -95,7 +95,7 @@ class TestSlotTemplateEdit(TapirFactoryTestBase):
         slot_template.name = "Name before"
         slot_template.save()
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() - datetime.timedelta(days=10)
+            timezone.localdate() - datetime.timedelta(days=10)
         )
         slot = shift.slots.first()
         self.assertEqual("Name before", slot.name)

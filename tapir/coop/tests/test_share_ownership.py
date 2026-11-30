@@ -33,7 +33,7 @@ class TestShareOwnership(TapirFactoryTestBase):
         self.assertEqual(UpdateShareOwnershipLogEntry.objects.count(), 0)
 
         share_ownership: ShareOwnership = user.share_owner.share_ownerships.first()
-        end_date = timezone.now().date() + datetime.timedelta(days=100)
+        end_date = timezone.localdate() + datetime.timedelta(days=100)
         response = self.client.post(
             reverse("coop:share_update", args=[share_ownership.id]),
             {

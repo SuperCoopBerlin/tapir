@@ -126,8 +126,8 @@ class TestShareOwnerList(ShareOwnerFilterTestBase):
             paying_member=member,
             credited_member=member,
             amount=amount,
-            payment_date=timezone.now().date(),
-            creation_date=timezone.now().date(),
+            payment_date=timezone.localdate(),
+            creation_date=timezone.localdate(),
             created_by=TapirUserFactory.create(is_in_member_office=True),
         )
 

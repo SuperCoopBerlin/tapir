@@ -15,7 +15,7 @@ from tapir.shifts.tests.factories import ShiftTemplateFactory
 
 
 def future_date():
-    return timezone.now().date() + datetime.timedelta(days=30)
+    return timezone.localdate() + datetime.timedelta(days=30)
 
 
 @pytest.mark.django_db

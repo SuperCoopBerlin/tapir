@@ -19,7 +19,7 @@ class Command(BaseCommand):
     help = "Sent as reminder to a member that a shift is still understaffed."
 
     def handle(self, *args, **options):
-        tomorrow = timezone.now().date() + timedelta(days=1)
+        tomorrow = timezone.localdate() + timedelta(days=1)
 
         for shift_watch_data in ShiftWatch.objects.filter(
             shift__end_time__date=tomorrow
