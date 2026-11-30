@@ -405,7 +405,7 @@ class GenerateShiftsManuallyView(
     def get_redirect_url(self, *args, **kwargs):
         return reverse("shifts:shift_management")
 
-    def get(self, request, *args, **kwargs):
+    def post(self, request, *args, **kwargs):
         call_command("generate_shifts")
         messages.info(request, _("Shifts generated."))
-        return super().get(request, args, kwargs)
+        return super().get(request, *args, **kwargs)
