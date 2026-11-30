@@ -445,6 +445,25 @@ if DEBUG:
             },
         },
     }
+else:
+    LOG_LEVEL = env.str("LOG_LEVEL", default="WARNING")
+    LOGGING = {
+        "version": 1,
+        "disable_existing_loggers": False,
+        "formatters": {
+            "standard": {
+                "format": "%(asctime)s %(levelname)s %(name)s: %(message)s",
+            },
+        },
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+                "formatter": "standard",
+                "level": LOG_LEVEL,
+            },
+        },
+        "root": {"handlers": ["console"], "level": LOG_LEVEL},
+    }
 
 # See the Holidays package: https://pypi.org/project/holidays/
 COUNTRY_FOR_HOLIDAYS_AUTO_CANCEL = env.str(

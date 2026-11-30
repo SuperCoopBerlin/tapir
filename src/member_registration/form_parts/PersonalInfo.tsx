@@ -54,8 +54,7 @@ export default function PersonalInfo({
         <Form.Text>
           {gettext(`This field is optional. If you give a preferred name, your administrative name will only
                     be shown on your profile and administrative documents, which are visible only by you and the organization's admins. Your
-                    preferred name will be used everywhere else (on the shift's timetable, at the welcome
-                    desk...)`)}
+                    preferred name will be used everywhere else (on the shift's timetable, at the Infopoint...)`)}
         </Form.Text>
       </Form.Group>
       <Form.Group className={"mt-2"}>

@@ -14,11 +14,11 @@ class WelcomedeskConfig(AppConfig):
 
     @staticmethod
     def register_sidebar_link_groups():
-        welcomedesk_group = sidebar_link_groups.get_group(_("Welcome Desk"), 3)
+        welcomedesk_group = sidebar_link_groups.get_group(_("Infopoint"), 3)
 
         welcomedesk_group.add_link(
-            display_name=_("Welcome Desk"),
-            material_icon="table_restaurant",
+            display_name=_("Infopoint"),
+            material_icon="person_search",
             url=reverse_lazy("welcomedesk:welcome_desk_search"),
             ordering=1,
             required_permissions=[PERMISSION_WELCOMEDESK_VIEW],

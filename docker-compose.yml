@@ -1,6 +1,6 @@
 services:
   openldap:
-    image: "osixia/openldap"
+    image: "osixia/openldap:1.5.0"
     environment:
       LDAP_ORGANISATION: "SuperCoop Berlin"
       LDAP_DOMAIN: "supercoop.de"
@@ -51,7 +51,7 @@ services:
       DEFAULT_HOST: localhost
 
   db:
-    image: postgres:14-alpine
+    image: postgres:16-alpine
     environment:
       - POSTGRES_DB=tapir
       - POSTGRES_PASSWORD=tapir
