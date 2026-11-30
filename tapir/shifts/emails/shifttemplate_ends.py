@@ -26,7 +26,7 @@ class ShiftTemplateEndMail(TapirEmailBuilderBase):
     @classmethod
     def get_description(cls) -> str:
         return _(
-            "SSent to a member when an end date has been set on an ABCD-Shift they are registered to."
+            "Sent to a member when an end date has been set on an ABCD-Shift they are registered to."
         )
 
     def get_subject_templates(self) -> list:
