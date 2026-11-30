@@ -55,7 +55,7 @@ class ShiftTemplateEndMail(TapirEmailBuilderBase):
         if not shifttemplate or not share_owner:
             return None
 
-        mail = cls(shifttemplate=shifttemplate)
+        mail = cls(shifttemplate=shifttemplate, cancellation_reason="not needed")
         mail.get_full_context(
             share_owner=share_owner,
             member_infos=share_owner.get_info(),
