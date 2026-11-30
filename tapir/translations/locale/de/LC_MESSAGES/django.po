@@ -8,9 +8,10 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 10:09+0100\n"
-"PO-Revision-Date: 2026-11-30 08:02+0000\n"
+"PO-Revision-Date: 2026-11-30 09:43+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
-"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
+"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
+"de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -436,7 +437,7 @@ msgstr "Passwort zurücksetzen"
 
 #: accounts/templates/registration/login.html:7
 msgid "Login"
-msgstr ""
+msgstr "Login"
 
 #: accounts/templates/registration/login.html:16
 #: accounts/templates/registration/login.html:58
@@ -4026,10 +4027,8 @@ msgid "Your registrations after the last shift have been cancelled. You will not
 msgstr "Deine Anmeldungen nach der letzten Schicht wurden abgesagt. Dir werden keine Punkte automatisch gutgeschrieben."
 
 #: shifts/templates/shifts/email/shifttemplate_ends.body.html:18
-#, fuzzy
-#| msgid "Cooperative Greetings,<br />The Membership Office"
 msgid "Cooperative Greetings, <br /> The Membership Office"
-msgstr "Kooperative Grüße,<br />Das Mitgliederbüro"
+msgstr "Kooperative Grüße, <br /> Das Mitgliederbüro"
 
 #: shifts/templates/shifts/email/shifttemplate_ends.subject.html:2
 msgid "Your ABCD-shift will be discontinued"
@@ -4279,15 +4278,20 @@ msgstr "Löschen der Schicht bestätigen:"
 
 #: shifts/templates/shifts/shift_confirm_delete.html:17
 msgid "Are you sure you want to delete this shift?"
-msgstr ""
+msgstr "Bist du sicher, dass du diese Schicht löschen möchtest?"
 
 #: shifts/templates/shifts/shift_confirm_delete.html:19
 msgid "Deleting a shift removes it completely from the database. It should only be used for shifts that have been created by mistake."
 msgstr ""
+"Durch das Löschen einer Schicht wird diese vollständig aus der Datenbank "
+"entfernt. Diese Funktion sollte nur für Schichten verwendet werden, die "
+"versehentlich angelegt wurden."
 
 #: shifts/templates/shifts/shift_confirm_delete.html:25
 msgid "It is only possible to delete a shift if there are no members registered to it."
 msgstr ""
+"Eine Schicht kann nur gelöscht werden, wenn keine Mitglieder dafür "
+"registriert sind."
 
 #: shifts/templates/shifts/shift_day_cancel.html:7
 msgid "Cancel shifts:"
@@ -4572,14 +4576,16 @@ msgid "Shift is watched for changes"
 msgstr "Die Schicht wird beobachtet"
 
 #: shifts/templates/shifts/shift_form.html:20
-#, fuzzy
-#| msgid "Be careful when creating a shift slot, as you won't be able to delete it afterwards."
 msgid "Be careful when creating a shift, as you won't be able to delete it afterwards."
-msgstr "Sei vorsichtig, wenn du ein Schicht-Slot anlegst, weil du ihn nachträglich nicht löschen kannst."
+msgstr ""
+"Sei vorsichtig, wenn du eine Schicht anlegst, weil du ihn nachträglich nicht "
+"löschen kannst."
 
 #: shifts/templates/shifts/shift_form.html:21
 msgid "Slots can be added to the shift after it has been created."
 msgstr ""
+"Schichtplätze können der Schicht hinzugefügt werden, nachdem diese angelegt "
+"wurde."
 
 #: shifts/templates/shifts/shift_management.html:16
 msgid "Add shifts"
@@ -4607,6 +4613,12 @@ msgstr ""
 #: shifts/templates/shifts/shift_management.html:47
 msgid "<p> For every member, checks if they should get the frozen status, if they should get unfrozen, or if they should get the warning that they will be frozen soon. </p> <p> This command is run automatically once per day. You can trigger it here manually for test purposes or to accelerate a status update. </p>"
 msgstr ""
+"<p> Für jedes Mitglied wird geprüft, ob es den Status „gesperrt“ erhalten "
+"soll, ob die Sperre aufgehoben werden soll oder ob es eine Warnung erhalten "
+"soll, dass es bald gesperrt wird. </p>\n"
+"<p> Dieser Befehl wird einmal täglich automatisch ausgeführt. Du kannst ihn "
+"hier manuell auslösen, um ihn zu testen oder eine Statusaktualisierung zu "
+"beschleunigen. </p>"
 
 #: shifts/templates/shifts/shift_management.html:67
 msgid "Generate shifts from ABCD shifts"
@@ -4615,6 +4627,10 @@ msgstr "Erzeuge Schichten aus ABCD-Schichten"
 #: shifts/templates/shifts/shift_management.html:70
 msgid "<p>This generates shifts for the coming 200 days according to the ABCD-shift-calendar.</p> <p> This command is run automatically once per day. You can trigger it manually to see results faster. </p>"
 msgstr ""
+"<p>Hiermit werden die Schichten für die kommenden 200 Tage gemäß dem ABCD-"
+"Schichtkalender generiert.</p><p> Dieser Befehl wird einmal täglich "
+"automatisch ausgeführt. Du kannst ihn manuell auslösen, um die Ergebnisse "
+"schneller zu sehen.</p>"
 
 #: shifts/templates/shifts/shift_management.html:80
 msgid "Generate shifts"
@@ -5300,6 +5316,8 @@ msgstr "Anzahl Mitglieder"
 #: statistics/services/data_providers/data_provider_total_members.py:17
 msgid "Ignoring status: investing and paused members are included"
 msgstr ""
+"Status wird ignoriert: Mitglieder mit dem Status „Investierend“ und „Pausiert"
+"“ werden berücksichtigt"
 
 #: statistics/services/data_providers/data_provider_working_members.py:15
 #: statistics/templates/statistics/main_statistics.html:88
@@ -5383,9 +5401,13 @@ msgid ""
 "                            "
 msgstr ""
 "\n"
-"<p>Alle mitarbeitenden Mitglieder sowie alle Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). Mitglieder, die eingefroren sind (und sich noch nicht für ihre Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder länger nicht da sind) sind nicht einkaufsberechtigt.</p>\n"
-"<p>Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s</p>\n"
-"\n"
+"                                <p>Alle mitarbeitenden Mitglieder sowie alle "
+"Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). "
+"Mitglieder, die eingefroren sind (und sich noch nicht für ihre "
+"Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder "
+"länger nicht da sind) sind nicht einkaufsberechtigt.</p>\n"
+"<p>Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s</"
+"p>\n"
 "                            "
 
 #: statistics/templates/statistics/main_statistics.html:71
@@ -5438,12 +5460,12 @@ msgstr "Betrag"
 #: statistics/templates/statistics/tags/credit_account_card.html:22
 msgid "Balance shows the amount of money available in your account over time"
 msgstr ""
+"Der Kontostand gibt den Geldbetrag an, der im Laufe der Zeit auf deinem "
+"Konto verfügbar ist"
 
 #: statistics/templates/statistics/tags/credit_account_card.html:23
-#, fuzzy
-#| msgid "Balance at date"
 msgid "Balance"
-msgstr "Kontostand zu diesem Datum"
+msgstr "Kontostand"
 
 #: statistics/templates/statistics/tags/on_demand_chart.html:5
 msgid "Show graph: "
@@ -5464,7 +5486,7 @@ msgstr "Liste der letzten Einkäufe"
 
 #: statistics/templates/statistics/tags/purchase_statistics_card.html:19
 msgid "Gross amount"
-msgstr ""
+msgstr "Bruttobetrag"
 
 #: statistics/templates/statistics/tags/purchase_statistics_card.html:35
 msgid "Evolution of total spends per month"
