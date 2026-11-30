@@ -67,7 +67,7 @@ class MainStatisticsView(LoginRequiredMixin, generic.TemplateView):
 
         context_data["number_of_members_now"] = (
             MemberCountEvolutionJsonView.get_number_of_members_at_date(
-                timezone.now().date()
+                timezone.localdate()
             )
         )
         context_data["campaigns"] = FinancingCampaign.objects.active_temporal()
@@ -235,7 +235,7 @@ def get_average_monthly_basket(baskets):
         return 0
 
     days_since_first_purchase = (
-        timezone.now().date() - baskets.first().purchase_date.date()
+        timezone.localdate() - baskets.first().purchase_date.date()
     ).days
     average_days_per_month = 365.25 / 12
     months_since_first_purchase = days_since_first_purchase / average_days_per_month
@@ -253,7 +253,7 @@ def get_dates_from_first_share_to_today(min_date: datetime.date | None = None):
     current_date = first_share_ownership.start_date.replace(day=1)
     if min_date:
         current_date = max(current_date, min_date)
-    end_date = timezone.now().date() + datetime.timedelta(days=1)
+    end_date = timezone.localdate() + datetime.timedelta(days=1)
     dates = []
     while current_date <= end_date:
         dates.append(current_date - datetime.timedelta(days=1))
@@ -371,7 +371,7 @@ class BasketSumEvolutionJsonView(LoginRequiredMixin, PermissionRequiredMixin, AP
             return []
 
         months = []
-        now = timezone.now().date().replace(day=1)
+        now = timezone.localdate().replace(day=1)
 
         month = user_purchases[0]["month"].date()
         months.append(month.strftime("%Y-%m"))
@@ -456,7 +456,7 @@ class CoPurchasersJsonView(CacheDatesFromFirstShareToTodayMixin, APIView):
         else:
             starting_month = None
 
-        one_year_ago = timezone.now().date() - datetime.timedelta(days=365)
+        one_year_ago = timezone.localdate() - datetime.timedelta(days=365)
         one_year_ago = one_year_ago.replace(day=1) - datetime.timedelta(days=1)
         if starting_month is None or starting_month < one_year_ago:
             starting_month = one_year_ago

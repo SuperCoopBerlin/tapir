@@ -298,7 +298,7 @@ class DurationModelMixinQuerySet(models.QuerySet):
     def active_temporal(self, effective_date=None) -> DurationModelMixinQuerySet:
         if not effective_date:
             # if no effective date was given, use today as the default
-            effective_date = timezone.now().date()
+            effective_date = timezone.localdate()
         return self.overlapping_with(
             # It's impossible to instantiate an abstract model, therefore create a namedtuple here
             namedtuple("FakeDurationModelMixin", ["start_date", "end_date"])(
@@ -327,7 +327,7 @@ class DurationModelMixin(models.Model):
     def is_active(self, effective_date=None) -> bool:
         if not effective_date:
             # if no effective date was given, use today as the default
-            effective_date = timezone.now().date()
+            effective_date = timezone.localdate()
         # check if the start date is in the future
         if self.start_date > effective_date:
             # if the start is in the future, the model is not active

@@ -94,7 +94,7 @@ class TestMembershipResignationDeleteView(
         self.login_as_vorstand()
         member_that_gifts_shares = ShareOwnerFactory.create(nb_shares=3)
         member_that_receives_shares = ShareOwnerFactory.create(nb_shares=1)
-        cancellation_date = timezone.now().date()
+        cancellation_date = timezone.localdate()
 
         data = {
             "share_owner": member_that_gifts_shares.id,

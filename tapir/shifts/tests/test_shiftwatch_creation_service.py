@@ -114,7 +114,7 @@ class TestShiftWatchCreationEdgeCases(TapirFactoryTestBase):
     ):
         """Test to ensure correct ShiftWatch creation with intersecting recurring ShiftWatch."""
         monday = timezone.now() + datetime.timedelta(
-            days=(7 - timezone.now().date().weekday() % 7)
+            days=(7 - timezone.localdate().weekday() % 7)
         )
 
         shift_template_1 = ShiftTemplateFactory.create()

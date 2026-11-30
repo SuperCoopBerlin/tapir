@@ -105,7 +105,7 @@ class MemberSelfRegisterApiView(APIView):
         is_company = serializer.validated_data["is_company"]
         if not is_company:
             delta = relativedelta(
-                timezone.now().date(), serializer.validated_data["birthdate"]
+                timezone.localdate(), serializer.validated_data["birthdate"]
             )
 
             if delta.years < 18:

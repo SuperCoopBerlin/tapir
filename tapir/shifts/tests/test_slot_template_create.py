@@ -24,7 +24,7 @@ class TestSlotTemplateCreate(TapirFactoryTestBase):
 
         shift_template: ShiftTemplate = ShiftTemplateFactory.create(nb_slots=0)
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=10)
+            timezone.localdate() + datetime.timedelta(days=10)
         )
 
         required_capabilities = [CapabilityFactory.create(translations=["en"]).id]
@@ -77,7 +77,7 @@ class TestSlotTemplateCreate(TapirFactoryTestBase):
 
         shift_template: ShiftTemplate = ShiftTemplateFactory.create(nb_slots=0)
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() - datetime.timedelta(days=10)
+            timezone.localdate() - datetime.timedelta(days=10)
         )
 
         response = self.client.post(

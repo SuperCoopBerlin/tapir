@@ -19,7 +19,7 @@ class NumberOfSharesService:
         cls, share_owner: ShareOwner, at_date: datetime.date = None
     ):
         if at_date is None:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         if not hasattr(share_owner, cls.ANNOTATION_NUMBER_OF_ACTIVE_SHARES):
             return share_owner.share_ownerships.active_temporal(at_date).count()
@@ -39,7 +39,7 @@ class NumberOfSharesService:
         cls, queryset: QuerySet[ShareOwner], at_date: datetime.date = None
     ):
         if at_date is None:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         filters = Q(share_ownerships__start_date__lte=at_date) & (
             Q(share_ownerships__end_date__gte=at_date)

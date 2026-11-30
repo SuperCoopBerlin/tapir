@@ -1,11 +1,10 @@
 import datetime
-from unittest.mock import patch
 
 from django.core.management import call_command
 
 from tapir.shifts.models import ShiftTemplate, ShiftTemplateGroup
 from tapir.shifts.tests.factories import ShiftTemplateFactory
-from tapir.utils.tests_utils import TapirFactoryTestBase
+from tapir.utils.tests_utils import TapirFactoryTestBase, mock_timezone_now
 
 
 class TestGenerateShifts(TapirFactoryTestBase):
@@ -13,10 +12,7 @@ class TestGenerateShifts(TapirFactoryTestBase):
 
     def setUp(self) -> None:
         super().setUp()
-        patcher = patch("django.utils.timezone.now")
-        self.mock_now = patcher.start()
-        self.addCleanup(patcher.stop)
-        self.mock_now.return_value = self.NOW
+        self.NOW = mock_timezone_now(self, self.NOW)
         for name in ["A", "B", "C", "D"]:
             ShiftTemplateGroup.objects.create(name=name)
 

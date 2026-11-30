@@ -16,7 +16,7 @@ class ShiftExemptionService:
         cls, queryset: QuerySet[ShiftUserData], reference_date: datetime.date
     ):
         if reference_date is None:
-            reference_date = timezone.now().date()
+            reference_date = timezone.localdate()
         reference_date = ensure_date(reference_date)
 
         filters = Q(shift_exemptions__start_date__lte=reference_date) & (

@@ -35,7 +35,7 @@ class ShiftCalendarView(LoginRequiredMixin, TemplateView):
                 self.request.GET["date_from"], self.DATE_FORMAT
             ).date()
             if "date_from" in self.request.GET.keys()
-            else timezone.now().date()
+            else timezone.localdate()
         )
         date_to = (
             datetime.datetime.strptime(
@@ -142,7 +142,7 @@ class ShiftTemplateGroupCalendar(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        displayed_year = self.kwargs.get("year", timezone.now().date().year)
+        displayed_year = self.kwargs.get("year", timezone.localdate().year)
 
         monday_to_week_group_map = {}
         current_monday = get_monday(datetime.date(year=displayed_year, month=1, day=1))

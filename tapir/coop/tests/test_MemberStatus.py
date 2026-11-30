@@ -154,7 +154,7 @@ class TestShareOwnerGetMemberStatus(
         at_date: datetime.date | None = None,
     ):
         if not at_date:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         self.assertEqual(member.get_member_status(at_date), expected_status)
 

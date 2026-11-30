@@ -62,7 +62,7 @@ class FrozenStatusManagementService:
             "-date"
         )
         for entry in entries:
-            if (timezone.now().date() - entry.date.date()).days > FREEZE_AFTER_DAYS:
+            if (timezone.localdate() - entry.date.date()).days > FREEZE_AFTER_DAYS:
                 return True
             balance -= entry.value
             if balance > FREEZE_THRESHOLD:
@@ -154,7 +154,7 @@ class FrozenStatusManagementService:
             return True
 
         return (
-            timezone.now().date() - last_warning.created_date.date()
+            timezone.localdate() - last_warning.created_date.date()
         ).days > FREEZE_AFTER_DAYS
 
     @staticmethod

@@ -245,7 +245,7 @@ class TestSlotModificationService(TapirFactoryTestBase):
     def test_applyChange_targetNameIsNone_slotTemplateAndGeneratedSlotsGetDeleted(self):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         slot_template_to_delete = shift_template.slot_templates.get()
 
         self.assertEqual(1, ShiftSlot.objects.count())
@@ -267,7 +267,7 @@ class TestSlotModificationService(TapirFactoryTestBase):
     def test_applyChange_targetNameIsSet_slotTemplateAndGeneratedSlotsGetRenamed(self):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         slot_template_to_rename = shift_template.slot_templates.get()
 
         parameter_set = SlotModificationService.ParameterSet(
@@ -286,7 +286,7 @@ class TestSlotModificationService(TapirFactoryTestBase):
     def test_applyChange_targetCapabilitiesIsNone_capabilitiesNotAffected(self):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         slot_template = shift_template.slot_templates.get()
 
         capabilities = [CapabilityFactory.create(translations=["en"])]
@@ -314,7 +314,7 @@ class TestSlotModificationService(TapirFactoryTestBase):
     def test_applyChange_targetCapabilitiesIsEmpty_capabilitiesNotRequiredAnymore(self):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         slot_template = shift_template.slot_templates.get()
 
         capabilities = [CapabilityFactory.create(translations=["en"])]
@@ -338,7 +338,7 @@ class TestSlotModificationService(TapirFactoryTestBase):
     def test_applyChange_targetCapabilitiesIsNotEmpty_capabilitiesUpdated(self):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         slot_template = shift_template.slot_templates.get()
 
         capabilities_before = [CapabilityFactory.create(translations=["en"])]
@@ -375,10 +375,10 @@ class TestSlotModificationService(TapirFactoryTestBase):
         targeted_time = datetime.time(hour=10, minute=45)
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
         future_shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=10)
+            timezone.localdate() + datetime.timedelta(days=10)
         )
         past_shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() - datetime.timedelta(days=10)
+            timezone.localdate() - datetime.timedelta(days=10)
         )
         slot_template_to_delete = shift_template.slot_templates.get()
 

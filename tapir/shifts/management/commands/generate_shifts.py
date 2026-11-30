@@ -10,5 +10,5 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         ShiftGenerator.generate_shifts_up_to(
-            end_date=timezone.now().date() + GENERATE_UP_TO
+            end_date=timezone.localdate() + GENERATE_UP_TO
         )
