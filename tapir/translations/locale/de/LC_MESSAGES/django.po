@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 10:07+0100\n"
+"POT-Creation-Date: 2026-11-30 08:38+0100\n"
 "PO-Revision-Date: 2026-11-27 09:22+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
-"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
-"de/>\n"
+"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -74,7 +73,7 @@ msgstr "Pronomen"
 #: coop/templates/coop/draftuser_detail.html:71
 #: coop/templates/coop/draftuser_detail.html:143
 #: coop/templates/coop/shareowner_detail.html:52
-#: coop/templates/coop/user_profile_pdf.html:113
+#: coop/templates/coop/user_profile_pdf.html:124
 msgid "Phone number"
 msgstr "Telefonnummer"
 
@@ -82,7 +81,7 @@ msgstr "Telefonnummer"
 #: coop/models.py:73 coop/models.py:454
 #: coop/templates/coop/draftuser_detail.html:147
 #: coop/templates/coop/shareowner_detail.html:57
-#: coop/templates/coop/user_profile_pdf.html:121
+#: coop/templates/coop/user_profile_pdf.html:132
 msgid "Birthdate"
 msgstr "Geburtsdatum"
 
@@ -280,8 +279,8 @@ msgstr "Ich bin damit einverstanden, dass meine Mitgliedskarte beim Einkauf an d
 #: accounts/templates/accounts/purchase_tracking_card.html:30
 #: coop/templates/coop/draftuser_detail.html:179
 #: coop/templates/coop/draftuser_detail.html:193
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:181
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:185
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:195
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:199
 msgid "Yes,No"
 msgstr "Ja, Nein"
 
@@ -307,7 +306,7 @@ msgstr "Mitglied"
 
 #: accounts/templates/accounts/user_detail.html:27
 #: coop/templates/coop/shareowner_detail.html:17
-#: coop/templates/coop/user_profile_pdf.html:99
+#: coop/templates/coop/user_profile_pdf.html:110
 msgid "Personal Data"
 msgstr "Persönliche Daten"
 
@@ -327,13 +326,13 @@ msgstr "Benutzername bearbeiten"
 #: coop/templates/coop/draftuser_detail.html:273
 #: coop/templates/coop/membershipresignation_detail.html:110
 #: coop/templates/coop/shareowner_detail.html:30
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:26
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:104
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:125
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:18
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:118
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:139
 #: core/templates/core/featureflag_list.html:30
 #: shifts/templates/shifts/shift_detail.html:65
 #: shifts/templates/shifts/shift_template_detail.html:29
-#: shifts/templates/shifts/shift_template_detail.html:118
+#: shifts/templates/shifts/shift_template_detail.html:130
 #: shifts/templates/shifts/teamleader_page.html:21
 #: shifts/templates/shifts/user_shifts_overview_tag.html:14
 msgid "Edit"
@@ -347,12 +346,12 @@ msgstr "Name und Pronomen bearbeiten"
 #: coop/templates/coop/draftuser_detail.html:70
 #: coop/templates/coop/draftuser_detail.html:130
 #: coop/templates/coop/shareowner_detail.html:43
-#: coop/templates/coop/user_profile_pdf.html:101 coop/views/draftuser.py:245
+#: coop/templates/coop/user_profile_pdf.html:112 coop/views/draftuser.py:245
 #: core/templates/core/email_list.html:38
 #: core/templates/core/featureflag_list.html:18
 #: financingcampaign/templates/financingcampaign/general.html:25
 #: financingcampaign/templates/financingcampaign/general.html:70
-#: shifts/models.py:301
+#: shifts/models.py:306
 msgid "Name"
 msgstr "Name"
 
@@ -364,7 +363,7 @@ msgstr "Nutzer*innenname"
 #: coop/templates/coop/draftuser_detail.html:73
 #: coop/templates/coop/draftuser_detail.html:139
 #: coop/templates/coop/shareowner_detail.html:48
-#: coop/templates/coop/user_profile_pdf.html:105
+#: coop/templates/coop/user_profile_pdf.html:116
 msgid "Email"
 msgstr "E-Mail-Adresse"
 
@@ -384,7 +383,7 @@ msgstr "Fehlend"
 #: coop/templates/coop/draftuser_detail.html:72
 #: coop/templates/coop/draftuser_detail.html:157
 #: coop/templates/coop/shareowner_detail.html:67
-#: coop/templates/coop/user_profile_pdf.html:125
+#: coop/templates/coop/user_profile_pdf.html:136
 msgid "Address"
 msgstr "Adresse"
 
@@ -647,7 +646,7 @@ msgstr "Wird normalerweise leer gelassen. Das Datum kann in der Zukunft liegen, 
 msgid "Number of shares to create"
 msgstr "Anzahl zu erstellender Anteile"
 
-#: coop/forms.py:67
+#: coop/forms.py:67 shifts/forms.py:512
 msgid "The end date must be later than the start date."
 msgstr "Das Enddatum muss später als das Start-Datum sein"
 
@@ -780,8 +779,8 @@ msgstr "Ist investierendes Mitglied"
 
 #: coop/models.py:90 coop/models.py:481
 #: coop/templates/coop/draftuser_detail.html:191
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:52
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:180
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:66
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:194
 msgid "Ratenzahlung"
 msgstr "Ratenzahlung"
 
@@ -810,8 +809,8 @@ msgid "Investing"
 msgstr "Investierend"
 
 #: coop/models.py:370 coop/templates/coop/draftuser_detail.html:172
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:115
-#: coop/templates/coop/user_profile_pdf.html:161
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:129
+#: coop/templates/coop/user_profile_pdf.html:172
 msgid "Active"
 msgstr "Aktiv"
 
@@ -875,7 +874,7 @@ msgstr "Zahlendes Mitglied"
 msgid "Credited member"
 msgstr "Empfangendes Mitglied"
 
-#: coop/models.py:598 coop/templates/coop/user_profile_pdf.html:183
+#: coop/models.py:598 coop/templates/coop/user_profile_pdf.html:194
 msgid "Amount"
 msgstr "Betrag"
 
@@ -967,7 +966,7 @@ msgstr "Löschen bestätigen"
 
 #: coop/templates/coop/confirm_delete_incoming_payment.html:31
 #: coop/templates/coop/confirm_delete_share_ownership.html:24
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:139
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:153
 #: financingcampaign/templates/financingcampaign/confirm_delete.html:24
 #: shifts/templates/shifts/shift_confirm_delete.html:30
 msgid "Delete"
@@ -1003,11 +1002,11 @@ msgid "List of similar members"
 msgstr "Liste ähnlicher Mitglieder"
 
 #: coop/templates/coop/draftuser_detail.html:69
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:35
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:102
-#: coop/templates/coop/user_profile_pdf.html:129
-#: coop/templates/coop/user_profile_pdf.html:144
-#: coop/templates/coop/user_profile_pdf.html:209 coop/views/shareowner.py:611
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:49
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:116
+#: coop/templates/coop/user_profile_pdf.html:140
+#: coop/templates/coop/user_profile_pdf.html:155
+#: coop/templates/coop/user_profile_pdf.html:221 coop/views/shareowner.py:611
 #: shifts/templates/shifts/user_shifts_overview_tag.html:26
 msgid "Status"
 msgstr "Status"
@@ -1034,7 +1033,7 @@ msgid "Shares requested"
 msgstr "Angeforderte Anteile"
 
 #: coop/templates/coop/draftuser_detail.html:205
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:57
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:71
 msgid "Welcome Session"
 msgstr "Willkommenstreffen"
 
@@ -1473,42 +1472,25 @@ msgid ""
 msgstr ""
 "\n"
 "        <p>\n"
-"         herzlich willkommen als offizielles Mitglied unserer %"
-"(coop_full_name)s Genossenschaft! Im Anhang findest du deine\n"
-"        Mitgliedschaftsbestätigung. Wir freuen uns sehr, dass du mit an Bord "
-"bist und wir SuperCoop gemeinsam weiterentwickeln.  \n"
+"         herzlich willkommen als offizielles Mitglied unserer %(coop_full_name)s Genossenschaft! Im Anhang findest du deine\n"
+"        Mitgliedschaftsbestätigung. Wir freuen uns sehr, dass du mit an Bord bist und wir SuperCoop gemeinsam weiterentwickeln.  \n"
 "</p>\n"
 "<p>\n"
-"Falls noch nicht gesehen, bitte überweise den Betrag für deine Anteile inkl. "
-"10 € Gebühr auf unser Konto DE98430609671121379000.\n"
-"Wichtig ist auch, dass du bereits vor Antritt deiner ersten Schicht in der "
-"Coop die Online-Hygieneschulung der METRO absolvierst. Alle Infos dazu "
-"findest du unter Punkt 3.\n"
+"Falls noch nicht gesehen, bitte überweise den Betrag für deine Anteile inkl. 10 € Gebühr auf unser Konto DE98430609671121379000.\n"
+"Wichtig ist auch, dass du bereits vor Antritt deiner ersten Schicht in der Coop die Online-Hygieneschulung der METRO absolvierst. Alle Infos dazu findest du unter Punkt 3.\n"
 "</p>\n"
-"        <p>In dieser E-Mail wollen wir für dich die wichtigsten "
-"Informationen zu SuperCoop kurz und knackig zusammenfassen.</p>\n"
+"        <p>In dieser E-Mail wollen wir für dich die wichtigsten Informationen zu SuperCoop kurz und knackig zusammenfassen.</p>\n"
 "        <h2>1. Mitgliederbüro</h2>\n"
-"        <p>Das Mitgliederbüro ist der Knotenpunkt für die Unterstützung der "
-"Mitglieder in allen Belangen der SuperCoop.</p>\n"
+"        <p>Das Mitgliederbüro ist der Knotenpunkt für die Unterstützung der Mitglieder in allen Belangen der SuperCoop.</p>\n"
 "        <p>\n"
-"           Um dich für deine erste Schicht anzumelden (oder anzugeben, dass "
-"du für eine <a href=\"https://docs.google.com/document/d/"
-"19v91mj2MAJTtrPLCw54VMS6qlaiJqBqUAuiC6z_AKpw/edit#heading=h.rjj2v2m92fqa\">"
-"Ausnahmeregelung</a>\n"
-"        in Frage kommst), besuche bitte das Mitgliederbüro in unserem Laden. "
-"Dort wird\n"
-"        ein Konto für dich auf Tapir, unserem Online-"
-"Schichtverwaltungssystem, eingerichtet und du wirst durch die\n"
+"           Um dich für deine erste Schicht anzumelden (oder anzugeben, dass du für eine <a href=\"https://docs.google.com/document/d/19v91mj2MAJTtrPLCw54VMS6qlaiJqBqUAuiC6z_AKpw/edit#heading=h.rjj2v2m92fqa\">Ausnahmeregelung</a>\n"
+"        in Frage kommst), besuche bitte das Mitgliederbüro in unserem Laden. Dort wird\n"
+"        ein Konto für dich auf Tapir, unserem Online-Schichtverwaltungssystem, eingerichtet und du wirst durch die\n"
 "        Schritte zur Auswahl deiner Schicht und Arbeitsgruppe geführt.\n"
 "        </p>\n"
 "        <div>\n"
-"          Bei allgemeinen Fragen zu deiner Mitgliedschaft wende dich bitte "
-"an das Mitgliederbüro per E-Mail\n"
-"        (<a href=\"mailto:%(contact_email_address)s\">%"
-"(contact_email_address)s</a>) oder besuche <a href=\"https://www.google.com/"
-"maps/place/SuperCoop+Berlin/@52.553371,13.3585897,15z/"
-"data=!4m5!3m4!1s0x0:0x72e80db955fa8d3!8m2!3d52.5533091!4d13.3586012\">"
-"SuperCoop</a>. Komm\n"
+"          Bei allgemeinen Fragen zu deiner Mitgliedschaft wende dich bitte an das Mitgliederbüro per E-Mail\n"
+"        (<a href=\"mailto:%(contact_email_address)s\">%(contact_email_address)s</a>) oder besuche <a href=\"https://www.google.com/maps/place/SuperCoop+Berlin/@52.553371,13.3585897,15z/data=!4m5!3m4!1s0x0:0x72e80db955fa8d3!8m2!3d52.5533091!4d13.3586012\">SuperCoop</a>. Komm\n"
 "        gerne vorbei und lerne andere SuperCoop’ies persönlich\n"
 "        kennen! Die Öffnungszeiten sind:\n"
 "            <ul>\n"
@@ -1520,269 +1502,184 @@ msgstr ""
 "            2. <a href=\"https://members.supercoop.de/\">Tapir</a>\n"
 "        </h2>\n"
 "        <p>\n"
-"            <a href=\"https://members.supercoop.de/\">Tapir</a> ist unser "
-"Mitglieder- und Schichtverwaltungssystem, das\n"
+"            <a href=\"https://members.supercoop.de/\">Tapir</a> ist unser Mitglieder- und Schichtverwaltungssystem, das\n"
 "        komplett\n"
-"        von den Mitgliedern der IT-Arbeitsgruppe entwickelt wurde. Dort "
-"kannst du dich für Schichten anmelden und\n"
-"        zusätzliche Informationen über deine Mitgliedschaft einsehen, z.B. "
-"wie viele Anteile du besitzt.\n"
+"        von den Mitgliedern der IT-Arbeitsgruppe entwickelt wurde. Dort kannst du dich für Schichten anmelden und\n"
+"        zusätzliche Informationen über deine Mitgliedschaft einsehen, z.B. wie viele Anteile du besitzt.\n"
 "        </p>\n"
 "        <div>\n"
-"         Oben auf der Seite findest du außerdem Links zu folgenden "
-"Bereichen:\n"
+"         Oben auf der Seite findest du außerdem Links zu folgenden Bereichen:\n"
 "            <ul>\n"
-"                           <li>aktuelle Woche im ABCD-Kalender "
-"(einschließlich des ABCD-Kalenders für den Rest des Jahres),</li>\n"
+"                           <li>aktuelle Woche im ABCD-Kalender (einschließlich des ABCD-Kalenders für den Rest des Jahres),</li>\n"
 "            <li>Wiki,</li>\n"
 "            <li>Mitgliederhandbuch,</li>\n"
 "            <li>Ladenöffnungszeiten,</li>\n"
 "            <li>die E-Mail-Adresse des Mitgliederbüros,</li>\n"
-"            <li>sowie Statistiken über Schichten und unsere Genossenschaft "
-"im Allgemeinen.</li>\n"
+"            <li>sowie Statistiken über Schichten und unsere Genossenschaft im Allgemeinen.</li>\n"
 "            </ul>\n"
 "        </div>\n"
 "    <p>\n"
-"        Um ein Profil auf Tapir zu erstellen, besuche bitte das "
-"Mitgliederbüro im Laden (siehe Öffnungszeiten oben).\n"
-"        Vergiss ebenfalls nicht, deinem Konto eine*n Miteinkäufer*in "
-"hinzuzufügen!\n"
+"        Um ein Profil auf Tapir zu erstellen, besuche bitte das Mitgliederbüro im Laden (siehe Öffnungszeiten oben).\n"
+"        Vergiss ebenfalls nicht, deinem Konto eine*n Miteinkäufer*in hinzuzufügen!\n"
 "    </p>\n"
 "        <p>\n"
-"        Sobald dein Profil erstellt ist, erhältst du eine Bestätigungsemail "
-"mit einem Link, über den du ein Passwort\n"
-"        einrichten kannst. Mit diesen Zugangsdaten kannst du dich dann auch "
-"im <a href=\"https://wiki.supercoop.de/wiki/Main_Page\">SuperCoop Wiki</a> "
-"anmelden.\n"
+"        Sobald dein Profil erstellt ist, erhältst du eine Bestätigungsemail mit einem Link, über den du ein Passwort\n"
+"        einrichten kannst. Mit diesen Zugangsdaten kannst du dich dann auch im <a href=\"https://wiki.supercoop.de/wiki/Main_Page\">SuperCoop Wiki</a> anmelden.\n"
 "    </p>\n"
 "        <p>\n"
-"        <strong>Tipp:</strong>Setze ein Lesezeichen für den <a "
-"href=\"https://members.supercoop.de/\">Link zu Tapir</a>,\n"
+"        <strong>Tipp:</strong>Setze ein Lesezeichen für den <a href=\"https://members.supercoop.de/\">Link zu Tapir</a>,\n"
 "        damit du ihn in Zukunft leicht finden kannst!\n"
 "    </p>\n"
 "        <h2>3. Hygiene Schulung</h2>\n"
 "    <p>\n"
-"        Neue Mitglieder müssen VOR ihrer ersten Schicht eine Online-"
-"Hygienschulung von METRO absolvieren:\n"
-"        <a href=\"https://knowledgeworkercontent.com/k8F4Bh/#/\">https://"
-"knowledgeworkercontent.com/k8F4Bh/#/</a>. Die Schulung dauert ca. 30 Minuten "
-"und endet mit\n"
+"        Neue Mitglieder müssen VOR ihrer ersten Schicht eine Online-Hygienschulung von METRO absolvieren:\n"
+"        <a href=\"https://knowledgeworkercontent.com/k8F4Bh/#/\">https://knowledgeworkercontent.com/k8F4Bh/#/</a>. Die Schulung dauert ca. 30 Minuten und endet mit\n"
 "        einem kurzen Fragebogen. Wenn du 80%%\n"
-"        der Fragen richtig beantwortest, erhältst du ein Zertifikat. Bitte "
-"zeige dieses bei deiner ersten Schicht\n"
+"        der Fragen richtig beantwortest, erhältst du ein Zertifikat. Bitte zeige dieses bei deiner ersten Schicht\n"
 "        einer*m Angestellter*n.\n"
 "    </p>\n"
 "    <p>\n"
-"        In deiner ersten Schicht weist die Teamleitung oder ein* "
-"Angestellte*r dich zusätzlich offline 10 Minuten in die\n"
-"        wichtigsten Stationen & Regeln im Laden ein. Wenn du die Online-"
-"Schulung zu Hause nicht erledigen konntest, gibt\n"
-"        es auch die Möglichkeit, dies an unserem Infopoint in deiner "
-"Schicht selbst zu tun.\n"
+"        In deiner ersten Schicht weist die Teamleitung oder ein* Angestellte*r dich zusätzlich offline 10 Minuten in die\n"
+"        wichtigsten Stationen & Regeln im Laden ein. Wenn du die Online-Schulung zu Hause nicht erledigen konntest, gibt\n"
+"        es auch die Möglichkeit, dies an unserem Infopoint in deiner Schicht selbst zu tun.\n"
 "    </p>\n"
 "    <h2>4. Mitgliederkarte</h2>\n"
 "    <p>\n"
-"        Deine Mitgliedskarte kann über dein Tapir-Konto aktiviert werden. "
-"Mitgliedskarten sind zustimmungspflichtig, da\n"
-"        wir damit Daten über die Summe der Gesamtkäufe und die Häufigkeit "
-"der Käufe sammeln. Wir verwenden diese\n"
-"        Informationen, um unsere Finanzplanung zu unterstützen und Prognosen "
-"für zukünftige Einnahmen zu berechnen.\n"
-"        Sie helfen uns auch zu verstehen, ob bestimmte Maßnahmen, die wir "
-"zur Verbesserung des Sortiments ergreifen,\n"
-"        Auswirkungen auf die Häufigkeit der Einkäufe in der Genossenschaft "
-"haben. Umgekehrt wissen wir, wenn wir\n"
-"        feststellen, dass die Regelmäßigkeit oder die Gesamtsumme der "
-"Einkäufe abnimmt, dass wir dies weiter\n"
-"        untersuchen müssen. Auf diese Weise hilft uns die Verwendung der "
-"Mitgliedskarte zur Erfassung bestimmter\n"
+"        Deine Mitgliedskarte kann über dein Tapir-Konto aktiviert werden. Mitgliedskarten sind zustimmungspflichtig, da\n"
+"        wir damit Daten über die Summe der Gesamtkäufe und die Häufigkeit der Käufe sammeln. Wir verwenden diese\n"
+"        Informationen, um unsere Finanzplanung zu unterstützen und Prognosen für zukünftige Einnahmen zu berechnen.\n"
+"        Sie helfen uns auch zu verstehen, ob bestimmte Maßnahmen, die wir zur Verbesserung des Sortiments ergreifen,\n"
+"        Auswirkungen auf die Häufigkeit der Einkäufe in der Genossenschaft haben. Umgekehrt wissen wir, wenn wir\n"
+"        feststellen, dass die Regelmäßigkeit oder die Gesamtsumme der Einkäufe abnimmt, dass wir dies weiter\n"
+"        untersuchen müssen. Auf diese Weise hilft uns die Verwendung der Mitgliedskarte zur Erfassung bestimmter\n"
 "        Daten auch, die Bedürfnisse unserer Mitglieder besser zu verstehen!\n"
 "    </p>\n"
 "    <p>\n"
-"        Um mehr über die Mitgliedskarte und die Datenerfassung zu erfahren, "
-"besuche bitte unser Wiki:\n"
-"        <a href=\"https://wiki.supercoop.de/wiki/Mitgliederkarte\">https://"
-"wiki.supercoop.de/wiki/Mitgliederkarte</a>.\n"
+"        Um mehr über die Mitgliedskarte und die Datenerfassung zu erfahren, besuche bitte unser Wiki:\n"
+"        <a href=\"https://wiki.supercoop.de/wiki/Mitgliederkarte\">https://wiki.supercoop.de/wiki/Mitgliederkarte</a>.\n"
 "        Wenn du Fragen zum Datenschutz hast, kannst du dich an unseren\n"
-"        Datenschutzbeauftragten und unsere Datenschutz-Arbeitsgruppe wenden: "
-"<a href=\"mailto:datenschutz-supercoop@posteo.de\">datenschutz-"
-"supercoop@posteo.de</a>.\n"
+"        Datenschutzbeauftragten und unsere Datenschutz-Arbeitsgruppe wenden: <a href=\"mailto:datenschutz-supercoop@posteo.de\">datenschutz-supercoop@posteo.de</a>.\n"
 "    </p>\n"
 "    <h3>Und so funktioniert es:</h3>\n"
 "    <div>\n"
 "        <ol>\n"
 "            <li>\n"
-"                Logge dich in deinem Tapir-Profil ein: <a href=\"https://"
-"members.supercoop.de/\">https://members.supercoop.de/</a>\n"
+"                Logge dich in deinem Tapir-Profil ein: <a href=\"https://members.supercoop.de/\">https://members.supercoop.de/</a>\n"
 "            </li>\n"
 "            <li>\n"
-"                Scrolle nach unten und du wirst eine Option sehen, mit der "
-"du deine Zustimmung geben kannst,\n"
+"                Scrolle nach unten und du wirst eine Option sehen, mit der du deine Zustimmung geben kannst,\n"
 "                einschließlich\n"
-"                einer Erklärung, welche Daten wir sammeln. Bitte beachte, "
-"dass du deine Zustimmung jederzeit mit nur\n"
+"                einer Erklärung, welche Daten wir sammeln. Bitte beachte, dass du deine Zustimmung jederzeit mit nur\n"
 "                einem\n"
 "                Klick erteilen oder widerrufen kannst!\n"
 "            </li>\n"
 "            <li>\n"
-"                Sobald du deine Zustimmung gegeben hast, siehst du einen "
-"Strichcode, der speziell für dich erstellt\n"
+"                Sobald du deine Zustimmung gegeben hast, siehst du einen Strichcode, der speziell für dich erstellt\n"
 "                wurde!\n"
 "            </li>\n"
 "            <li>\n"
-"                Der letzte und wichtigste Schritt (neben der Erteilung der "
-"Zustimmung natürlich) ist, dass du daran\n"
+"                Der letzte und wichtigste Schritt (neben der Erteilung der Zustimmung natürlich) ist, dass du daran\n"
 "                denkst,\n"
-"                den Code an der Kasse einzuscannen! Du hast verschiedene "
-"Möglichkeiten, dies zu tun: melde dich mit\n"
+"                den Code an der Kasse einzuscannen! Du hast verschiedene Möglichkeiten, dies zu tun: melde dich mit\n"
 "                deinem\n"
-"                Handy bei Tapir an und zeige ihn von dort aus an, lade ihn "
-"als PDF herunter und speichere ihn auf deinem\n"
-"                Handy, mache einen Screenshot oder drucke ihn aus! (Wir "
-"drucken sie bei Bedarf auch gerne für dich im\n"
+"                Handy bei Tapir an und zeige ihn von dort aus an, lade ihn als PDF herunter und speichere ihn auf deinem\n"
+"                Handy, mache einen Screenshot oder drucke ihn aus! (Wir drucken sie bei Bedarf auch gerne für dich im\n"
 "                Laden\n"
 "                aus!)\n"
 "            </li>\n"
 "        </ol>\n"
 "    </div>\n"
 "    <p>\n"
-"        Nicht zuletzt besteht auch die Möglichkeit, Guthaben auf die "
-"Mitgliedskarte zu laden und damit einzukaufen! So\n"
-"        können sowohl du als auch die Genossenschaft bei deinem Einkauf "
-"Transaktionsgebühren vermeiden und das Guthaben\n"
+"        Nicht zuletzt besteht auch die Möglichkeit, Guthaben auf die Mitgliedskarte zu laden und damit einzukaufen! So\n"
+"        können sowohl du als auch die Genossenschaft bei deinem Einkauf Transaktionsgebühren vermeiden und das Guthaben\n"
 "        kannst du sogar direkt an der Kasse aufladen! 🎉\n"
 "    </p>\n"
 "    <h2>5. Arbeitsgruppen</h2>\n"
 "    <p>\n"
-"        Deine <strong>Arbeitsgruppe</strong> gibt vor, <strong>welche Art "
-"von Arbeit</strong> du in der Coop machst.\n"
+"        Deine <strong>Arbeitsgruppe</strong> gibt vor, <strong>welche Art von Arbeit</strong> du in der Coop machst.\n"
 "    </p>\n"
 "    <p>\n"
-"        Wichtig: Bitte suche dir eine Schichtzeit aus, an der du regelmäßig "
-"teilnehmen kannst, bevor du deine\n"
-"        Arbeitsgruppe wählst. Da wir selbstorganisiert arbeiten, sind wir "
-"auf die Eigenverantwortung jedes Mitglieds\n"
+"        Wichtig: Bitte suche dir eine Schichtzeit aus, an der du regelmäßig teilnehmen kannst, bevor du deine\n"
+"        Arbeitsgruppe wählst. Da wir selbstorganisiert arbeiten, sind wir auf die Eigenverantwortung jedes Mitglieds\n"
 "        angewiesen, um unseren Supermarkt zu betreiben.\n"
 "    </p>\n"
 "    <div>\n"
-"        Mitglieder sollten (von Ausnahmefällen abgesehen) ihre ersten sechs "
-"Schichten in einer der folgenden <strong>Kernarbeitsgruppen</strong>\n"
+"        Mitglieder sollten (von Ausnahmefällen abgesehen) ihre ersten sechs Schichten in einer der folgenden <strong>Kernarbeitsgruppen</strong>\n"
 "        absolvieren:\n"
 "        <ul>\n"
 "            <li>\n"
-"                <strong>Wareneingang und Lagerhaltung</strong> (Annahme von "
-"Lieferungen und Auffüllen der Regale und\n"
-"                Kühltruhen, Nachfüllen unverpackter Produkte, MHD - Rote "
-"Karte nicht erforderlich)\n"
+"                <strong>Wareneingang und Lagerhaltung</strong> (Annahme von Lieferungen und Auffüllen der Regale und\n"
+"                Kühltruhen, Nachfüllen unverpackter Produkte, MHD - Rote Karte nicht erforderlich)\n"
 "            </li>\n"
 "            <li>\n"
 "                <strong>Kassierer*in</strong>\n"
 "            </li>\n"
 "            <li>\n"
-"                <strong>Infopoint</strong> (Begrüßung am Eingang der "
-"Genossenschaft, Überprüfung der Mitgliedsnummern\n"
+"                <strong>Infopoint</strong> (Begrüßung am Eingang der Genossenschaft, Überprüfung der Mitgliedsnummern\n"
 "                und\n"
 "                Beantwortung von Fragen der Besucher über SuperCoop)\n"
 "            </li>\n"
 "            <li>\n"
-"                <strong>Gebäudereinigung</strong> (Reinigung nach "
-"Ladenschluss)\n"
+"                <strong>Gebäudereinigung</strong> (Reinigung nach Ladenschluss)\n"
 "            </li>\n"
 "        </ul>\n"
 "    </div>\n"
 "    <p>\n"
-"        Die Arbeitsgruppen und Aufgaben passen sich dynamisch der "
-"Entwicklung von SuperCoop an und werden laufend\n"
-"        aktualisiert. Wenn du also in einer Arbeitsgruppe startest, heißt "
-"das nicht, dass du auf ewig nur dort\n"
+"        Die Arbeitsgruppen und Aufgaben passen sich dynamisch der Entwicklung von SuperCoop an und werden laufend\n"
+"        aktualisiert. Wenn du also in einer Arbeitsgruppe startest, heißt das nicht, dass du auf ewig nur dort\n"
 "        mitarbeiten darfst.\n"
 "    </p>\n"
 "    <p>\n"
-"        Du hast viele Möglichkeiten, dich über deine regelmäßige Schicht "
-"hinaus bei SuperCoop zu engagieren. Um dir den\n"
-"        Einstieg so leicht wie möglich zu machen, haben wir im Wiki alle <a "
-"href=\"https://wiki.supercoop.de/wiki/Working_Groups\">zusätzlichen "
-"Arbeitsgruppen</a> zusammengefasst.\n"
+"        Du hast viele Möglichkeiten, dich über deine regelmäßige Schicht hinaus bei SuperCoop zu engagieren. Um dir den\n"
+"        Einstieg so leicht wie möglich zu machen, haben wir im Wiki alle <a href=\"https://wiki.supercoop.de/wiki/Working_Groups\">zusätzlichen Arbeitsgruppen</a> zusammengefasst.\n"
 "    </p>\n"
 "    <h2>6. Mitgliederhandbuch</h2>\n"
 "    <p>\n"
-"        Bevor du deine Fragen an das Mitgliederbüro richtest, lies bitte das "
-"<a href=\"https://docs.google.com/document/d/"
-"12qqzJxgDIilSnVrh4yVJhqA_AJ6PLGpkw4JGDe3nBRg\">Mitgliederhandbuch</a>.\n"
-"        Es enthält alle Informationen, die du über die Mitgliedschaft bei "
-"SuperCoop wissen musst: wie du einsteigst, wie\n"
-"        die Schichtsysteme funktionieren, unsere Strukturen der "
-"Entscheidungsfindung und vieles mehr!\n"
+"        Bevor du deine Fragen an das Mitgliederbüro richtest, lies bitte das <a href=\"https://docs.google.com/document/d/12qqzJxgDIilSnVrh4yVJhqA_AJ6PLGpkw4JGDe3nBRg\">Mitgliederhandbuch</a>.\n"
+"        Es enthält alle Informationen, die du über die Mitgliedschaft bei SuperCoop wissen musst: wie du einsteigst, wie\n"
+"        die Schichtsysteme funktionieren, unsere Strukturen der Entscheidungsfindung und vieles mehr!\n"
 "    </p>\n"
 "    <h2>7. SuperCoop Wiki</h2>\n"
 "    <p>\n"
-"        Eine weitere gute Informationsquelle ist das <a href=\"https://"
-"wiki.supercoop.de/wiki/Main_Page\">SuperCoop\n"
-"        Wiki</a>. Hier findest du alle wichtigen Termine und Links, "
-"Informationen zu den Arbeitsgruppen, laufenden\n"
-"        Projekten und deinen Mitgenoss*innen. Das Wiki ist im Aufbau und "
-"wird von uns allen\n"
-"        gefüllt und weiterentwickelt. Schau am besten in die <a "
-"href=\"https://wiki.supercoop.de/wiki/Getting_started_on_Wiki_-"
-"_Mit_dem_Wiki_arbeiten\">Get\n"
-"        started-Seite</a> rein und leg deine eigene Profilseite im SuperCoop-"
-"Wiki an.\n"
+"        Eine weitere gute Informationsquelle ist das <a href=\"https://wiki.supercoop.de/wiki/Main_Page\">SuperCoop\n"
+"        Wiki</a>. Hier findest du alle wichtigen Termine und Links, Informationen zu den Arbeitsgruppen, laufenden\n"
+"        Projekten und deinen Mitgenoss*innen. Das Wiki ist im Aufbau und wird von uns allen\n"
+"        gefüllt und weiterentwickelt. Schau am besten in die <a href=\"https://wiki.supercoop.de/wiki/Getting_started_on_Wiki_-_Mit_dem_Wiki_arbeiten\">Get\n"
+"        started-Seite</a> rein und leg deine eigene Profilseite im SuperCoop-Wiki an.\n"
 "    </p>\n"
 "    <h2>8. Plenum</h2>\n"
 "    <p>\n"
-"        Alle Mitglieder sind zu unserem <a href=\"https://wiki.supercoop.de/"
-"wiki/Plenum\">Plenum</a> eingeladen, um über\n"
-"        Vorschläge abzustimmen und aktuelle Themen zu besprechen. Termine, "
-"Links und weitere Details werden <a href=\"https://wiki.supercoop.de/wiki/"
-"Plenum\">im Wiki</a> und unserem zweiwöchentlichen Newsletter bekannt\n"
+"        Alle Mitglieder sind zu unserem <a href=\"https://wiki.supercoop.de/wiki/Plenum\">Plenum</a> eingeladen, um über\n"
+"        Vorschläge abzustimmen und aktuelle Themen zu besprechen. Termine, Links und weitere Details werden <a href=\"https://wiki.supercoop.de/wiki/Plenum\">im Wiki</a> und unserem zweiwöchentlichen Newsletter bekannt\n"
 "        gegeben.\n"
 "    </p>\n"
 "    <h2>9. Newsletter</h2>\n"
 "    <p>\n"
-"        Mittwoch ist SuperCoop-Tag! Alle zwei Wochen landen nämlich frische "
-"News mit aktuellen Terminen, Infos zu\n"
+"        Mittwoch ist SuperCoop-Tag! Alle zwei Wochen landen nämlich frische News mit aktuellen Terminen, Infos zu\n"
 "        Produkten oder Veröffentlichungen in deinem Email-Postfach.\n"
 "    </p>\n"
 "    <h2>10. Slack</h2>\n"
 "    <p>\n"
-"        Als direkten Kommunikationskanal für die Arbeitsgruppen, Projekte "
-"und allgemeine Informationen nutzen wir die\n"
-"        Chat-App Slack. Du kannst dich kostenlos registrieren und Slack "
-"direkt im Browser oder als App verwenden. Melde\n"
-"        dich <a href=\"https://supercoopberlin.slack.com/join/shared_invite/"
-"zt-o5mrrdh0-RdsN0dhlz8qyCCl9clLQYA#/shared-invite/email\">hier</a>\n"
-"        an! Wenn du Hilfe beim Einstieg möchtest, wende dich bitte an das "
-"Mitgliederbüro (<a href=\"mailto:%(contact_email_address)s\">%"
-"(contact_email_address)s</a>).\n"
+"        Als direkten Kommunikationskanal für die Arbeitsgruppen, Projekte und allgemeine Informationen nutzen wir die\n"
+"        Chat-App Slack. Du kannst dich kostenlos registrieren und Slack direkt im Browser oder als App verwenden. Melde\n"
+"        dich <a href=\"https://supercoopberlin.slack.com/join/shared_invite/zt-o5mrrdh0-RdsN0dhlz8qyCCl9clLQYA#/shared-invite/email\">hier</a>\n"
+"        an! Wenn du Hilfe beim Einstieg möchtest, wende dich bitte an das Mitgliederbüro (<a href=\"mailto:%(contact_email_address)s\">%(contact_email_address)s</a>).\n"
 "    </p>\n"
 "    <h2>11. Direkter Kontakt</h2>\n"
 "    <p>\n"
-"        Wenn du den Vorstand direkt kontaktieren möchtest, benutze bitte die "
-"E-Mail-Adresse <a href=\"mailto:%(management_email_address)s\">%"
-"(management_email_address)s</a>\n"
+"        Wenn du den Vorstand direkt kontaktieren möchtest, benutze bitte die E-Mail-Adresse <a href=\"mailto:%(management_email_address)s\">%(management_email_address)s</a>\n"
 "    </p>\n"
 "    <p>\n"
-"        Um den Aufsichtsrat zu kontaktieren, benutze bitte die Email-Adresse "
-"<a href=\"mailto:%(supervisors_email_address)s\">%(supervisors_email_address)"
-"s</a>. Der Aufsichtsrat kann zu\n"
-"        jedem Thema kontaktiert werden, das für die Interessen der SuperCoop "
-"Mitglieder relevant ist.\n"
+"        Um den Aufsichtsrat zu kontaktieren, benutze bitte die Email-Adresse <a href=\"mailto:%(supervisors_email_address)s\">%(supervisors_email_address)s</a>. Der Aufsichtsrat kann zu\n"
+"        jedem Thema kontaktiert werden, das für die Interessen der SuperCoop Mitglieder relevant ist.\n"
 "    </p>\n"
 "    <h2>12. Social Media-Kanäle</h2>\n"
 "    <p>\n"
-"        Oh ja, wir sind auch im <a href=\"https://supercoop.de\">World Wide "
-"Web</a> zu finden! Folge uns sehr gerne auf <a href=\"https://"
-"www.facebook.com/SuperCoopBerlin/\">Facebook</a>, <a href=\"https://"
-"www.instagram.com/supercoopberlin\">Instagram</a>, <a href=\"https://"
-"www.linkedin.com/company/supercoopberlin/\">LinkedIn</a> oder <a "
-"href=\"https://nebenan.de/places/organizations/3885\">Nebenan.de</a> und "
-"verbreite dort die Idee von SuperCoop.\n"
-"        weiter. <a href=\"https://drive.google.com/drive/folders/1_1J-"
-"4okllu1NBCFbvuSc-XBI2eIwfjNN\">Spread the word!</a>\n"
+"        Oh ja, wir sind auch im <a href=\"https://supercoop.de\">World Wide Web</a> zu finden! Folge uns sehr gerne auf <a href=\"https://www.facebook.com/SuperCoopBerlin/\">Facebook</a>, <a href=\"https://www.instagram.com/supercoopberlin\">Instagram</a>, <a href=\"https://www.linkedin.com/company/supercoopberlin/\">LinkedIn</a> oder <a href=\"https://nebenan.de/places/organizations/3885\">Nebenan.de</a> und verbreite dort die Idee von SuperCoop.\n"
+"        weiter. <a href=\"https://drive.google.com/drive/folders/1_1J-4okllu1NBCFbvuSc-XBI2eIwfjNN\">Spread the word!</a>\n"
 "    </p>\n"
 "    <p>\n"
-"        Wie schön, dass du mit dabei bist und wir sehen uns hoffentlich bald "
-"im Wiki, auf Slack, im Plenum oder in den\n"
+"        Wie schön, dass du mit dabei bist und wir sehen uns hoffentlich bald im Wiki, auf Slack, im Plenum oder in den\n"
 "        %(organization_name)s!\n"
 "    </p>\n"
 "    "
@@ -2042,7 +1939,7 @@ msgstr "Dein Konto in Tapir, das Mitgliedersystem von %(coop_name)s"
 
 #: coop/templates/coop/extra_share_request.html:7
 #: coop/templates/coop/extra_share_request.html:17
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:88
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:102
 msgid "Buy more shares"
 msgstr "Weitere Anteile zeichnen"
 
@@ -2078,8 +1975,8 @@ msgid "General Tapir Accounts"
 msgstr "Allgemeine Tapir-Konten"
 
 #: coop/templates/coop/incoming_payment_list.html:10
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:173
-#: coop/templates/coop/user_profile_pdf.html:175
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:187
+#: coop/templates/coop/user_profile_pdf.html:186
 msgid "Payments"
 msgstr "Zahlungen"
 
@@ -2220,7 +2117,7 @@ msgid "Are you sure you want to cancel the resignation of %(member_name)s? The p
 msgstr "BBist du sicher, dass du den Rücktritt von %(member_name)s abbrechen möchtest? Die Anteile der Person werden reaktiviert."
 
 #: coop/templates/coop/membershipresignation_detail.html:61
-#: shifts/models.py:548
+#: shifts/models.py:553
 msgid "Cancellation reason"
 msgstr "Grund der Kündigung"
 
@@ -2353,103 +2250,107 @@ msgstr "%(filtered_member_count)s aus %(total_member_count)s gefilterten Mitglie
 msgid "Member #%(coop_share_owner_id)s"
 msgstr "Mitglied #%(coop_share_owner_id)s"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:17
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:25
+msgid "More"
+msgstr ""
+
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:31
 msgid "Summary"
 msgstr "Zusammenfassung"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:21
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:37
 msgid "Membership confirmation"
 msgstr "Mitgliedsbestätigung"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:39
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:53
 #, python-format
 msgid "(membership starting %(start_date)s)"
 msgstr "(Mitgliedschaft startet am %(start_date)s)"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:44
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:58
 #, python-format
 msgid "(membership ending %(end_date)s)"
 msgstr "(Mitgliedschaft endet am %(end_date)s)"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:60
-#: shifts/models.py:968 shifts/templates/shifts/shift_day_printable.html:214
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:74
+#: shifts/models.py:973 shifts/templates/shifts/shift_day_printable.html:214
 #: shifts/templates/shifts/shift_day_printable.html:279
 #: shifts/templates/shifts/shift_detail.html:314
 #: shifts/templates/shifts/shift_detail_printable.html:51
 msgid "Attended"
 msgstr "Teilgenommen"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:62
-#: shifts/models.py:967
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:76
+#: shifts/models.py:972
 msgid "Pending"
 msgstr "Ausstehend"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:69
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:83
 msgid "Mark Attended"
 msgstr "Als teilgenommen markieren"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:78
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:92
 msgid "Owned shares"
 msgstr "Anteile"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:96
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:110
 msgid "List of shares owned by this member"
 msgstr "Liste der Anteile die dieses Mitglied gehören"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:100
-#: coop/templates/coop/user_profile_pdf.html:142
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:114
+#: coop/templates/coop/user_profile_pdf.html:153
 msgid "Starts at"
 msgstr "Anfangsdatum"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:101
-#: coop/templates/coop/user_profile_pdf.html:143
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:115
+#: coop/templates/coop/user_profile_pdf.html:154
 msgid "Ends at"
 msgstr "Endet am"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:117
-#: coop/templates/coop/user_profile_pdf.html:163
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:131
+#: coop/templates/coop/user_profile_pdf.html:174
 msgid "Sold or future"
 msgstr "verkauft oder zukünftig"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:142
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:156
 msgid "Only use this to correct mistakes, i.e. if the share was erroneously entered into the system and the person never actually bought it. If the person simply sold their share back to the coop, please mark the share as sold instead."
 msgstr "Verwende diese Option bitte nur zur Korrektur von Fehlern, d. h. wenn der Anteil fälschlicherweise im System erfasst wurde und die Person ihn tatsächlich nie gekauft hat. Wenn die Person ihren Anteil lediglich an die Genossenschaft zurückverkauft hat, kennzeichne den Anteil bitte stattdessen als „verkauft“."
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:166
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:180
 msgid "Add Shares"
 msgstr "Anteile hinzufügen"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:184
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:198
 msgid "Willing to gift a share"
 msgstr "Bereit Anteile zu schenken"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:194
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:208
 msgid "Send membership confirmation email"
 msgstr "Mitgliedsbestätigung per Mail senden"
 
-#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:200
+#: coop/templates/coop/tags/user_coop_share_ownership_list_tag.html:214
 msgid "User is not a cooperative member."
 msgstr "Benutzer*in ist kein Genossenschaftsmitglied."
 
 #: coop/templates/coop/user_profile_pdf.html:12
-#: coop/templates/coop/user_profile_pdf.html:97
+#: coop/templates/coop/user_profile_pdf.html:108
 msgid "Member Profile"
 msgstr "Mitgliederprofil"
 
-#: coop/templates/coop/user_profile_pdf.html:136
+#: coop/templates/coop/user_profile_pdf.html:147
 msgid "Shares"
 msgstr "Anteile"
 
-#: coop/templates/coop/user_profile_pdf.html:171
+#: coop/templates/coop/user_profile_pdf.html:182
 msgid "No shares found."
 msgstr "Keine Anteile gefunden"
 
-#: coop/templates/coop/user_profile_pdf.html:180
+#: coop/templates/coop/user_profile_pdf.html:191
 msgid "ID"
 msgstr "ID"
 
-#: coop/templates/coop/user_profile_pdf.html:181
-#: coop/templates/coop/user_profile_pdf.html:244
+#: coop/templates/coop/user_profile_pdf.html:192
+#: coop/templates/coop/user_profile_pdf.html:256
 #: financingcampaign/templates/financingcampaign/general.html:111
 #: log/templates/log/log_entry_list_tag.html:23
 #: shifts/templates/shifts/user_shift_account_log.html:26
@@ -2458,61 +2359,65 @@ msgstr "ID"
 msgid "Date"
 msgstr "Datum"
 
-#: coop/templates/coop/user_profile_pdf.html:182
-#: coop/templates/coop/user_profile_pdf.html:208
-#: coop/templates/coop/user_profile_pdf.html:247
-#: core/templates/core/email_list.html:39 shifts/models.py:302
-#: shifts/models.py:516 shifts/models.py:1127
+#: coop/templates/coop/user_profile_pdf.html:193
+#: coop/templates/coop/user_profile_pdf.html:220
+#: coop/templates/coop/user_profile_pdf.html:259
+#: core/templates/core/email_list.html:39 shifts/models.py:307
+#: shifts/models.py:521 shifts/models.py:1132
 #: shifts/templates/shifts/user_shift_account_log.html:29
 msgid "Description"
 msgstr "Beschreibung"
 
-#: coop/templates/coop/user_profile_pdf.html:198
+#: coop/templates/coop/user_profile_pdf.html:209
 msgid "No payments found."
 msgstr "Keine Anteile gefunden"
 
-#: coop/templates/coop/user_profile_pdf.html:202 shifts/apps.py:36
+#: coop/templates/coop/user_profile_pdf.html:213 shifts/apps.py:36
 #: shifts/templates/shifts/user_shifts_overview_tag.html:8
 msgid "Shifts"
 msgstr "Schichten"
 
-#: coop/templates/coop/user_profile_pdf.html:202
-#: coop/templates/coop/user_profile_pdf.html:239
-#, python-format
+#: coop/templates/coop/user_profile_pdf.html:213
+#: coop/templates/coop/user_profile_pdf.html:251
+#, fuzzy, python-format
+#| msgid "last year"
+#| msgid_plural "max. last %(years)s years"
 msgid "last year"
-msgid_plural "max. last %(years)s years"
+msgid_plural ""
+"max. last\n"
+"        %(years)s years"
 msgstr[0] "letztes Jahr"
 msgstr[1] "max. die letzten %(years)s Jahre"
 
-#: coop/templates/coop/user_profile_pdf.html:207
+#: coop/templates/coop/user_profile_pdf.html:219
 msgid "Date & Time"
 msgstr "Datum und Zeit"
 
-#: coop/templates/coop/user_profile_pdf.html:226
+#: coop/templates/coop/user_profile_pdf.html:238
 msgid "(Slot removed)"
 msgstr "(Slot entfernt)"
 
-#: coop/templates/coop/user_profile_pdf.html:235
-#: coop/templates/coop/user_profile_pdf.html:262
+#: coop/templates/coop/user_profile_pdf.html:247
+#: coop/templates/coop/user_profile_pdf.html:274
 msgid "No completed shifts found."
 msgstr "Keine Schichten gefunden"
 
-#: coop/templates/coop/user_profile_pdf.html:239
+#: coop/templates/coop/user_profile_pdf.html:251
 msgid "Shift account history"
 msgstr "Schichtkonto-Protokoll für: "
 
-#: coop/templates/coop/user_profile_pdf.html:245
+#: coop/templates/coop/user_profile_pdf.html:257
 #: financingcampaign/templates/financingcampaign/general.html:112
 #: shifts/templates/shifts/user_shift_account_log.html:27
 msgid "Value"
 msgstr "Wert"
 
-#: coop/templates/coop/user_profile_pdf.html:246
+#: coop/templates/coop/user_profile_pdf.html:258
 #: shifts/templates/shifts/user_shift_account_log.html:28
 msgid "Balance at date"
 msgstr "Kontostand zu diesem Datum"
 
-#: coop/templates/coop/user_profile_pdf.html:265
+#: coop/templates/coop/user_profile_pdf.html:277
 msgid "Generated on"
 msgstr "Erzeugt am"
 
@@ -2624,7 +2529,7 @@ msgstr "Alle"
 msgid "Shift Status"
 msgstr "Schichtstatus"
 
-#: coop/views/shareowner.py:624 shifts/forms.py:829
+#: coop/views/shareowner.py:624 shifts/forms.py:857
 msgid "ABCD Week"
 msgstr "ABCD-Woche"
 
@@ -2696,7 +2601,7 @@ msgstr "Mitgliederbüro kontaktieren"
 #: core/apps.py:87 shifts/templates/shifts/register_user_to_shift_slot.html:27
 #: shifts/templates/shifts/register_user_to_shift_slot_template.html:26
 #: shifts/templates/shifts/shift_detail.html:258
-#: shifts/templates/shifts/shift_template_detail.html:88
+#: shifts/templates/shifts/shift_template_detail.html:100
 msgid "Register"
 msgstr "Anmelden"
 
@@ -3008,6 +2913,16 @@ msgstr "Die beobachtete Schicht hat sich geändert"
 msgid "Sent to a member when a shift staffing is changed relevantely and the user is watching this shift."
 msgstr "Wird an ein Mitglied gesendet, wenn sich die Personalbesetzung einer Schicht relevant ändert und der Benutzer diese Schicht beobachtet."
 
+#: shifts/emails/shifttemplate_ends.py:24
+#, fuzzy
+#| msgid "ABCD-shifts week-plan"
+msgid "ABCD-Shift will end"
+msgstr "ABCD-Schicht-Wochenplan"
+
+#: shifts/emails/shifttemplate_ends.py:29
+msgid "SSent to a member when an end date has been set on an ABCD-Shift they are registered to."
+msgstr ""
+
 #: shifts/emails/stand_in_found_email.py:21
 msgid "Stand-in found"
 msgstr "Vertretung gefunden"
@@ -3033,148 +2948,154 @@ msgstr "Benachrichtigung über Entsperrung"
 msgid "Sent to a member when their shift status gets set from frozen to flying."
 msgstr "Wird an ein Mitglied gesendet wenn dessen Schichtstatus von Gesperrt auf Fliegend gesetzt wird."
 
-#: shifts/forms.py:69
+#: shifts/forms.py:70
 msgid "The shift must end after it starts."
 msgstr "Die Schicht muss nach ihrem Start enden."
 
-#: shifts/forms.py:91
+#: shifts/forms.py:92
 msgid "I understand the consequences of deleting a shift"
 msgstr "Ich kenne die Konsequenzen, wenn eine Schicht gelöscht wird."
 
-#: shifts/forms.py:112
+#: shifts/forms.py:113
 msgid "In order to delete a shift, all member attendances must be set to 'Cancelled'. "
 msgstr "Um eine Schicht zu löschen, müssen alle Schichtteilnahmen auf 'Abgesagt' gesetzt werden. "
 
-#: shifts/forms.py:130 shifts/forms.py:374 shifts/forms.py:717
+#: shifts/forms.py:131 shifts/forms.py:375 shifts/forms.py:745
 #: shifts/templates/shifts/shift_day_printable.html:297
 #: shifts/templates/shifts/user_shifts_overview_tag.html:99
 msgid "Qualifications"
 msgstr "Qualifikationen"
 
-#: shifts/forms.py:182
+#: shifts/forms.py:183
 msgid "I have read the warning about the missing qualification and confirm that the user should get registered to the shift"
 msgstr "Ich habe die Warnung über die fehlende Qualifikation gelesen und bestätige, dass Benutzer*in für die Schicht registriert werden sollte"
 
-#: shifts/forms.py:254
+#: shifts/forms.py:255
 msgid "Please set the chosen time after the start of the shift"
 msgstr "Bitte wähle eine Zeit nach dem Startzeitpunkt der Schicht"
 
-#: shifts/forms.py:259
+#: shifts/forms.py:260
 msgid "Please set the chosen time before the end of the shift"
 msgstr "Bitte setze die gewählte Zeit vor das Ende der Schicht"
 
-#: shifts/forms.py:296
+#: shifts/forms.py:297
 msgid "This user is already registered to another slot in this ABCD shift."
 msgstr "Diese*r Nutzer*in ist bereits für einen anderen Platz in dieser ABCD-Schicht registriert."
 
-#: shifts/forms.py:339
+#: shifts/forms.py:340
 msgid "You need the shifts.manage permission to do this."
 msgstr "Du brauchst die shifts.manage Berechtigung dafür."
 
-#: shifts/forms.py:343
+#: shifts/forms.py:344
 msgid "This user is already registered to another slot in this shift."
 msgstr "Diese*r Nutzer*in ist bereits für einen anderen Platz in dieser Schicht registriert."
 
-#: shifts/forms.py:354
+#: shifts/forms.py:355
 msgid "This shift has been deleted. It is not possible to register to it."
 msgstr "Diese Schicht wurde gelöscht. Es ist nicht möglich sich für diese zu registrieren."
 
-#: shifts/forms.py:366
+#: shifts/forms.py:367
 msgid "I am aware that the member will be unregistered from their ABCD shift"
 msgstr "Ich bin mir bewusst, dass das Mitglied von der ABCD-Schicht abgemeldet wird."
 
-#: shifts/forms.py:423
+#: shifts/forms.py:424
 msgid "The selected member must be an investing member."
 msgstr "Das ausgewählte Mitglied muss ein investierendes Mitglied sein."
 
-#: shifts/forms.py:479
+#: shifts/forms.py:480
 msgid "This member is registered to at least one ABCD shift. Please confirm the change of attendance mode with the checkbox below."
 msgstr "Dieses Mitglied ist mindestens zu einer ABCD-Schicht angemeldet. Bitte bestätige die Änderung des Schicht-Teilnahmemodus mit dem untenstehenden Kontrollkästchen."
 
-#: shifts/forms.py:524
+#: shifts/forms.py:491 shifts/forms.py:663
+msgid "Cancellation Reason"
+msgstr "Grund der Absage"
+
+#: shifts/forms.py:509
+#, fuzzy
+#| msgid "The end date must be later than the start date."
+msgid "The end date cannot be in the past."
+msgstr "Das Enddatum muss später als das Start-Datum sein"
+
+#: shifts/forms.py:552
 msgid "I have read the warning about the cancelled attendances and confirm that the exemption should be created"
 msgstr "Ich habe die Warnung über die abgesagte Schicht-Anwesenheit gelesen und bestätige, dass die Befreiung erzeugt werden soll"
 
-#: shifts/forms.py:531
+#: shifts/forms.py:559
 msgid "I have read the warning about the cancelled ABCD attendances and confirm that the exemption should be created"
 msgstr "Ich habe die Warnung über die abgebrochene ABCD-Teilnahme gelesen und bestätige, dass die Befreiung erzeugt werden soll"
 
-#: shifts/forms.py:589
+#: shifts/forms.py:617
 #, python-format
 msgid "The user will be unregistered from the following ABCD shifts because the exemption is longer than %(number_of_cycles)s cycles: %(attendances_display)s "
 msgstr "Das Mitglied wird von den folgenden ABCD-Schichten abgemeldet, weil die Befreiung länger als %(number_of_cycles)s Schichtzyklen ist: %(attendances_display)s "
 
-#: shifts/forms.py:610
+#: shifts/forms.py:638
 msgid "This shift has been deleted. It is not possible to cancel it."
 msgstr "Diese Schicht wurde bereits gelöscht. Es ist nicht möglich diese abzusagen."
 
-#: shifts/forms.py:621 shifts/templates/shifts/shift_detail.html:30
+#: shifts/forms.py:649 shifts/templates/shifts/shift_detail.html:30
 msgid "Shift"
 msgstr "Schicht"
 
-#: shifts/forms.py:622
+#: shifts/forms.py:650
 msgid "already cancelled"
 msgstr "bereits bgesagt"
 
-#: shifts/forms.py:635
-msgid "Cancellation Reason"
-msgstr "Grund der Absage"
-
-#: shifts/forms.py:636
+#: shifts/forms.py:664
 msgid "This reason will be applied to all cancelled shifts."
 msgstr "Der Grund wird auf alle abgesagten Schichten angewendet."
 
-#: shifts/forms.py:664
+#: shifts/forms.py:692
 msgid "I understand that updating this ABCD shift will update all the corresponding future shifts"
 msgstr "Ich verstehe, dass durch das Aktualisieren der ABCD-Schicht alle entsprechenden zukünftigen Schichten ebenfalls aktualisiert werden"
 
-#: shifts/forms.py:683
+#: shifts/forms.py:711
 msgid "ABCD-Week"
 msgstr "ABCD-Woche"
 
-#: shifts/forms.py:687
+#: shifts/forms.py:715
 msgid "Weekdays"
 msgstr "Wochentage"
 
-#: shifts/forms.py:709
+#: shifts/forms.py:737
 msgid "I understand that adding or editing a slot to this ABCD shift will affect all the corresponding future shifts"
 msgstr "Ich verstehe, dass das Hinzufügen oder Bearbeiten eines Schichtplatzes in dieser ABCD-Schicht Auswirkungen auf alle entsprechenden zukünftigen Schichten haben wird"
 
-#: shifts/forms.py:732
+#: shifts/forms.py:760
 msgid "I understand that this will delete the shift exemption and create a membership pause"
 msgstr "Ich verstehe, dass dadurch die Schichtbefreiung aufgehoben und eine Mitgliedschaftspause eingerichtet wird"
 
-#: shifts/forms.py:764 shifts/forms.py:834 shifts/views/views.py:431
-#: shifts/views/views.py:432
+#: shifts/forms.py:792 shifts/forms.py:862 shifts/views/views.py:483
+#: shifts/views/views.py:484
 msgid "Shift changes you would like to be informed about"
 msgstr "Schicht-Änderungen, bei denen du informiert werden möchtest"
 
-#: shifts/forms.py:772 shifts/forms.py:842
+#: shifts/forms.py:800 shifts/forms.py:870
 msgid "Notify me when a slot with this qualification becomes available or unavailable"
 msgstr "Benachrichtige mich wenn ein Schichtplatz mit dieser Qualifikation verügbar oder nicht mehr verfügbar wird"
 
-#: shifts/forms.py:823 shifts/templates/shifts/shift_template_detail.html:7
+#: shifts/forms.py:851 shifts/templates/shifts/shift_template_detail.html:7
 #: shifts/templates/shifts/shift_template_detail.html:15
 #: shifts/templates/shifts/user_shifts_overview_tag.html:31
 #: shifts/templates/shifts/user_shifts_overview_tag.html:43
 msgid "ABCD Shift"
 msgstr "ABCD-Schicht"
 
-#: shifts/forms.py:849
+#: shifts/forms.py:877
 #, python-format
 msgid "If weekdays or %(shift_template_group)s are selected, %(shift_templates)s may not be selected, and vice versa."
 msgstr "Wenn Wochentage oder %(shift_template_group)s ausgewählt wurden, können nicht %(shift_templates)s ausgewählt werden (oder anders herum)."
 
-#: shifts/forms.py:853
+#: shifts/forms.py:881
 #, python-format
 msgid "At least one of the fields (%(shift_templates)s, weekdays, or %(shift_template_group)s) must be selected."
 msgstr "Wenigstens eines der Felder aus %(shift_templates)s, Wochentage oder %(shift_template_group)s muss ausgewählt werden."
 
-#: shifts/forms.py:857
+#: shifts/forms.py:885
 msgid "At least one of the fields staffing_status or required qualification must be selected."
 msgstr "Mindestens eines der Felder „Beschäftigungsstatus“ oder „erforderliche Qualifikation“ muss ausgewählt werden."
 
-#: shifts/forms.py:896 shifts/templates/shifts/teamleader_page_edit.html:32
+#: shifts/forms.py:924 shifts/templates/shifts/teamleader_page_edit.html:32
 msgid "Draft content"
 msgstr "Entwurfsinhalt"
 
@@ -3198,7 +3119,7 @@ msgstr "Mir ist klar, dass ich bei dieser Schicht möglicherweise schwere Gewich
 msgid "I understand that I may need to work high, for example up a ladder. I do not suffer from fear of heights."
 msgstr "Mir ist klar, dass ich möglicherweise in großer Höhe arbeiten muss, zum Beispiel auf einer Leiter. Ich leide nicht unter Höhenangst."
 
-#: shifts/models.py:145 shifts/models.py:510
+#: shifts/models.py:145 shifts/models.py:515
 msgid "If there are less members registered to a shift than that number, it will be highlighted in the shift calendar. The number of required attendances can't be higher than the slots in the resp. shift."
 msgstr "Wenn weniger Mitlieder als diese Nummer zur Schicht registriert sind, wird diese blau angezeigt. Die Anzahl der benltigten Mitglieder kann nicht höher sein als die Anzahl vorhandener Slots."
 
@@ -3206,51 +3127,55 @@ msgstr "Wenn weniger Mitlieder als diese Nummer zur Schicht registriert sind, wi
 msgid "This determines from which date shifts should be generated from this ABCD shift."
 msgstr "Dadurch wird festgelegt, ab welchem Datum Schichten aus dieser ABCD-Schicht generiert werden sollen."
 
-#: shifts/models.py:160 shifts/models.py:524
+#: shifts/models.py:162
+msgid "All shifts after this date will be cancelled."
+msgstr ""
+
+#: shifts/models.py:165 shifts/models.py:529
 #: shifts/templates/shifts/shift_block_tag.html:10
 msgid "Flexible time"
 msgstr "Zeit flexibel"
 
-#: shifts/models.py:162 shifts/models.py:526
+#: shifts/models.py:167 shifts/models.py:531
 msgid "If enabled, members who register for that shift can choose themselves the time where they come do their shift."
 msgstr "Wenn diese Option aktiviert ist, können Mitglieder, die sich für diese Schicht anmelden, selbst den Zeitpunkt wählen, zu dem sie ihre Schicht antreten."
 
-#: shifts/models.py:296
+#: shifts/models.py:301
 msgid "Language"
 msgstr "Sprache"
 
-#: shifts/models.py:422 shifts/models.py:859
+#: shifts/models.py:427 shifts/models.py:864
 #: shifts/templates/shifts/shift_detail.html:118
-#: shifts/templates/shifts/shift_template_detail.html:46
+#: shifts/templates/shifts/shift_template_detail.html:58
 msgid "Chosen time"
 msgstr "Ausgewählte Uhrzeit"
 
-#: shifts/models.py:424
+#: shifts/models.py:429
 msgid "This shift lets you choose at what time you come during the day of the shift. In order to help organising the attendance, please specify when you expect to come.Setting or updating this field will set the time for all individual shifts generated from this ABCD shift.You can update the time of a single shift individually and at any time on the shift page."
 msgstr "Bei dieser Schicht kannst du selbst bestimmen, zu welcher Uhrzeit du am Tag der Schicht erscheinen möchtest. Um die Anwesenheitsplanung zu erleichtern, gib bitte an, wann du voraussichtlich erscheinen wirst. Durch das Ausfüllen oder Aktualisieren dieses Feldes wird die Uhrzeit für alle einzelnen Schichten festgelegt, die aus dieser ABCD-Schicht generiert werden. Du kannst die Uhrzeit einer einzelnen Schicht jederzeit individuell auf der Schichtseite anpassen."
 
-#: shifts/models.py:508
+#: shifts/models.py:513
 msgid "Number of required attendances"
 msgstr "Anzahl notwendiger Teilnehmender"
 
-#: shifts/models.py:517
+#: shifts/models.py:522
 msgid "Is shown on the shift page below the title"
 msgstr "Wird auf der Schichtseite unter dem Titel angezeigt"
 
-#: shifts/models.py:536 shifts/models.py:542
+#: shifts/models.py:541 shifts/models.py:547
 msgid "If 'flexible time' is enabled, then the time component is ignored"
 msgstr "Wenn „flexible Arbeitszeit“ aktiviert ist, wird die Zeitkomponente ignoriert"
 
-#: shifts/models.py:861
+#: shifts/models.py:866
 msgid "This shift lets you choose at what time you come during the day of the shift. In order to help organising the attendance, please specify when you expect to come."
 msgstr "Diese Schicht ermöglicht dir auszusuchen, wann du kommen magst. Um die Planung zu erleichtern, gib bitte deine erwartete Ankunftszeit an."
 
-#: shifts/models.py:969 shifts/templates/shifts/shift_detail.html:324
+#: shifts/models.py:974 shifts/templates/shifts/shift_detail.html:324
 #: shifts/templates/shifts/shift_detail_printable.html:52
 msgid "Missed"
 msgstr "Nicht erschienen"
 
-#: shifts/models.py:970 shifts/templates/shifts/shift_day_printable.html:216
+#: shifts/models.py:975 shifts/templates/shifts/shift_day_printable.html:216
 #: shifts/templates/shifts/shift_day_printable.html:284
 #: shifts/templates/shifts/shift_day_printable.html:286
 #: shifts/templates/shifts/shift_detail.html:354
@@ -3258,74 +3183,74 @@ msgstr "Nicht erschienen"
 msgid "Excused"
 msgstr "Entschuldigt"
 
-#: shifts/models.py:971 shifts/templates/shifts/shift_detail.html:363
+#: shifts/models.py:976 shifts/templates/shifts/shift_detail.html:363
 msgid "Cancelled"
 msgstr "Abgesagt"
 
-#: shifts/models.py:972 shifts/templates/shifts/shift_day_printable.html:267
+#: shifts/models.py:977 shifts/templates/shifts/shift_day_printable.html:267
 #: shifts/templates/shifts/shift_detail.html:346
 #: shifts/templates/shifts/shift_detail_printable.html:93
 #: shifts/templates/shifts/shift_filters.html:87
 msgid "Looking for a stand-in"
 msgstr "Sucht Vertretung"
 
-#: shifts/models.py:1005
+#: shifts/models.py:1010
 msgid "🏠 ABCD"
 msgstr "🏠 ABCD"
 
-#: shifts/models.py:1006
+#: shifts/models.py:1011
 msgid "✈ Flying"
 msgstr "✈ Fliegend"
 
-#: shifts/models.py:1007
+#: shifts/models.py:1012
 msgid "❄ Frozen"
 msgstr "❄ Eingefroren"
 
-#: shifts/models.py:1035
+#: shifts/models.py:1040
 msgid "Is frozen"
 msgstr "Ist eingefroren"
 
-#: shifts/models.py:1108
+#: shifts/models.py:1113
 msgid "Shift User Capability Assignment"
 msgstr "Zuweisung einer Benutzerberechtigung für Schichten"
 
-#: shifts/models.py:1109
+#: shifts/models.py:1114
 msgid "Shift User Capability Assignments"
 msgstr "Zuweisung von Benutzerberechtigungen für Schichten"
 
-#: shifts/models.py:1233
+#: shifts/models.py:1238
 msgid "Cycle start date"
 msgstr "Anfangsdatum"
 
-#: shifts/models.py:1254
+#: shifts/models.py:1259
 msgid "Shift is almost full, only one spot left."
 msgstr "Die Schicht ist fast voll, es ist nur noch ein Platz übrig."
 
-#: shifts/models.py:1255
+#: shifts/models.py:1260
 msgid "Shift is full now."
 msgstr "Die Schicht ist jetzt voll."
 
-#: shifts/models.py:1256
+#: shifts/models.py:1261
 msgid "The Shift is understaffed!"
 msgstr "Die Schicht ist jetzt unterbesetzt."
 
-#: shifts/models.py:1257
+#: shifts/models.py:1262
 msgid "Shift stable: not understaffed, not fully staffed."
 msgstr "Entwarnung. Die schicht ist nicht länger unterbesetzt, aber es noch Platz übrig"
 
-#: shifts/models.py:1259
+#: shifts/models.py:1264
 msgid "One new attendance or more registered, but the shift is neither understaffed nor full or almost full."
 msgstr "Ein Mitglied oder mehr hat sich registriert, aber die Schicht ist weder unterbesetzt noch (fast) voll"
 
-#: shifts/models.py:1262
+#: shifts/models.py:1267
 msgid "One attendance or more un-registered, but the shift is neither understaffed nor full or almost full."
 msgstr "Ein Mitglied oder mehr hat sich abgemeldet, aber die Schicht ist weder unterbesetzt noch (fast) voll"
 
-#: shifts/models.py:1364
+#: shifts/models.py:1369
 msgid "Live"
 msgstr ""
 
-#: shifts/models.py:1365
+#: shifts/models.py:1370
 msgid "Draft"
 msgstr "Entwurf"
 
@@ -3884,6 +3809,32 @@ msgstr ""
 "\n"
 "    %(reason)s: %(shift_display_name)s\n"
 
+#: shifts/templates/shifts/email/shifttemplate_ends.body.html:6
+#, python-format
+msgid "Hi %(name)s,"
+msgstr "Hi %(name)s"
+
+#: shifts/templates/shifts/email/shifttemplate_ends.body.html:8
+#, python-format
+msgid "Your current ABCD-Shift %(shifttemplate_name)s will be discontinued. Your last shift will take place on %(shifttemplate_enddate)s! Contact the member office if you want to register for another ABCD-Shift. The reason why the ABCD-shift ends is: %(cancellation_reason)s"
+msgstr ""
+
+#: shifts/templates/shifts/email/shifttemplate_ends.body.html:15
+msgid "Your registrations after the last shift have been cancelled. You will not get credited any points automatically."
+msgstr ""
+
+#: shifts/templates/shifts/email/shifttemplate_ends.body.html:18
+#, fuzzy
+#| msgid "Cooperative Greetings,<br />The Membership Office"
+msgid "Cooperative Greetings, <br /> The Membership Office"
+msgstr "Kooperative Grüße,<br />Das Mitgliederbüro"
+
+#: shifts/templates/shifts/email/shifttemplate_ends.subject.html:2
+#, fuzzy
+#| msgid "Your shift on %(shift_date)s was cancelled"
+msgid "Your ABCD-shift was cancelled"
+msgstr "Deine Schicht am %(shift_date)s wurde abgesagt"
+
 #: shifts/templates/shifts/email/stand_in_found.body.html:6
 #, python-format
 msgid ""
@@ -4188,7 +4139,7 @@ msgstr "Flexible Arbeitszeit nicht angegeben"
 #: shifts/templates/shifts/shift_day_printable.html:261
 #: shifts/templates/shifts/shift_detail.html:145
 #: shifts/templates/shifts/shift_detail_printable.html:89
-#: shifts/templates/shifts/shift_template_detail.html:68
+#: shifts/templates/shifts/shift_template_detail.html:80
 msgid "Shift partner: "
 msgstr "Schicht-Partner: "
 
@@ -4252,12 +4203,12 @@ msgid "Number"
 msgstr "Nummer"
 
 #: shifts/templates/shifts/shift_detail.html:112
-#: shifts/templates/shifts/shift_template_detail.html:42
+#: shifts/templates/shifts/shift_template_detail.html:54
 msgid "Details"
 msgstr "Details"
 
 #: shifts/templates/shifts/shift_detail.html:113
-#: shifts/templates/shifts/shift_template_detail.html:44
+#: shifts/templates/shifts/shift_template_detail.html:56
 msgid "Registered user"
 msgstr "Angemeldete*r Nutzer*in"
 
@@ -4270,7 +4221,7 @@ msgid "Do you meet the requirements?"
 msgstr "Erfüllst du die Voraussetzungen?"
 
 #: shifts/templates/shifts/shift_detail.html:121
-#: shifts/templates/shifts/shift_template_detail.html:49
+#: shifts/templates/shifts/shift_template_detail.html:61
 msgid "Member-Office actions"
 msgstr "Mitgliederbüro Aktionen"
 
@@ -4343,18 +4294,17 @@ msgid ""
 msgstr ""
 "Du kannst dich nur für eine Schicht anmelden, wenn\n"
 "- du keinen anderen Platz in derselben Schicht gebucht hast\n"
-"- du das erforderliche Training gemacht hast (wenn du ein Training möchtest, "
-"wende dich bitte ans Mitgliederbüro\n"
+"- du das erforderliche Training gemacht hast (wenn du ein Training möchtest, wende dich bitte ans Mitgliederbüro\n"
 "- die Schicht in der Zukunft liegt\n"
 "                                                "
 
 #: shifts/templates/shifts/shift_detail.html:286
-#: shifts/templates/shifts/shift_template_detail.html:99
+#: shifts/templates/shifts/shift_template_detail.html:111
 msgid "Not specified"
 msgstr "Nicht angegeben"
 
 #: shifts/templates/shifts/shift_detail.html:291
-#: shifts/templates/shifts/shift_template_detail.html:104
+#: shifts/templates/shifts/shift_template_detail.html:116
 msgid "Edit attendance"
 msgstr "Anwesenheit bearbeiten"
 
@@ -4475,7 +4425,7 @@ msgid ""
 "                    "
 msgstr ""
 
-#: shifts/templates/shifts/shift_management.html:73
+#: shifts/templates/shifts/shift_management.html:74
 msgid "Generate shifts"
 msgstr "Erzeuge Schichten"
 
@@ -4483,23 +4433,34 @@ msgstr "Erzeuge Schichten"
 msgid "Duplicate"
 msgstr "Dopplung"
 
-#: shifts/templates/shifts/shift_template_detail.html:38
+#: shifts/templates/shifts/shift_template_detail.html:34
+#, fuzzy
+#| msgid "Pay out end date"
+msgid "Set end date"
+msgstr "Auszahlungsende"
+
+#: shifts/templates/shifts/shift_template_detail.html:43
+#, python-format
+msgid "This ABCD-shift ends on %(end_date)s, so there are no corresponding shifts after this date"
+msgstr ""
+
+#: shifts/templates/shifts/shift_template_detail.html:50
 msgid "List of slots for this ABCD shifts"
 msgstr "Liste des Slots für diese ABCD-Schicht"
 
-#: shifts/templates/shifts/shift_template_detail.html:43
+#: shifts/templates/shifts/shift_template_detail.html:55
 msgid "Requirements"
 msgstr ""
 
-#: shifts/templates/shifts/shift_template_detail.html:77
+#: shifts/templates/shifts/shift_template_detail.html:89
 msgid "Unregister"
 msgstr "Abmelden"
 
-#: shifts/templates/shifts/shift_template_detail.html:127
+#: shifts/templates/shifts/shift_template_detail.html:139
 msgid "Future generated Shifts"
 msgstr "Zukünftige erstellte Schichten"
 
-#: shifts/templates/shifts/shift_template_detail.html:135
+#: shifts/templates/shifts/shift_template_detail.html:147
 msgid "Past generated Shifts"
 msgstr "Vergangene Schichten"
 
@@ -4537,6 +4498,27 @@ msgstr ""
 #: shifts/templates/shifts/shift_template_overview.html:53
 msgid "Calendar of ABCD shifts"
 msgstr "Kalender der ABCD-Schichten"
+
+#: shifts/templates/shifts/shift_template_set_end_date.html:7
+#: shifts/templates/shifts/shift_template_set_end_date.html:11
+#, fuzzy
+#| msgid "Pay out end date"
+msgid "Set end date for"
+msgstr "Auszahlungsende"
+
+#: shifts/templates/shifts/shift_template_set_end_date.html:17
+msgid "Warning"
+msgstr ""
+
+#: shifts/templates/shifts/shift_template_set_end_date.html:18
+msgid "All shifts generated from this ABCD-shift after the selected date will be cancelled. Registered members will be notified. No shift points will be credited automatically."
+msgstr ""
+
+#: shifts/templates/shifts/shift_template_set_end_date.html:23
+#, fuzzy
+#| msgid "Set shift attendance to"
+msgid "Set end date and cancel shifts"
+msgstr "Ändere den Schichtstatus zu"
 
 #: shifts/templates/shifts/shiftexemption_list.html:38
 msgid "Create shift exemption"
@@ -4833,7 +4815,7 @@ msgid "No watched shifts"
 msgstr "Keine beobachteten Schichten"
 
 #: shifts/templatetags/shifts.py:69 shifts/templatetags/shifts.py:174
-#: shifts/views/views.py:162
+#: shifts/views/views.py:165
 msgid "General"
 msgstr "Allgemein"
 
@@ -4937,41 +4919,41 @@ msgstr "Es konnte keine vollendete Schicht gefunden werden, die als Solidarität
 msgid "Solidarity Shift given. Account Balance debited with -1."
 msgstr "Die Solidaritätsschicht wurde vergeben. Von deinem Kontostand wird nun eine Schicht abgezogen."
 
-#: shifts/views/views.py:142 shifts/views/views.py:147
+#: shifts/views/views.py:145 shifts/views/views.py:150
 #, python-format
 msgid "Edit user shift data: %(name)s"
 msgstr "Bearbeite Nutzer*in-Schichtdaten: %(name)s"
 
-#: shifts/views/views.py:215
+#: shifts/views/views.py:218
 #, python-format
 msgid "Shift account: %(name)s"
 msgstr "Schichtkonto-Protokoll für: %(name)s"
 
-#: shifts/views/views.py:221
+#: shifts/views/views.py:224
 #, python-format
 msgid "Create manual shift account entry for: %(link)s"
 msgstr "Erzeuge manuellen Schicht-Kontoeintrag für: %(link)s"
 
-#: shifts/views/views.py:414
+#: shifts/views/views.py:466
 msgid "Frozen statuses updated."
 msgstr "Status der gesperrten Einträge wurde aktualisiert."
 
-#: shifts/views/views.py:478
+#: shifts/views/views.py:530
 #, python-format
 msgid "Create a rule for recurring shift watch for %(name)s"
 msgstr "Erstelle eine Regel für sich wiederholende Schichtbeobachtungen für %(name)s"
 
-#: shifts/views/views.py:484
+#: shifts/views/views.py:536
 #, python-format
 msgid "Please select either %(shift_template_group)s and/or weekdays, or alternatively %(shift_templates)s."
 msgstr "Bitte wähle entweder %(shift_template_group)s und/oder Wochentage oder alternativ %(shift_templates)s."
 
-#: shifts/views/views.py:519 shifts/views/views.py:522
+#: shifts/views/views.py:571 shifts/views/views.py:574
 #, python-format
 msgid "Recurring Shiftwatch List of %(name)s"
 msgstr "Liste wiederholender Schichtbeobachtungen von %(name)s"
 
-#: shifts/views/views.py:567
+#: shifts/views/views.py:619
 msgid "No content published yet"
 msgstr "Kein Inhalt bisher veröffentlicht"
 
@@ -5098,10 +5080,7 @@ msgstr "Einkaufsberechtigten Mitglieder*innen"
 
 #: statistics/services/data_providers/data_provider_purchasing_members.py:19
 msgid "Members who are allowed to shop. To be allowed to shop, a member must be active (see the description for \"Active members\"), have a Tapir account, and not be frozen."
-msgstr ""
-"Mitglieder, die einkaufen dürfen. Um einkaufen zu dürfen, muss ein Mitglied "
-"aktiv sein (siehe die Beschreibung unter „Aktive Mitglieder“), über ein "
-"Tapir-Konto verfügen und darf nicht gesperrt sein."
+msgstr "Mitglieder, die einkaufen dürfen. Um einkaufen zu dürfen, muss ein Mitglied aktiv sein (siehe die Beschreibung unter „Aktive Mitglieder“), über ein Tapir-Konto verfügen und darf nicht gesperrt sein."
 
 #: statistics/services/data_providers/data_provider_resignations_created.py:13
 #, fuzzy
@@ -5111,11 +5090,7 @@ msgstr "Erstellte Kündigungen"
 
 #: statistics/services/data_providers/data_provider_resignations_created.py:18
 msgid "Members who registered their resignation in the given month. Regardless of whether the member gifts their share or get their money back, this is relative to when the resignation is created."
-msgstr ""
-"Mitglieder, die im jeweiligen Monat ihren Austritt angemeldet haben. "
-"Unabhängig davon, ob das Mitglied seinen Anteil verschenkt oder sich sein "
-"Geld zurückerstatten lässt, ist hierfür der Zeitpunkt der Austrittsanmeldung "
-"maßgeblich."
+msgstr "Mitglieder, die im jeweiligen Monat ihren Austritt angemeldet haben. Unabhängig davon, ob das Mitglied seinen Anteil verschenkt oder sich sein Geld zurückerstatten lässt, ist hierfür der Zeitpunkt der Austrittsanmeldung maßgeblich."
 
 #: statistics/services/data_providers/data_provider_resignations_pending.py:13
 msgid "Pending resignations"
@@ -5123,9 +5098,7 @@ msgstr "Offene Kündigungen"
 
 #: statistics/services/data_providers/data_provider_resignations_pending.py:18
 msgid "Members who want to get their money back and are waiting for the 3 year term"
-msgstr ""
-"Mitglieder, die ihr Geld zurückhaben möchten und auf das Ablauf der "
-"dreijährigen Laufzeit warten"
+msgstr "Mitglieder, die ihr Geld zurückhaben möchten und auf das Ablauf der dreijährigen Laufzeit warten"
 
 #: statistics/services/data_providers/data_provider_shift_partners.py:18
 msgid "Shift partners"
@@ -5133,9 +5106,7 @@ msgstr "Schicht-Partner"
 
 #: statistics/services/data_providers/data_provider_shift_partners.py:23
 msgid "Counted out of working members only: a frozen member with a shift partner is not counted"
-msgstr ""
-"Zählung ausschließlich der aktiven Mitglieder: Ein gesperrtes Mitglied mit "
-"einem Schichtpartner wird nicht gezählt"
+msgstr "Zählung ausschließlich der aktiven Mitglieder: Ein gesperrtes Mitglied mit einem Schichtpartner wird nicht gezählt"
 
 #: statistics/services/data_providers/data_provider_total_members.py:13
 msgid "Total members"
@@ -6419,10 +6390,6 @@ msgstr "%(name)s hat an dem Willkommenstreffen noch nicht teilgenommen. Stelle s
 #~ "            Das Mitgliederbüro\n"
 #~ "        </p>\n"
 #~ "    "
-
-#, python-format
-#~ msgid "Hi %(name)s,"
-#~ msgstr "Hi %(name)s"
 
 #, fuzzy
 #~| msgid ""
