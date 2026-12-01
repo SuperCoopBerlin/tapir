@@ -101,6 +101,7 @@ class ShiftConfig(AppConfig):
         from tapir.shifts.emails.shift_watch_mail import (
             ShiftWatchEmailBuilder,
         )
+        from tapir.shifts.emails.shifttemplate_ends import ShiftTemplateEndMail
         from tapir.shifts.emails.stand_in_found_email import (
             StandInFoundEmailBuilder,
         )
@@ -113,6 +114,7 @@ class ShiftConfig(AppConfig):
 
         TapirEmailBuilderBase.register_email(ShiftMissedEmailBuilder)
         TapirEmailBuilderBase.register_email(ShiftCancelledEmail)
+        TapirEmailBuilderBase.register_email(ShiftTemplateEndMail)
         TapirEmailBuilderBase.register_email(ShiftConfirmedEmailBuilder)
         TapirEmailBuilderBase.register_email(ShiftReminderEmailBuilder)
         TapirEmailBuilderBase.register_email(StandInFoundEmailBuilder)

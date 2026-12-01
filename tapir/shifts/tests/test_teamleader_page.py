@@ -1,13 +1,17 @@
 import datetime
 
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework import status
 
+from tapir.settings import PERMISSION_TEAMLEADERPAGE_VIEW, PERMISSION_WELCOMEDESK_VIEW
 from tapir.shifts.models import (
     CapabilityTranslation,
+    ShiftAttendance,
     TeamleaderPageContent,
     TeamleaderPageContentStatus,
 )
+from tapir.shifts.tests.factories import ShiftFactory
 from tapir.utils.tests_utils import TapirFactoryTestBase
 
 
@@ -102,3 +106,25 @@ class TestTeamleaderPage(TapirFactoryTestBase):
         self.assertEqual(
             "No content published yet", response.context_data["page_content"]
         )
+
+    def test_get_teamleaderDuringActiveShift_keepsTeamleaderAccess(self):
+        user = self.login_as_normal_user()
+        user.shift_user_data.capabilities.set(
+            [CapabilityTranslation.objects.get(name="Teamleader").capability]
+        )
+        user.shift_user_data.save()
+
+        now = timezone.now()
+        shift = ShiftFactory.create(
+            start_time=now - datetime.timedelta(hours=1),
+            end_time=now + datetime.timedelta(hours=1),
+        )
+        ShiftAttendance.objects.create(user=user, slot=shift.slots.first())
+
+        response = self.client.get(reverse("shifts:teamleader_page"))
+
+        request_user = response.wsgi_request.user
+        # should have welcomedesk-permission because of currently running shift
+        self.assertIn(PERMISSION_WELCOMEDESK_VIEW, request_user.client_perms)
+
+        self.assertIn(PERMISSION_TEAMLEADERPAGE_VIEW, request_user.client_perms)

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from tapir.shifts import views
+from tapir.shifts.views import ShiftTemplateEndDateView
 
 app_name = "shifts"
 urlpatterns = [
@@ -249,6 +250,11 @@ urlpatterns = [
         "teamleader_page_edit",
         views.TeamleaderPageEditView.as_view(),
         name="teamleader_page_edit",
+    ),
+    path(
+        "shift_template/<int:pk>/set_end_date/",
+        ShiftTemplateEndDateView.as_view(),
+        name="shift_template_set_end_date",
     ),
     path(
         "capabilities",

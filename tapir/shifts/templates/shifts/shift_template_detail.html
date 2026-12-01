@@ -28,11 +28,23 @@
                         <span class="material-icons button-icon">edit</span>
                         {% translate "Edit" %}
                     </a>
+                    <a class="{% tapir_button_link_to_action %}"
+                       href="{% url 'shifts:shift_template_set_end_date' object.pk %}">
+                        <span class="material-icons button-icon">event_busy</span>
+                        {% translate "Set end date" %}
+                    </a>
                 </div>
             {% endif %}
         </h5>
         <ul class="list-group list-group-flush">
             {% if object.description %}<li class="list-group-item">{{ object.description }}</li>{% endif %}
+            {% if object.end_date %}
+                <li class="list-group-item bg-warning">
+                    {% blocktranslate trimmed with end_date=object.end_date %}
+                        This ABCD-shift ends on {{ end_date }}, so there are no corresponding shifts after this date
+                    {% endblocktranslate %}
+                </li>
+            {% endif %}
             <li class="list-group-item">
                 <table class="{% tapir_table_classes %}"
                        aria-label="{% translate 'List of slots for this ABCD shifts' %}">

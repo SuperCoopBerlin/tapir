@@ -24,4 +24,9 @@ class WelcomeDeskPermsMiddleware(MiddlewareMixin):
             .exists()
         )
         if user_is_currently_doing_a_shift:
-            request.user.client_perms = [PERMISSION_WELCOMEDESK_VIEW]
+            existing_perms = getattr(request.user, "client_perms", None) or []
+            if PERMISSION_WELCOMEDESK_VIEW not in existing_perms:
+                request.user.client_perms = [
+                    *existing_perms,
+                    PERMISSION_WELCOMEDESK_VIEW,
+                ]

@@ -159,6 +159,11 @@ class ShiftTemplate(models.Model):
             "This determines from which date shifts should be generated from this ABCD shift."
         ),
     )
+    end_date = models.DateField(
+        blank=True,
+        null=True,
+        help_text=_("All shifts after this date will be cancelled."),
+    )
     flexible_time = models.BooleanField(
         verbose_name=_("Flexible time"),
         help_text=_(

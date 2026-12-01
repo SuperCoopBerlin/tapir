@@ -14,13 +14,15 @@
                 <h5>{% translate "Confirm shift deletion:" %} {{ shift.get_display_name }}</h5>
             </div>
             <div class="card-body">
-                {% blocktranslate %}
-                    <p>Are you sure you want to delete this shift?</p>
-                    <p>Deleting a shift removes it completely from the database. It should only be used for shifts that
+                <p>{% translate "Are you sure you want to delete this shift?" %}</p>
+                <p>
+                    {% blocktranslate trimmed %}
+                        Deleting a shift removes it completely from the database. It should only be used for shifts that
                         have
-                        been created by mistake.</p>
-                    <p>If is only possible to delete a shift if there are not members registered to it.</p>
-                {% endblocktranslate %}
+                        been created by mistake.
+                    {% endblocktranslate %}
+                </p>
+                <p>{% translate "It is only possible to delete a shift if there are no members registered to it." %}</p>
                 {% bootstrap_form form %}
             </div>
             <div class="card-footer">
