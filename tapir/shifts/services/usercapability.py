@@ -25,13 +25,9 @@ class UserCapabilityService:
     def expires_soon(
         cls,
         user_capability: UserCapability,
-        min_timedelta: None | timedelta = None,
-        max_timedelta: None | timedelta = None,
     ) -> bool:
-        if min_timedelta is None:
-            min_timedelta = timedelta(0)
-        if max_timedelta is None:
-            max_timedelta = timedelta(weeks=8)
+        min_timedelta = timedelta(0)
+        max_timedelta = timedelta(weeks=8)
         days_left = UserCapabilityService.time_until_expiration(user_capability)
         return days_left is not None and min_timedelta < days_left <= max_timedelta
 
