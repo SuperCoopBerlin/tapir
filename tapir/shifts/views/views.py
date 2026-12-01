@@ -974,9 +974,6 @@ class UserCapabilityValidityCreateView(
             initial["capability"] = self.kwargs["capability_pk"]
         return initial
 
-    def form_valid(self, form):
-        return super().form_valid(form)
-
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["page_title"] = _("Create validity period for qualification")
