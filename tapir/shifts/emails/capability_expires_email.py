@@ -1,15 +1,15 @@
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
-from tapir.shifts.models import UserCapability
-from tapir.shifts.services.usercapability import UserCapabilityService
+from tapir.shifts.models import UserCapabilityValidity
 
 
 class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
-    def __init__(self, usercapability: UserCapability):
+    def __init__(self, validity: UserCapabilityValidity):
         super().__init__()
-        self.usercapability = usercapability
+        self.validity = validity
 
     @classmethod
     def get_unique_id(cls) -> str:
@@ -37,24 +37,24 @@ class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
 
     def get_extra_context(self) -> dict:
         return {
-            "capability": self.usercapability.capability,
-            "end_date": UserCapabilityService.get_effective_end_date(
-                self.usercapability
-            ),
+            "capability": self.validity.capability,
+            "end_date": self.validity.end_date,
             "url_member_manual": "https://wiki.supercoop.de/wiki/Qualification",
         }
 
     @classmethod
     def get_dummy_version(cls) -> TapirEmailBuilderBase | None:
-        capability = UserCapability.objects.first()
-        if not capability:
+        validity = UserCapabilityValidity.objects.filter(
+            end_date__gt=timezone.now()
+        ).first()
+        if not validity:
             return None
         share_owner = (
             ShareOwner.objects.filter(user__isnull=False).order_by("?").first()
         )
         if not share_owner:
             return None
-        mail = cls(usercapability=capability)
+        mail = cls(validity=validity)
         mail.get_full_context(
             share_owner=share_owner,
             member_infos=share_owner.get_info(),

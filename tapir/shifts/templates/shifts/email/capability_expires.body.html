@@ -8,7 +8,9 @@
     </p>
     <p>
         {% blocktranslate with capability=capability.get_current_translation.name end_date=end_date url_member_manual=url_member_manual trimmed %}
-            Your qualification {{ capability }} expires on {{ end_date }}.
+            Your current validity period for qualification {{ capability }} expires on {{ end_date }}.
+            If you have already a subsequent validity period, you can ignore this message.
+            Otherwise, you should renew the validity of your qualification.
             You can find information about renewing your certification at the <a href="{{ url_member_manual }}">SuperCoop Wiki</a>.
         {% endblocktranslate %}
     </p>

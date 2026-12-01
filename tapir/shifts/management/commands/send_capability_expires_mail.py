@@ -3,33 +3,38 @@ from datetime import timedelta
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
 from tapir.core.services.send_mail_service import SendMailService
 from tapir.shifts.emails.capability_expires_email import CapabilityExpiresEmailBuilder
-from tapir.shifts.models import UserCapability
-from tapir.shifts.services.usercapability import UserCapabilityService
+from tapir.shifts.models import UserCapabilityValidity
 
 
 class Command(BaseCommand):
     help = "Sends reminders that a qualification will expire"
 
     def handle(self, *args, **options):
-        for usercapability in UserCapability.objects.all():
-            if UserCapabilityService.expires_soon(
-                user_capability=usercapability,
-                min_timedelta=timedelta(weeks=7, days=6),
-                max_timedelta=timedelta(weeks=8),
-            ):
-                self.send_capability_expires_reminder_user(usercapability)
+
+        today = timezone.localdate()
+        limit = today + timedelta(weeks=8)
+        validities = UserCapabilityValidity.objects.active_temporal(today).filter(
+            end_date__gte=today,
+            end_date__lte=limit,
+            reminder_sent_at__isnull=True,
+        )
+        for validity in validities:
+            self.send_capability_expires_reminder_user(validity)
 
     @staticmethod
-    def send_capability_expires_reminder_user(usercapability: UserCapability):
+    def send_capability_expires_reminder_user(validity: UserCapabilityValidity):
 
         with transaction.atomic():
-            email_builder = CapabilityExpiresEmailBuilder(usercapability=usercapability)
-            user = usercapability.shift_user_data.user
+            email_builder = CapabilityExpiresEmailBuilder(validity=validity)
+            user = validity.shift_user_data.user
             SendMailService.send_to_tapir_user(
                 actor=None, recipient=user, email_builder=email_builder
             )
+            validity.reminder_sent_at = timezone.now()
+            validity.save(update_fields=["reminder_sent_at"])
 
         time.sleep(0.1)
