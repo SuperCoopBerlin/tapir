@@ -260,11 +260,6 @@ urlpatterns = [
         views.UserCapabilityValidityListView.as_view(),
         name="usercapabilityvalidity_list",
     ),
-    # path(
-    #     "user_capability/<int:pk>/create_validity_period/",
-    #     views.UserCapabilityValidityCreateView.as_view(),
-    #     name="usercapabilityvalidity_create",
-    # ),
     path(
         "validity/create/",
         views.UserCapabilityValidityCreateView.as_view(),
