@@ -19,10 +19,7 @@ class UserCapabilityService:
         cls, user_capability: UserCapability
     ) -> UserCapabilityValidity | None:
         today = timezone.localdate()
-        return user_capability.validity_periods.filter(
-            start_date__lte=today,
-            end_date__gte=today,
-        ).first()
+        return user_capability.validity_periods.active_temporal(today).first()
 
     @classmethod
     def expires_soon(
