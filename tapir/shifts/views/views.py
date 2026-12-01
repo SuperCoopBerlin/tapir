@@ -841,8 +841,6 @@ class UserCapabilityListView(
 
 
 class UserCapabilityValidityTable(django_tables2.Table):
-    """Tabelle für Gültigkeitszeiträume einer Capability."""
-
     class Meta:
         model = UserCapabilityValidity
         template_name = TAPIR_TABLE_TEMPLATE
