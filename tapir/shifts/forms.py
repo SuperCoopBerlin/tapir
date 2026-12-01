@@ -1019,8 +1019,9 @@ class UserCapabilityValidityForm(forms.ModelForm):
     def save(self, commit=True):
         with transaction.atomic():
             if commit:
+                instance = super().save(commit=True)
                 UserCapability.objects.get_or_create(
                     shift_user_data=self.instance.shift_user_data,
                     capability=self.instance.capability,
                 )
-        return super().save(commit=commit)
+        return instance
