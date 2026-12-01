@@ -666,8 +666,6 @@ class TeamleaderPageEditView(LoginRequiredMixin, PermissionRequiredMixin, FormVi
 
 
 class UserCapabilityTable(django_tables2.Table):
-    """Tabelle für Capabilities eines Users."""
-
     class Meta:
         model = UserCapability
         template_name = TAPIR_TABLE_TEMPLATE
@@ -913,7 +911,7 @@ class UserCapabilityValidityListView(
     def get_queryset(self):
         queryset = super().get_queryset()
 
-        # Nur Gültigkeitszeiträume von Capabilities mit can_expire=True
+        # Only validity periods which can expire
         queryset = queryset.filter(capability__can_expire=True).distinct()
 
         if not self.request.user.has_perm(PERMISSION_SHIFTS_MANAGE):
