@@ -19,6 +19,12 @@
                             Are you sure you want to delete <b>{{ object }}</b>?
                         {% endblocktranslate %}
                     </p>
+                    <p>
+                        {% blocktranslate trimmed %}
+                            If you delete a current or future validity period, the member may not have a valid qualification.
+                            Before deleting past records, make sure you do not violate any record-keeping requirements.
+                        {% endblocktranslate %}
+                    </p>
                     {{ form }}
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn tapir-btn btn-danger">
