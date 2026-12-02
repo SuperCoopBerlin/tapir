@@ -488,3 +488,5 @@ STORAGES = {
         "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
     },
 }
+
+EXPIRATION_SOON_WEEKS = 8

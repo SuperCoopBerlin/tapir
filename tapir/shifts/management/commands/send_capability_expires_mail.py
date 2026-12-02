@@ -7,6 +7,7 @@ from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from tapir.core.services.send_mail_service import SendMailService
+from tapir.settings import EXPIRATION_SOON_WEEKS
 from tapir.shifts.emails.capability_expires_email import CapabilityExpiresEmailBuilder
 from tapir.shifts.models import UserCapability, UserCapabilityValidity
 
@@ -17,7 +18,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
 
         today = timezone.localdate()
-        limit = today + timedelta(weeks=8)
+        limit = today + timedelta(weeks=EXPIRATION_SOON_WEEKS)
         validities = (
             UserCapabilityValidity.objects.active_temporal(today)
             .filter(

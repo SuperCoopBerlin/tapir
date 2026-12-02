@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from django.db.models import Max
 from django.utils import timezone
 
+from tapir.settings import EXPIRATION_SOON_WEEKS
+
 if TYPE_CHECKING:
     from tapir.shifts.models import (
         UserCapability,
@@ -27,7 +29,7 @@ class UserCapabilityService:
         user_capability: UserCapability,
     ) -> bool:
         min_timedelta = timedelta(0)
-        max_timedelta = timedelta(weeks=8)
+        max_timedelta = timedelta(weeks=EXPIRATION_SOON_WEEKS)
         days_left = UserCapabilityService.time_until_expiration(user_capability)
         return days_left is not None and min_timedelta < days_left <= max_timedelta
 
