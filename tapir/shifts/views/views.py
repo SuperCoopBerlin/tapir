@@ -722,12 +722,10 @@ class UserCapabilityTable(django_tables2.Table):
         model = UserCapability
         template_name = TAPIR_TABLE_TEMPLATE
         fields = [
-            "id",
             "shift_user_data__user",
             "capability__get_current_translation__name",
         ]
         sequence = (
-            "id",
             "shift_user_data__user",
             "capability__get_current_translation__name",
             "status",
@@ -895,14 +893,12 @@ class UserCapabilityValidityTable(django_tables2.Table):
         model = UserCapabilityValidity
         template_name = TAPIR_TABLE_TEMPLATE
         fields = [
-            "id",
             "shift_user_data__user",
             "capability__get_current_translation__name",
             "start_date",
             "end_date",
         ]
         sequence = (
-            "id",
             "shift_user_data__user",
             "capability__get_current_translation__name",
             "start_date",
