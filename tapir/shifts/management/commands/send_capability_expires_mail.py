@@ -3,11 +3,12 @@ from datetime import timedelta
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from tapir.core.services.send_mail_service import SendMailService
 from tapir.shifts.emails.capability_expires_email import CapabilityExpiresEmailBuilder
-from tapir.shifts.models import UserCapabilityValidity
+from tapir.shifts.models import UserCapability, UserCapabilityValidity
 
 
 class Command(BaseCommand):
@@ -17,10 +18,22 @@ class Command(BaseCommand):
 
         today = timezone.localdate()
         limit = today + timedelta(weeks=8)
-        validities = UserCapabilityValidity.objects.active_temporal(today).filter(
-            end_date__gte=today,
-            end_date__lte=limit,
-            reminder_sent_at__isnull=True,
+        validities = (
+            UserCapabilityValidity.objects.active_temporal(today)
+            .filter(
+                end_date__gte=today,
+                end_date__lte=limit,
+                reminder_sent_at__isnull=True,
+            )
+            .annotate(
+                has_user_capability=Exists(
+                    UserCapability.objects.filter(
+                        shift_user_data=OuterRef("shift_user_data"),
+                        capability=OuterRef("capability"),
+                    )
+                )
+            )
+            .filter(has_user_capability=True)
         )
         for validity in validities:
             self.send_capability_expires_reminder_user(validity)

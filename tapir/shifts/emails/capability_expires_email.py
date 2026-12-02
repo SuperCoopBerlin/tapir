@@ -22,7 +22,7 @@ class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
     @classmethod
     def get_description(cls) -> str:
         return _(
-            "Sent to a member 8 weeks before their qualificiation is about to expire"
+            "Sent to a member 8 weeks before their qualificiation is about to expire. Only if member currently has this Capability."
         )
 
     def get_subject_templates(self) -> list:
