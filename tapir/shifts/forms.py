@@ -4,7 +4,7 @@ import json
 from django import forms
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Max, Q
 from django.forms import (
     BooleanField,
     CharField,
@@ -47,7 +47,6 @@ from tapir.shifts.models import (
     get_staffingstatus_choices,
     get_staffingstatus_defaults,
 )
-from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.utils.forms import DateInputTapir
 from tapir.utils.user_utils import UserUtils
 
@@ -995,14 +994,16 @@ class UserCapabilityValidityForm(forms.ModelForm):
 
         if user and capability:
             # set day after last available validity period
-            running = UserCapability.objects.filter(
+            user_capability = UserCapability.objects.filter(
                 shift_user_data=get_object_or_404(ShiftUserData, user=user),
                 capability=capability,
             ).first()
-            if running:
-                effective_end = UserCapabilityService.get_effective_end_date(running)
-                if effective_end is not None:
-                    self.initial["start_date"] = effective_end + datetime.timedelta(
+            if user_capability:
+                max_later_end = user_capability.validity_periods.aggregate(
+                    max_end=Max("end_date")
+                )["max_end"]
+                if max_later_end is not None:
+                    self.initial["start_date"] = max_later_end + datetime.timedelta(
                         days=1
                     )
         validities = {

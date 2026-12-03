@@ -80,7 +80,6 @@ from tapir.shifts.models import (
 )
 from tapir.shifts.services.shift_cancellation_service import ShiftCancellationService
 from tapir.shifts.services.shift_watch_creation_service import ShiftWatchCreator
-from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.shifts.templatetags.shifts import shift_name_as_class
 from tapir.utils.expection_utils import TapirException
 from tapir.utils.user_utils import UserUtils
@@ -729,7 +728,6 @@ class UserCapabilityTable(django_tables2.Table):
             "shift_user_data__user",
             "capability__get_current_translation__name",
             "status",
-            "effective_end_date",
             "actions",
         )
         attrs = {"class": TAPIR_TABLE_CLASSES}
@@ -747,8 +745,6 @@ class UserCapabilityTable(django_tables2.Table):
         orderable=False,
     )
 
-    effective_end_date = django_tables2.Column(empty_values=())
-
     actions = django_tables2.TemplateColumn(
         template_name="shifts/usercapability_link.html",
         verbose_name=_("Actions"),
@@ -762,9 +758,6 @@ class UserCapabilityTable(django_tables2.Table):
         return UserUtils.build_html_link_for_viewer(
             record.shift_user_data.user, self.request.user
         )
-
-    def render_effective_end_date(self, value, record: UserCapability):
-        return UserCapabilityService.get_effective_end_date(record)
 
 
 class CapabilityModelChoiceFilter(django_filters.ModelChoiceFilter):
@@ -791,18 +784,14 @@ class UserCapabilityFilter(django_filters.FilterSet):
     )
     status = django_filters.ChoiceFilter(
         choices=CapabilityStatus.choices,
-        method="status_filter",
+        method="filter_status",
         label=_("Status"),
     )
 
-    @staticmethod
-    def status_filter(queryset, name, value):
-        user_capability_id = [
-            user_capability.id
-            for user_capability in queryset
-            if UserCapabilityService.get_status(user_capability) == value
-        ]
-        return queryset.filter(id__in=user_capability_id)
+    def filter_status(self, queryset, name, value):
+        if not value:
+            return queryset
+        return queryset.with_status().filter(status=value)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

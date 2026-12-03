@@ -11,12 +11,17 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models import (
+    Case,
+    CharField,
     DateField,
+    Exists,
     ExpressionWrapper,
     OuterRef,
+    Q,
     Subquery,
     Sum,
     Value,
+    When,
 )
 from django.db.models.functions import Coalesce
 from django.db.models.signals import pre_save
@@ -29,7 +34,6 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
-from tapir.shifts.services.usercapability import UserCapabilityService
 from tapir.utils.models import (
     PREFERRED_LANGUAGES,
     DurationModelMixin,
@@ -1154,6 +1158,80 @@ status_classes = {
 }
 
 
+class UserCapabilityQuerySet(models.QuerySet):
+    def with_actual_end_date(self):
+        # Selects either the end_date of the current active or next UserCapabilityValidity object, if no gap between end-date and next start-date exists
+        next_start_date = ExpressionWrapper(
+            OuterRef("end_date") + Value(timedelta(days=1)),
+            output_field=DateField(),
+        )
+
+        next_end_date = (
+            UserCapabilityValidity.objects.filter(
+                shift_user_data=OuterRef("shift_user_data"),
+                capability=OuterRef("capability"),
+                start_date=next_start_date,
+            )
+            .order_by("end_date")
+            .values("end_date")[:1]
+        )
+
+        latest_validity = (
+            UserCapabilityValidity.objects.filter(
+                shift_user_data=OuterRef("shift_user_data"),
+                capability=OuterRef("capability"),
+            )
+            .annotate(
+                actual_end_date=Coalesce(
+                    Subquery(next_end_date, output_field=DateField()),
+                    "end_date",
+                )
+            )
+            .order_by("-end_date")
+            .values("actual_end_date")[:1]
+        )
+
+        return self.annotate(
+            actual_end_date=Subquery(latest_validity, output_field=DateField())
+        )
+
+    def with_status(self, on_date=None):
+        on_date = on_date or timezone.localdate()
+        soon_limit = on_date + timedelta(weeks=8)
+
+        validities = UserCapabilityValidity.objects.filter(
+            shift_user_data=OuterRef("shift_user_data"),
+            capability=OuterRef("capability"),
+        )
+
+        currently_valid = validities.active_temporal(on_date)
+
+        return (
+            self.with_actual_end_date()
+            .annotate(
+                is_currently_valid=Exists(currently_valid),
+            )
+            .annotate(
+                status=Case(
+                    When(
+                        Q(capability__can_expire=False),
+                        then=Value(CapabilityStatus.ACTIVE),
+                    ),
+                    When(
+                        Q(is_currently_valid=True) & Q(actual_end_date__lte=soon_limit),
+                        then=Value(CapabilityStatus.EXPIRES_SOON),
+                    ),
+                    When(
+                        Q(is_currently_valid=True),
+                        then=Value(CapabilityStatus.ACTIVE),
+                    ),
+                    default=Value(CapabilityStatus.EXPIRED),
+                    output_field=CharField(),
+                )
+            )
+        )
+
+
 class UserCapability(models.Model):
     shift_user_data = models.ForeignKey(
         ShiftUserData, on_delete=models.CASCADE, related_name="capability_assignments"
@@ -1164,6 +1242,8 @@ class UserCapability(models.Model):
     )
     assigned_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    objects = UserCapabilityQuerySet.as_manager()
 
     class Meta:
         verbose_name = _("Shift User Capability Assignment")
@@ -1186,19 +1266,31 @@ class UserCapability(models.Model):
         )
 
     def get_status_label(self) -> str:
-        return UserCapabilityService.get_status(self).label
+        status_value = (
+            UserCapability.objects.with_status()
+            .filter(pk=self.pk)
+            .values_list("status", flat=True)
+            .get()
+        )
+        return CapabilityStatus(status_value).label
 
     def get_badge_class(self) -> str:
-        return status_classes[UserCapabilityService.get_status(self)]
-
-    def is_shown(self):
-        if not self.capability.show_only_when_not_active:
-            return True
-        return UserCapabilityService.get_status(self) != CapabilityStatus.ACTIVE
+        status = (
+            UserCapability.objects.with_status()
+            .filter(pk=self.pk)
+            .values_list("status", flat=True)
+            .get()
+        )
+        return status_classes[status]
 
     def get_display_name(self) -> str:
         name = self.capability.get_current_translation().name
-        status = UserCapabilityService.get_status(self)
+        status = (
+            UserCapability.objects.with_status()
+            .filter(pk=self.pk)
+            .values_list("status", flat=True)
+            .get()
+        )
         if status == CapabilityStatus.EXPIRES_SOON:
             return f"⚠️ {name}"
 
@@ -1209,7 +1301,12 @@ class UserCapability(models.Model):
 
     def get_display_html(self):
         name = self.capability.get_current_translation().name
-        status = UserCapabilityService.get_status(self)
+        status = (
+            UserCapability.objects.with_status()
+            .filter(pk=self.pk)
+            .values_list("status", flat=True)
+            .get()
+        )
 
         if status == CapabilityStatus.ACTIVE or not self.capability.can_expire:
             return format_html("{}", name)
@@ -1224,33 +1321,7 @@ class UserCapability(models.Model):
 class UserCapabilityValidityQuerySet(DurationModelMixinQuerySet):
     def currently_valid(self):
         on_date = timezone.localdate()
-        return self.filter(
-            start_date__lte=on_date,
-            end_date__gte=on_date,
-        )
-
-    def with_actual_end_date(self):
-        next_start_date = ExpressionWrapper(
-            OuterRef("end_date") + Value(timedelta(days=1)),
-            output_field=DateField(),
-        )
-
-        next_end_date = (
-            UserCapabilityValidity.objects.filter(
-                shift_user_data=OuterRef("shift_user_data"),
-                capability=OuterRef("capability"),
-                start_date=next_start_date,
-            )
-            .order_by("end_date")
-            .values("end_date")[:1]
-        )
-
-        return self.annotate(
-            actual_end_date=Coalesce(
-                Subquery(next_end_date, output_field=DateField()),
-                "end_date",
-            )
-        )
+        return self.active_temporal(on_date)
 
 
 class UserCapabilityValidity(DurationModelMixin, models.Model):

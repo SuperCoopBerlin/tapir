@@ -3,7 +3,6 @@ from datetime import timedelta
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from tapir.core.services.send_mail_service import SendMailService
@@ -16,28 +15,26 @@ class Command(BaseCommand):
     help = "Sends reminders that a qualification will expire"
 
     def handle(self, *args, **options):
-
         today = timezone.localdate()
         limit = today + timedelta(weeks=EXPIRATION_SOON_WEEKS)
-        validities = (
-            UserCapabilityValidity.objects.currently_valid()
-            .with_actual_end_date()
-            .filter(
-                actual_end_date__lte=limit,
-                reminder_sent_at__isnull=True,
-            )
-            .annotate(
-                has_user_capability=Exists(
-                    UserCapability.objects.filter(
-                        shift_user_data=OuterRef("shift_user_data"),
-                        capability=OuterRef("capability"),
-                    )
-                )
-            )
-            .filter(has_user_capability=True)
+
+        capabilities = UserCapability.objects.with_actual_end_date().filter(
+            actual_end_date__gte=today,
+            actual_end_date__lte=limit,
         )
-        for validity in validities:
-            self.send_capability_expires_reminder_user(validity)
+
+        for capability in capabilities:
+            validity = (
+                UserCapabilityValidity.objects.currently_valid()
+                .filter(
+                    shift_user_data_id=capability.shift_user_data_id,
+                    capability_id=capability.capability_id,
+                    reminder_sent_at__isnull=True,
+                )
+                .first()
+            )
+            if validity is not None:
+                self.send_capability_expires_reminder_user(validity)
 
     @staticmethod
     def send_capability_expires_reminder_user(validity: UserCapabilityValidity):
