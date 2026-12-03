@@ -65,6 +65,34 @@ class UserCapabilityService:
         today = timezone.localdate()
         return effective_end_date - today
 
+    # @classmethod
+    # def get_effective_end_dates(cls):
+    #     from tapir.shifts.models import (
+    #         UserCapabilityValidity,
+    #     )
+    #
+    #     today = timezone.localdate()
+    #     next_end_date = UserCapabilityValidity.objects.filter(
+    #         shift_user_data=OuterRef("shift_user_data"),
+    #         capability=OuterRef("capability"),
+    #         start_date=OuterRef("end_date") + timedelta(days=1),
+    #     ).values("end_date")[:1]
+    #
+    #
+    #     current_validities = (
+    #         UserCapabilityValidity.objects.filter(
+    #             start_date__lte=today,
+    #             end_date__gte=today,
+    #         ).annotate(
+    #             actual_end_date=Coalesce(
+    #                 Subquery(next_end_date),
+    #                 "end_date",
+    #             )
+    #         )
+    #     )
+    #
+    #     return current_validities
+
     @classmethod
     def get_effective_end_date(
         cls, user_capability: UserCapability

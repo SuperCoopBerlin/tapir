@@ -20,10 +20,10 @@ class Command(BaseCommand):
         today = timezone.localdate()
         limit = today + timedelta(weeks=EXPIRATION_SOON_WEEKS)
         validities = (
-            UserCapabilityValidity.objects.active_temporal(today)
+            UserCapabilityValidity.objects.currently_valid()
+            .with_actual_end_date()
             .filter(
-                end_date__gte=today,
-                end_date__lte=limit,
+                actual_end_date__lte=limit,
                 reminder_sent_at__isnull=True,
             )
             .annotate(

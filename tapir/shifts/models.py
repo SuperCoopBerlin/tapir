@@ -10,7 +10,15 @@ from django.contrib.auth.models import User
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.db.models import Sum
+from django.db.models import (
+    DateField,
+    ExpressionWrapper,
+    OuterRef,
+    Subquery,
+    Sum,
+    Value,
+)
+from django.db.models.functions import Coalesce
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 from django.urls import reverse
@@ -22,7 +30,11 @@ from django.utils.translation import gettext_lazy as _
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
 from tapir.shifts.services.usercapability import UserCapabilityService
-from tapir.utils.models import PREFERRED_LANGUAGES, DurationModelMixin
+from tapir.utils.models import (
+    PREFERRED_LANGUAGES,
+    DurationModelMixin,
+    DurationModelMixinQuerySet,
+)
 from tapir.utils.shortcuts import (
     compare_languages_english_goes_first,
     get_html_link,
@@ -1209,6 +1221,38 @@ class UserCapability(models.Model):
         return span
 
 
+class UserCapabilityValidityQuerySet(DurationModelMixinQuerySet):
+    def currently_valid(self):
+        on_date = timezone.localdate()
+        return self.filter(
+            start_date__lte=on_date,
+            end_date__gte=on_date,
+        )
+
+    def with_actual_end_date(self):
+        next_start_date = ExpressionWrapper(
+            OuterRef("end_date") + Value(timedelta(days=1)),
+            output_field=DateField(),
+        )
+
+        next_end_date = (
+            UserCapabilityValidity.objects.filter(
+                shift_user_data=OuterRef("shift_user_data"),
+                capability=OuterRef("capability"),
+                start_date=next_start_date,
+            )
+            .order_by("end_date")
+            .values("end_date")[:1]
+        )
+
+        return self.annotate(
+            actual_end_date=Coalesce(
+                Subquery(next_end_date, output_field=DateField()),
+                "end_date",
+            )
+        )
+
+
 class UserCapabilityValidity(DurationModelMixin, models.Model):
     shift_user_data = models.ForeignKey(
         ShiftUserData,
@@ -1224,6 +1268,8 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     reminder_sent_at = models.DateTimeField(null=True, blank=True)
+
+    objects = UserCapabilityValidityQuerySet.as_manager()
 
     class Meta:
         ordering = ["start_date"]
