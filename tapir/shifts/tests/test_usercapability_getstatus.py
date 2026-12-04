@@ -1,5 +1,4 @@
 import datetime
-import unittest
 
 from django.core.exceptions import ObjectDoesNotExist
 
@@ -41,14 +40,14 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             UserCapability.objects.with_status().get(pk=user_capability.pk).status,
         )
 
-    def test_getStatus_noValidityPeriod_returnsExpired(self):
+    def test_getStatus_noValidityPeriod_returnsNotValid(self):
         capability = CapabilityFactory.create(expiring=True)
         CapabilityTranslationFactory.create(capability=capability, language="de")
 
         user_capability = UserCapabilityFactory.create(capability=capability)
 
         self.assertEqual(
-            CapabilityStatus.EXPIRED,
+            CapabilityStatus.NOT_VALID,
             UserCapability.objects.with_status().get(pk=user_capability.pk).status,
         )
 
@@ -134,7 +133,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
         )
 
         user_capability = UserCapabilityFactory.create(capability=capability)
-        # expired
+        # NotValid
         UserCapabilityValidityFactory.create(
             capability=capability,
             shift_user_data=user_capability.shift_user_data,
@@ -186,35 +185,6 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
 
         self.assertEqual(
             CapabilityStatus.ACTIVE,
-            UserCapability.objects.with_status().get(pk=user_capability.pk).status,
-        )
-
-    @unittest.expectedFailure
-    def test_getStatus_expiredAndFutureValidityPeriods_returnsNotStarted(self):
-        capability = CapabilityFactory.create(expiring=True)
-        CapabilityTranslationFactory.create(
-            capability=capability,
-            language="de",
-        )
-
-        user_capability = UserCapabilityFactory.create(capability=capability)
-        # expired
-        UserCapabilityValidityFactory.create(
-            capability=capability,
-            shift_user_data=user_capability.shift_user_data,
-            start_date=datetime.date(year=2023, month=1, day=1),
-            end_date=datetime.date(year=2024, month=1, day=1),
-        )
-        # future
-        UserCapabilityValidityFactory.create(
-            capability=capability,
-            shift_user_data=user_capability.shift_user_data,
-            start_date=datetime.date(year=2024, month=9, day=1),
-            end_date=datetime.date(year=2024, month=12, day=31),
-        )
-
-        self.assertEqual(
-            CapabilityStatus.NOT_STARTED,
             UserCapability.objects.with_status().get(pk=user_capability.pk).status,
         )
 
@@ -272,7 +242,7 @@ class TestUserCapabilityGetStatus(TapirFactoryTestBase):
             end_date=datetime.date(year=2024, month=12, day=31),
         )
         self.assertEqual(
-            CapabilityStatus.EXPIRED,
+            CapabilityStatus.NOT_VALID,
             UserCapability.objects.with_status().get(pk=user_capability.pk).status,
         )
 

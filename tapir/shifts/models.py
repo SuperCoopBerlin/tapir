@@ -1147,15 +1147,13 @@ class ShiftUserData(models.Model):
 class CapabilityStatus(models.TextChoices):
     ACTIVE = "active", _("Active")
     EXPIRES_SOON = "expires_soon", _("Expires soon")
-    EXPIRED = "expired", _("Expired")
-    NOT_STARTED = "not_started", _("Not started")
+    NOT_VALID = "not_valid", _("Not valid")
 
 
 status_classes = {
     CapabilityStatus.ACTIVE: "bg-success",
     CapabilityStatus.EXPIRES_SOON: "bg-warning",
-    CapabilityStatus.EXPIRED: "bg-danger",
-    CapabilityStatus.NOT_STARTED: "bg-warning",
+    CapabilityStatus.NOT_VALID: "bg-danger",
 }
 
 
@@ -1226,7 +1224,7 @@ class UserCapabilityQuerySet(models.QuerySet):
                         Q(is_currently_valid=True),
                         then=Value(CapabilityStatus.ACTIVE),
                     ),
-                    default=Value(CapabilityStatus.EXPIRED),
+                    default=Value(CapabilityStatus.NOT_VALID),
                     output_field=CharField(),
                 )
             )
