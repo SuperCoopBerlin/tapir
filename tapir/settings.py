@@ -426,20 +426,30 @@ DJANGO_VITE = {
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 if DEBUG:
+    LOG_LEVEL = env.str("LOG_LEVEL", default="DEBUG")
     LOGGING = {
         "version": 1,
+        "disable_existing_loggers": False,
+        "formatters": {
+            "standard": {
+                "format": "%(asctime)s %(levelname)s %(name)s: %(message)s",
+            },
+        },
         "handlers": {
             "console": {
                 "class": "logging.StreamHandler",
+                "formatter": "standard",
+                "level": LOG_LEVEL,
             },
         },
         "loggers": {
             "werkzeug": {
                 "handlers": ["console"],
-                "level": "DEBUG",
-                "propagate": True,
+                "level": LOG_LEVEL,
+                "propagate": False,
             },
         },
+        "root": {"handlers": ["console"], "level": LOG_LEVEL},
     }
 else:
     LOG_LEVEL = env.str("LOG_LEVEL", default="WARNING")
