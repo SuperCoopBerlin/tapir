@@ -1369,37 +1369,6 @@ class UserCapabilityValidity(DurationModelMixin, models.Model):
                 )
             )
 
-    def time_until_expiration(self) -> timedelta | None:
-        if self.end_date is None:
-            return None
-
-        today = timezone.localdate()
-        return self.end_date - today
-
-    def expires_soon(self, weeks: int = 8):
-        days_left = self.time_until_expiration()
-        return days_left is not None and days_left <= timedelta(weeks=weeks)
-
-    def get_status(self):
-        today = timezone.localdate()
-
-        if today < self.start_date:
-            return CapabilityStatus.NOT_STARTED
-
-        if self.end_date and today > self.end_date:
-            return CapabilityStatus.EXPIRED
-
-        if self.expires_soon():
-            return CapabilityStatus.EXPIRES_SOON
-
-        return CapabilityStatus.ACTIVE
-
-    def get_status_label(self) -> str:
-        return CapabilityStatus(self.get_status()).label
-
-    def get_badge_class(self) -> str:
-        return status_classes[self.get_status()]
-
 
 def create_shift_user_data(instance: TapirUser, **kwargs):
     if not hasattr(instance, "shift_user_data"):

@@ -892,7 +892,6 @@ class UserCapabilityValidityTable(django_tables2.Table):
             "capability__get_current_translation__name",
             "start_date",
             "end_date",
-            "status",
             "actions",
         )
         order_by = "-start_date"
@@ -902,11 +901,6 @@ class UserCapabilityValidityTable(django_tables2.Table):
 
     capability__get_current_translation__name = django_tables2.Column(
         verbose_name=_("Qualification")
-    )
-    status = django_tables2.TemplateColumn(
-        template_code='<span class="badge {{ record.get_badge_class }}">{{ record.get_status_label }}</span>',
-        verbose_name="Status",
-        orderable=False,
     )
 
     actions = django_tables2.TemplateColumn(
