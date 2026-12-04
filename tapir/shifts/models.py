@@ -34,6 +34,7 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.accounts.models import TapirUser
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
+from tapir.settings import EXPIRATION_SOON_WEEKS
 from tapir.utils.models import (
     PREFERRED_LANGUAGES,
     DurationModelMixin,
@@ -1197,7 +1198,7 @@ class UserCapabilityQuerySet(models.QuerySet):
 
     def with_status(self, on_date=None):
         on_date = on_date or timezone.localdate()
-        soon_limit = on_date + timedelta(weeks=8)
+        soon_limit = on_date + timedelta(weeks=EXPIRATION_SOON_WEEKS)
 
         validities = UserCapabilityValidity.objects.filter(
             shift_user_data=OuterRef("shift_user_data"),
