@@ -187,3 +187,24 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
 
         self.assertEqual(1, len(mail.outbox))
         self.assertEqual([self.user_1.email], mail.outbox[0].to)
+
+    def test_commandSendReminder_noGapToNextValidityPeriod_noMailSent(self):
+        VALIDY_DAYS_END = 14
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=VALIDY_DAYS_END
+        )
+
+        # create period without gap between start-date and end-date of current
+        start_date_next_period = self.today + datetime.timedelta(
+            days=VALIDY_DAYS_END + 1
+        )
+        UserCapabilityValidityFactory.create(
+            shift_user_data=self.user_1_data,
+            capability=self.capability_expiring_1,
+            start_date=start_date_next_period,
+            end_date=start_date_next_period + datetime.timedelta(days=200),
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(0, len(mail.outbox))
