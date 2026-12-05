@@ -9,10 +9,12 @@
             <span class="material-icons">list</span>
         </a>
     {% endif %}
-    <a class="{% tapir_button_link %} btn-sm"
-       href="{% url 'shifts:validity_create_user_capability' record.shift_user_data.user.id record.capability.id %}"
-       title="{% trans 'Add validity period' %}"
-       aria-label="{% trans 'Add validity period' %}">
-        <span class="material-icons">add</span>
-    </a>
+    {% if perms.accounts.manage %}
+        <a class="{% tapir_button_link %} btn-sm"
+           href="{% url 'shifts:validity_create_user_capability' record.shift_user_data.user.id record.capability.id %}"
+           title="{% trans 'Add validity period' %}"
+           aria-label="{% trans 'Add validity period' %}">
+            <span class="material-icons">add</span>
+        </a>
+    {% endif %}
 {% endif %}

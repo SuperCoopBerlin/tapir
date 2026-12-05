@@ -905,11 +905,13 @@ class UserCapabilityValidityTable(django_tables2.Table):
 
     actions = django_tables2.TemplateColumn(
         template_code="""
+        {% if perms.accounts.manage %}
             {% load core %}
             <a href="{% url "shifts:usercapabilityvalidity_delete" pk=record.pk %}"
                 class="{% tapir_button_custom "outline-danger" %}">
                 <span class="material-icons">delete</span>
             </a>
+            {% endif %}
         """,
         verbose_name="Aktionen",
         orderable=False,
