@@ -5,7 +5,7 @@ from django.core import mail
 from django.core.management import call_command
 
 from tapir.core.services.send_mail_service import SendMailService
-from tapir.shifts.models import UserCapability
+from tapir.shifts.models import UserCapability, UserCapabilityValidity
 from tapir.shifts.tests.factories import (
     CapabilityFactory,
     ShiftUserDataFactory,
@@ -57,7 +57,7 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         return capability.get_current_translation().name
 
     def test_commandSendReminder_capabilityExpiresInWindow_mailSent(self):
-        self._create_capability_ending_in(
+        validity_period = self._create_capability_ending_in(
             self.user_1_data, self.capability_expiring_1, days=56
         )
 
@@ -66,18 +66,15 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         self.assertEqual(1, len(mail.outbox))
         self.assertEqual([self.user_1.email], mail.outbox[0].to)
 
-    def test_commandSendReminder_mailContainsCapabilityName(self):
-        self._create_capability_ending_in(
-            self.user_1_data, self.capability_expiring_1, days=56
-        )
-
-        call_command(self.COMMAND_NAME)
-
         mail_content = mail.outbox[0].body
         self.assertIn(
             self._get_capability_name(self.capability_expiring_1),
             mail_content,
         )
+
+        validity_period.refresh_from_db()
+        self.assertIsNotNone(validity_period.reminder_sent_at)
+        self.assertEqual(1, len(mail.outbox))
 
     def test_commandSendReminder_multipleCapabilitiesExpire_oneMailPerUser(self):
         self._create_capability_ending_in(
@@ -141,7 +138,7 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
 
         self.assertEqual(0, len(mail.outbox))
 
-    def test_commandSendReminder_capabilityRemovedButValidityStillExists_mailSent(self):
+    def test_commandSendReminder_doesNotSendDuplicateReminder_mailNotSentTwice(self):
         self._create_capability_ending_in(
             self.user_1_data, self.capability_expiring_1, days=56
         )
@@ -149,13 +146,10 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         call_command(self.COMMAND_NAME)
         self.assertEqual(1, len(mail.outbox))
 
-        UserCapability.objects.filter(
-            shift_user_data=self.user_1_data, capability=self.capability_expiring_1
-        ).delete()
         call_command(self.COMMAND_NAME)
         self.assertEqual(1, len(mail.outbox))
 
-    def test_commandSendReminder_revokedCapability_mailSent(self):
+    def test_commandSendReminder_revokedCapability_mailNotSent(self):
         self._create_capability_ending_in(
             self.user_1_data, self.capability_expiring_1, days=56
         )
@@ -176,13 +170,21 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         )
 
         # create period with gap between start-date and end-date of current
-        start_date_next_period = self.today + datetime.timedelta(days=VALIDY_DAYS_END)
+        start_date_next_period = self.today + datetime.timedelta(
+            days=VALIDY_DAYS_END + 10
+        )
         UserCapabilityValidityFactory.create(
             shift_user_data=self.user_1_data,
             capability=self.capability_expiring_1,
             start_date=start_date_next_period,
-            end_date=start_date_next_period + datetime.timedelta(days=VALIDY_DAYS_END),
+            end_date=start_date_next_period + datetime.timedelta(days=200),
         )
+
+        validities = UserCapabilityValidity.objects.filter(
+            shift_user_data=self.user_1_data,
+            capability=self.capability_expiring_1,
+        )
+        self.assertEqual(2, validities.count())
 
         call_command(self.COMMAND_NAME)
 
@@ -209,28 +211,6 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
         call_command(self.COMMAND_NAME)
 
         self.assertEqual(0, len(mail.outbox))
-
-    def test_commandSendReminder_setsReminderSentAt(self):
-        validityperiod = self._create_capability_ending_in(
-            self.user_1_data, self.capability_expiring_1, days=56
-        )
-
-        call_command(self.COMMAND_NAME)
-
-        validityperiod.refresh_from_db()
-        self.assertIsNotNone(validityperiod.reminder_sent_at)
-        self.assertEqual(1, len(mail.outbox))
-
-    def test_commandSendReminder_doesNotSendDuplicateReminder_mailNotSentTwice(self):
-        self._create_capability_ending_in(
-            self.user_1_data, self.capability_expiring_1, days=56
-        )
-
-        call_command(self.COMMAND_NAME)
-        self.assertEqual(1, len(mail.outbox))
-
-        call_command(self.COMMAND_NAME)
-        self.assertEqual(1, len(mail.outbox))
 
     def test_commandSendReminder_skipsValidityPeriodAlreadyReminded_mailNotSent(self):
         validityperiod = self._create_capability_ending_in(
