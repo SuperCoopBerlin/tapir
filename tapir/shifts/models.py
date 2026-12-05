@@ -1159,7 +1159,8 @@ status_classes = {
 
 class UserCapabilityQuerySet(models.QuerySet):
     def with_actual_end_date(self):
-        # Selects either the end_date of the current active or next UserCapabilityValidity object, if no gap between end-date and next start-date exists
+        # Selects either the end_date of the current active or next UserCapabilityValidity object,
+        # if no gap between end-date and next start-date exists
         next_start_date = ExpressionWrapper(
             OuterRef("end_date") + Value(timedelta(days=1)),
             output_field=DateField(),
