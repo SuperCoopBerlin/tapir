@@ -1160,7 +1160,9 @@ status_classes = {
 class UserCapabilityQuerySet(models.QuerySet):
     def with_actual_end_date(self):
         # Selects either the end_date of the current active or next UserCapabilityValidity object,
-        # if no gap between end-date and next start-date exists
+        # if no gap between end-date and next start-date exists.
+        # Attention: If more than one follow-up validity period exists, this is not considered here!
+        today = timezone.localdate()
         next_start_date = ExpressionWrapper(
             OuterRef("end_date") + Value(timedelta(days=1)),
             output_field=DateField(),
@@ -1175,11 +1177,12 @@ class UserCapabilityQuerySet(models.QuerySet):
             .order_by("end_date")
             .values("end_date")[:1]
         )
-
-        latest_validity = (
+        current_validity = (
             UserCapabilityValidity.objects.filter(
                 shift_user_data=OuterRef("shift_user_data"),
                 capability=OuterRef("capability"),
+                start_date__lte=today,
+                end_date__gte=today,
             )
             .annotate(
                 actual_end_date=Coalesce(
@@ -1187,12 +1190,12 @@ class UserCapabilityQuerySet(models.QuerySet):
                     "end_date",
                 )
             )
-            .order_by("-end_date")
+            .order_by("-start_date")
             .values("actual_end_date")[:1]
         )
 
         return self.annotate(
-            actual_end_date=Subquery(latest_validity, output_field=DateField())
+            actual_end_date=Subquery(current_validity, output_field=DateField())
         )
 
     def with_status(self, on_date=None):
