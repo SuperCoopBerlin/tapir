@@ -23,10 +23,6 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
     def setUp(self):
         self.NOW = mock_timezone_now(self, self.NOW)
 
-        sleep_patcher = mock.patch("time.sleep")
-        sleep_patcher.start()
-        self.addCleanup(sleep_patcher.stop)
-
         self.today = self.NOW.date()
 
         self.capability_expiring_1 = CapabilityFactory(
@@ -171,3 +167,23 @@ class SendCapabilityExpiresReminderCommandTest(TapirFactoryTestBase):
 
         send_mail.assert_not_called()
         self.assertEqual(0, len(mail.outbox))
+
+    def test_commandSendReminder_gapToNextValidityPeriod_mailSent(self):
+        VALIDY_DAYS_END = 14
+        self._create_capability_ending_in(
+            self.user_1_data, self.capability_expiring_1, days=VALIDY_DAYS_END
+        )
+
+        # create period with gap between start-date and end-date of current
+        start_date_next_period = self.today + datetime.timedelta(days=VALIDY_DAYS_END)
+        UserCapabilityValidityFactory.create(
+            shift_user_data=self.user_1_data,
+            capability=self.capability_expiring_1,
+            start_date=start_date_next_period,
+            end_date=start_date_next_period + datetime.timedelta(days=VALIDY_DAYS_END),
+        )
+
+        call_command(self.COMMAND_NAME)
+
+        self.assertEqual(1, len(mail.outbox))
+        self.assertEqual([self.user_1.email], mail.outbox[0].to)
