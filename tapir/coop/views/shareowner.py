@@ -71,7 +71,10 @@ from tapir.coop.models import (
     UpdateShareOwnerLogEntry,
     UpdateShareOwnershipLogEntry,
 )
-from tapir.coop.services.anonymization import AnonymizationService
+from tapir.coop.services.anonymization import (
+    AnonymizationService,
+    ShareownerDeletedLogEntry,
+)
 from tapir.coop.services.investing_status_service import InvestingStatusService
 from tapir.coop.services.membership_pause_service import MembershipPauseService
 from tapir.coop.services.number_of_shares_service import NumberOfSharesService
@@ -1137,7 +1140,7 @@ class AnonymizeView(PermissionRequiredMixin, View):
     def get_success_url(self):
         return self.get_object().get_absolute_url()
 
-    def get_object(self):
+    def get_object(self) -> ShareOwner:
         return get_object_or_404(ShareOwner, pk=self.kwargs["pk"])
 
     def get(self, request, *args, **kwargs):
@@ -1153,11 +1156,14 @@ class AnonymizeView(PermissionRequiredMixin, View):
         )
 
     def post(self, request, *args, **kwargs):
-        obj = self.get_object()
-        if obj.is_anonymized:
+        share_owner = self.get_object()
+        if share_owner.is_anonymized:
             messages.info(request, _("Already anonymised"))
         elif request.POST.get("confirm") == "yes":
-            AnonymizationService(obj).anonymize()
+            AnonymizationService(share_owner).anonymize()
+            ShareownerDeletedLogEntry().populate(
+                actor=self.request.user, share_owner=share_owner
+            ).save()
             messages.success(request, _("The personal data has been deleted."))
         else:
             messages.warning(request, _("Something went wrong."))

@@ -13,6 +13,14 @@ from tapir.utils.shortcuts import get_admin_ldap_connection
 logger = logging.getLogger(__name__)
 
 
+class ShareownerDeletedLogEntry(LogEntry):
+    template_name = "coop/log/shareowner_anonymized_log_entry.html"
+
+    def populate(self, actor: TapirUser, share_owner):
+        self.date_of_anonymization = timezone.localdate()
+        return super().populate_base(actor=actor, share_owner=share_owner)
+
+
 class AnonymizationService:
 
     def __init__(self, person: TapirUser | ShareOwner):
