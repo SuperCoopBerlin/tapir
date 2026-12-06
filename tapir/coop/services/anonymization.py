@@ -110,12 +110,9 @@ class UserAnonymizationService(BaseAnonymizationService):
         user = self.instance
         # DN und LDAP-Status müssen vor dem Umbenennen (username) ermittelt werden
         self._old_dn = user.build_ldap_dn()
-        has_ldap_entry = user.get_ldap_user() is not None
+        ldap_user = user.get_ldap_user()
 
-        user.groups.clear()
-        user.user_permissions.clear()
-
-        if has_ldap_entry:
+        if ldap_user is not None:
             transaction.on_commit(lambda: self._delete_ldap_entry(self._old_dn))
 
     def after_anonymize(self):

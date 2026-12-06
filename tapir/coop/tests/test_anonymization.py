@@ -1,7 +1,6 @@
 from unittest.mock import MagicMock, patch
 
 import ldap
-from django.contrib.auth.models import Group
 from django.utils import timezone
 
 from tapir.accounts.models import TapirUser
@@ -20,13 +19,16 @@ TEST_DN = "uid=alice,ou=users,dc=example,dc=org"
 
 
 class LdapMockedTestBase(TapirFactoryTestBase):
-    """Mockt alle LDAP-Verbindungen, damit kein echter Server angesprochen wird."""
+    """
+    Simulates all LDAP connections so that no actual server is contacted.
+    If a real LDAP server were used, the LDAP user would no longer exist after the first test.
+    """
 
     def setUp(self):
         # note to myself:
-        # Beim Anlegen des Benutzers ruft die Factory set_password auf, und diese Methode fragt get_ldap_user() ab.
-        # Weil der gemockte LDAP-Server keinen Eintrag liefert, gibt get_ldap_user() None zurück,
-        # und ldap_user.connection schlägt fehl.
+        # When creating the user, the factory calls `set_password`, and this method calls `get_ldap_user()`.
+        # Because the mocked LDAP server does not return an entry, `get_ldap_user()` returns `None`,
+        # and `ldap_user.connection` fails.
         set_password_patcher = patch.object(TapirUser, "set_password")
         set_password_patcher.start()
         self.addCleanup(set_password_patcher.stop)
@@ -109,15 +111,6 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
         self.assertIsNotNone(self.user.anonymized_at)
         self.assertFalse(self.user.has_usable_password())
 
-    def test_removes_groups_and_permissions(self):
-        group = Group.objects.create(name="members")
-        self.user.groups.add(group)
-
-        self._anonymize(ldap_entry=None)
-
-        self.assertEqual(self.user.groups.count(), 0)
-        self.assertEqual(self.user.user_permissions.count(), 0)
-
     def test_does_not_touch_ldap_without_existing_entry(self):
         self._anonymize(ldap_entry=None)
 
@@ -158,7 +151,7 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
         self.assertIsNotNone(share_owner.anonymized_at)
 
 
-class ShareOwnerAnonymizationServiceTest(LdapMockedTestBase):
+class ShareOwnerAnonymizationServiceTest(TapirFactoryTestBase):
 
     def setUp(self):
         super().setUp()
