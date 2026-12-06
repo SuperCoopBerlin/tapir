@@ -1,0 +1,24 @@
+{% extends "core/email_base.html" %}
+{% load i18n %}
+{% load utils %}
+{% block body %}
+    {% get_display_name_short tapir_user as display_name_short %}
+    <p>{% blocktranslate with name=display_name_short %}Hi {{ name }},{% endblocktranslate %}</p>
+    <p>
+        {% blocktranslate with shifttemplate_name=shifttemplate.get_display_name shifttemplate_enddate=shifttemplate.end_date trimmed %}
+            Your current ABCD-Shift {{ shifttemplate_name }} will be discontinued. Your last shift will take place on {{ shifttemplate_enddate }}!
+            Contact the member office if you want to register for another ABCD-Shift.
+            The reason why the ABCD-shift ends is: {{ cancellation_reason }}
+        {% endblocktranslate %}
+    </p>
+    <p>
+        {% translate "Your registrations after the last shift have been cancelled. You will not get credited any points automatically." %}
+    </p>
+    <p>
+        {% blocktranslate trimmed %}
+            Cooperative Greetings,
+            <br />
+            The Membership Office
+        {% endblocktranslate %}
+    </p>
+{% endblock body %}

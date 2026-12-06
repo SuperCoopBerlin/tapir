@@ -131,4 +131,4 @@ class TestCreateExtraShares(TapirFactoryTestBase, TapirEmailTestMixin):
         recap_entry = ExtraSharesForAccountingRecap.objects.all()[0]
         self.assertEqual(share_owner, recap_entry.member)
         self.assertEqual(3, recap_entry.number_of_shares)
-        self.assertEqual(timezone.now().date(), recap_entry.date)
+        self.assertEqual(timezone.localdate(), recap_entry.date)

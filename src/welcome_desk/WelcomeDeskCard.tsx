@@ -89,7 +89,7 @@ const WelcomeDeskCard: React.FC = () => {
             alignItems: "center",
           }}
         >
-          <h5>{gettext("Welcome Desk")}</h5>
+          <h5>{gettext("Infopoint")}</h5>
           <Form.Group>
             <Form.Control
               placeholder={gettext("Name or member ID")}

@@ -299,7 +299,7 @@ class ShareOwner(models.Model):
 
     def get_currently_paid_amount(self, at_date: datetime.date | None = None) -> float:
         if at_date is None:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         return (
             IncomingPayment.objects.filter(
@@ -337,7 +337,7 @@ class ShareOwner(models.Model):
             return None
 
         shares_starting_in_the_future = self.share_ownerships.filter(
-            start_date__gt=timezone.now().date()
+            start_date__gt=timezone.localdate()
         )
         if not shares_starting_in_the_future.exists():
             return None

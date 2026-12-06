@@ -205,7 +205,7 @@ class ShareOwnershipCreateMultipleView(
             ExtraSharesForAccountingRecap.objects.create(
                 member=share_owner,
                 number_of_shares=num_shares,
-                date=timezone.now().date(),
+                date=timezone.localdate(),
             )
 
         email_builder = ExtraSharesConfirmationEmailBuilder(
@@ -410,7 +410,7 @@ class ShareOwnerMembershipConfirmationFileView(
         date = (
             datetime.datetime.strptime(request.GET["date"], "%d.%m.%Y").date()
             if "date" in request.GET.keys()
-            else timezone.now().date()
+            else timezone.localdate()
         )
 
         pdf = pdfs.get_shareowner_membership_confirmation_pdf(

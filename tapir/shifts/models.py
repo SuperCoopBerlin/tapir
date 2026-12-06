@@ -156,6 +156,11 @@ class ShiftTemplate(models.Model):
             "This determines from which date shifts should be generated from this ABCD shift."
         ),
     )
+    end_date = models.DateField(
+        blank=True,
+        null=True,
+        help_text=_("All shifts after this date will be cancelled."),
+    )
     flexible_time = models.BooleanField(
         verbose_name=_("Flexible time"),
         help_text=_(
@@ -746,7 +751,7 @@ class ShiftSlot(RequiredCapabilitiesMixin, models.Model):
             or self.slot_template.attendance_template.user != user
         )
         early_enough = (
-            self.shift.start_time.date() - timezone.now().date()
+            self.shift.start_time.date() - timezone.localdate()
         ).days >= Shift.NB_DAYS_FOR_SELF_UNREGISTER
         return (
             user_is_registered_to_slot

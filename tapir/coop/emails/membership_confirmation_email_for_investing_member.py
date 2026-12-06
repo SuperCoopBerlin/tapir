@@ -50,7 +50,7 @@ class MembershipConfirmationForInvestingMemberEmailBuilder(TapirEmailBuilderBase
                     num_shares=NumberOfSharesService.get_number_of_active_shares(
                         self.share_owner
                     ),
-                    date=timezone.now().date(),
+                    date=timezone.localdate(),
                 ).write_pdf(),
                 CONTENT_TYPE_PDF,
             )

@@ -54,7 +54,7 @@ class ExtraSharesConfirmationEmailBuilder(TapirEmailBuilderBase):
                 pdfs.get_confirmation_extra_shares_pdf(
                     share_owner=self.share_owner,
                     num_shares=self.num_shares,
-                    date=timezone.now().date(),
+                    date=timezone.localdate(),
                 ).write_pdf(),
                 CONTENT_TYPE_PDF,
             )

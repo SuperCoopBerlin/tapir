@@ -19,4 +19,9 @@ class TeamleaderPermsMiddleware(MiddlewareMixin):
         except ObjectDoesNotExist:
             raise Http404(_("The qualification 'Teamleader' does not exist."))
         if capability in user.shift_user_data.capabilities.all():
-            user.client_perms.append(PERMISSION_TEAMLEADERPAGE_VIEW)
+            existing_perms = getattr(request.user, "client_perms", None) or []
+            if PERMISSION_TEAMLEADERPAGE_VIEW not in existing_perms:
+                user.client_perms = [
+                    *existing_perms,
+                    PERMISSION_TEAMLEADERPAGE_VIEW,
+                ]

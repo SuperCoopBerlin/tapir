@@ -36,8 +36,8 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create()
         self.create_exemption(
             user=user,
-            start_date=timezone.now().date() - datetime.timedelta(days=7),
-            end_date=timezone.now().date() + datetime.timedelta(days=7),
+            start_date=timezone.localdate() - datetime.timedelta(days=7),
+            end_date=timezone.localdate() + datetime.timedelta(days=7),
         )
 
         self.assertTrue(
@@ -46,7 +46,7 @@ class TestExemptions(TapirFactoryTestBase):
         )
         self.assertTrue(
             user.shift_user_data.is_currently_exempted_from_shifts(
-                timezone.now().date() + datetime.timedelta(days=2)
+                timezone.localdate() + datetime.timedelta(days=2)
             ),
             "The user should be exempted for in two days from now.",
         )
@@ -55,13 +55,13 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create()
         self.create_exemption(
             user=user,
-            start_date=timezone.now().date() - datetime.timedelta(days=120),
-            end_date=timezone.now().date() - datetime.timedelta(days=30),
+            start_date=timezone.localdate() - datetime.timedelta(days=120),
+            end_date=timezone.localdate() - datetime.timedelta(days=30),
         )
 
         self.assertFalse(
             user.shift_user_data.is_currently_exempted_from_shifts(
-                timezone.now().date()
+                timezone.localdate()
             ),
             "The exemption is finished, the user should not be exempted today.",
         )
@@ -70,13 +70,13 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create()
         self.create_exemption(
             user=user,
-            start_date=timezone.now().date() - datetime.timedelta(days=120),
+            start_date=timezone.localdate() - datetime.timedelta(days=120),
             end_date=None,
         )
 
         self.assertTrue(
             user.shift_user_data.is_currently_exempted_from_shifts(
-                timezone.now().date()
+                timezone.localdate()
             ),
             "The exemption has no end, the user should be exempted.",
         )
@@ -85,13 +85,13 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create()
         self.create_exemption(
             user=user,
-            start_date=timezone.now().date() + datetime.timedelta(days=30),
+            start_date=timezone.localdate() + datetime.timedelta(days=30),
             end_date=None,
         )
 
         self.assertFalse(
             user.shift_user_data.is_currently_exempted_from_shifts(
-                timezone.now().date()
+                timezone.localdate()
             ),
             "The exemption is not started yet, the user should not be exempted today.",
         )
@@ -100,17 +100,17 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create()
         shift_template = ShiftTemplateFactory.create()
         shift_cancelled = shift_template.create_shift_if_necessary(
-            start_date=timezone.now().date() + datetime.timedelta(days=1)
+            start_date=timezone.localdate() + datetime.timedelta(days=1)
         )
         shift_kept = shift_template.create_shift_if_necessary(
-            start_date=timezone.now().date() + datetime.timedelta(days=20)
+            start_date=timezone.localdate() + datetime.timedelta(days=20)
         )
         self.login_as_member_office_user()
         register_user_to_shift_template(self.client, user, shift_template)
 
         post_data = {
-            "start_date": timezone.now().date() - datetime.timedelta(days=10),
-            "end_date": timezone.now().date() + datetime.timedelta(days=10),
+            "start_date": timezone.localdate() - datetime.timedelta(days=10),
+            "end_date": timezone.localdate() + datetime.timedelta(days=10),
             "description": "A test exemption",
         }
         response = self.client.post(
@@ -154,7 +154,7 @@ class TestExemptions(TapirFactoryTestBase):
 
     def test_attendance_cancelled_during_long_exemption(self):
         self.do_long_exemption_test(
-            end_date=timezone.now().date() + datetime.timedelta(days=365)
+            end_date=timezone.localdate() + datetime.timedelta(days=365)
         )
 
     def test_attendance_cancelled_during_infinite_exemption(self):
@@ -165,10 +165,10 @@ class TestExemptions(TapirFactoryTestBase):
         user = TapirUserFactory.create(is_in_member_office=False)
         shift_template = ShiftTemplateFactory.create()
         shift_kept = shift_template.create_shift_if_necessary(
-            start_date=timezone.now().date() + datetime.timedelta(days=1)
+            start_date=timezone.localdate() + datetime.timedelta(days=1)
         )
         shift_cancelled = shift_template.create_shift_if_necessary(
-            start_date=timezone.now().date() + datetime.timedelta(days=20)
+            start_date=timezone.localdate() + datetime.timedelta(days=20)
         )
         member_office_user = TapirUserFactory.create(
             preferred_language=language, is_in_member_office=True
@@ -177,7 +177,7 @@ class TestExemptions(TapirFactoryTestBase):
         register_user_to_shift_template(self.client, user, shift_template)
 
         post_data = {
-            "start_date": timezone.now().date() + datetime.timedelta(days=10),
+            "start_date": timezone.localdate() + datetime.timedelta(days=10),
             "end_date": end_date if end_date else "",
             "description": "A test exemption",
         }
@@ -258,8 +258,8 @@ class TestExemptions(TapirFactoryTestBase):
 
     def test_creates_log_entry(self):
         user = TapirUserFactory.create()
-        start_date = timezone.now().date() + datetime.timedelta(days=30)
-        end_date = timezone.now().date() + datetime.timedelta(days=50)
+        start_date = timezone.localdate() + datetime.timedelta(days=30)
+        end_date = timezone.localdate() + datetime.timedelta(days=50)
         self.assertEqual(CreateExemptionLogEntry.objects.count(), 0)
 
         actor = self.login_as_member_office_user()
@@ -289,14 +289,14 @@ class TestExemptions(TapirFactoryTestBase):
         )
         exemption = ShiftExemption.objects.create(
             shift_user_data=user.shift_user_data,
-            start_date=timezone.now().date(),
-            end_date=timezone.now().date() + datetime.timedelta(days=3),
+            start_date=timezone.localdate(),
+            end_date=timezone.localdate() + datetime.timedelta(days=3),
             description="Lorem ipsum",
         )
 
         post_data = {
             "start_date": exemption.start_date,
-            "end_date": timezone.now().date() + datetime.timedelta(days=365),
+            "end_date": timezone.localdate() + datetime.timedelta(days=365),
             "description": "A test exemption",
         }
         self._assert_no_access_to_exemption_creation(exemption, post_data)
@@ -325,15 +325,15 @@ class TestExemptions(TapirFactoryTestBase):
         )
         exemption = ShiftExemption.objects.create(
             shift_user_data=user.shift_user_data,
-            start_date=timezone.now().date(),
-            end_date=timezone.now().date() + datetime.timedelta(days=3),
+            start_date=timezone.localdate(),
+            end_date=timezone.localdate() + datetime.timedelta(days=3),
             description="dolor sit amet",
         )
 
         self.login_as_member_office_user()
         post_data = {
             "start_date": exemption.start_date,
-            "end_date": timezone.now().date() + datetime.timedelta(days=365),
+            "end_date": timezone.localdate() + datetime.timedelta(days=365),
             "description": "A test exemption",
             "confirm_cancelled_abcd_attendances": True,
         }
@@ -376,15 +376,15 @@ class TestExemptions(TapirFactoryTestBase):
 
         exemption = ShiftExemption.objects.create(
             shift_user_data=user.shift_user_data,
-            start_date=timezone.now().date() + datetime.timedelta(days=3),
-            end_date=timezone.now().date() + datetime.timedelta(days=8),
+            start_date=timezone.localdate() + datetime.timedelta(days=3),
+            end_date=timezone.localdate() + datetime.timedelta(days=8),
             description="consectetur adipiscing elit",
         )
 
         self.login_as_member_office_user()
         post_data = {
             "start_date": exemption.start_date,
-            "end_date": timezone.now().date() + datetime.timedelta(days=15),
+            "end_date": timezone.localdate() + datetime.timedelta(days=15),
             "description": "A test exemption",
             "confirm_cancelled_attendances": True,
         }
@@ -420,7 +420,7 @@ class TestExemptions(TapirFactoryTestBase):
 
         attendances = ShiftExemption.get_attendances_cancelled_by_exemption(
             user=tapir_user,
-            start_date=timezone.now().date() - datetime.timedelta(days=1),
+            start_date=timezone.localdate() - datetime.timedelta(days=1),
             end_date=None,
         )
         self.assertEqual(2, attendances.count())
@@ -508,8 +508,8 @@ class TestExemptions(TapirFactoryTestBase):
         self.assertEqual(1, ShiftAttendanceTemplate.objects.count())
 
         post_data = {
-            "start_date": timezone.now().date() - datetime.timedelta(days=10),
-            "end_date": timezone.now().date() + datetime.timedelta(days=365),
+            "start_date": timezone.localdate() - datetime.timedelta(days=10),
+            "end_date": timezone.localdate() + datetime.timedelta(days=365),
             "description": "A test exemption",
             "confirm_cancelled_abcd_attendances": True,
         }

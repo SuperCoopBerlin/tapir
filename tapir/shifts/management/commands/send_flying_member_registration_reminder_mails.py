@@ -36,7 +36,7 @@ class Command(BaseCommand):
         end_date = start_date + datetime.timedelta(
             days=ShiftCycleEntry.SHIFT_CYCLE_DURATION
         )
-        if timezone.now().date() > end_date - datetime.timedelta(days=7):
+        if timezone.localdate() > end_date - datetime.timedelta(days=7):
             # Don't send mails if the cycle is about to end
             return
 
@@ -77,7 +77,7 @@ class Command(BaseCommand):
             return False
         if cls.is_member_registered_to_a_shift_this_cycle(shift_user_data, start_date):
             return False
-        if start_date + datetime.timedelta(days=7) > timezone.now().date():
+        if start_date + datetime.timedelta(days=7) > timezone.localdate():
             return False
         if cls.is_users_first_cycle(shift_user_data, start_date):
             return False

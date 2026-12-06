@@ -162,7 +162,7 @@ class IncomingPaymentCreateView(
     def form_valid(self, form):
         with transaction.atomic():
             payment: IncomingPayment = form.instance
-            payment.creation_date = timezone.now().date()
+            payment.creation_date = timezone.localdate()
             payment.created_by = self.request.user
             payment.save()
             CreatePaymentLogEntry().populate(

@@ -146,7 +146,7 @@ class TestsDraftUserToShareOwner(TapirFactoryTestBase, TapirEmailTestMixin):
         self.assertEqual(1, NewMembershipsForAccountingRecap.objects.count())
         recap_entry = NewMembershipsForAccountingRecap.objects.all()[0]
         self.assertEqual(draft_user.first_name, recap_entry.member.first_name)
-        self.assertEqual(timezone.now().date(), recap_entry.date)
+        self.assertEqual(timezone.localdate(), recap_entry.date)
         self.assertEqual(3, recap_entry.number_of_shares)
 
     def test_post_draftUserIsACompany_shareOwnerIsACompanyToo(self):

@@ -21,7 +21,7 @@ class TestRegisteredToABCDShiftSlotWithCapability(TapirFactoryTestBase):
         slot_template = shift_template.slot_templates.get()
         slot_template.required_capabilities.set([capability])
         slot_template.save()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         ShiftAttendanceTemplate.objects.create(
             user=user,
             slot_template=slot_template,
@@ -44,7 +44,7 @@ class TestRegisteredToABCDShiftSlotWithCapability(TapirFactoryTestBase):
         slot_template = shift_template.slot_templates.get()
         slot_template.required_capabilities.set([capability])
         slot_template.save()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         ShiftAttendanceTemplate.objects.create(
             user=user,
             slot_template=slot_template,
@@ -83,7 +83,7 @@ class TestRegisteredToABCDShiftSlotWithCapability(TapirFactoryTestBase):
         slot_template = shift_template.slot_templates.get()
         slot_template.required_capabilities.set([capability])
         slot_template.save()
-        shift_template.create_shift_if_necessary(timezone.now().date())
+        shift_template.create_shift_if_necessary(timezone.localdate())
         ShiftAttendanceTemplate.objects.create(
             user=user,
             slot_template=slot_template,

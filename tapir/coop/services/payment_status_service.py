@@ -17,7 +17,7 @@ class PaymentStatusService:
         cls, share_owner: ShareOwner, at_date: datetime.date | None = None
     ):
         if at_date is None:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         if not hasattr(share_owner, cls.ANNOTATION_CREDITED_PAYMENTS_SUM_AT_DATE):
             share_owner = cls.annotate_with_payments_at_date(
@@ -37,7 +37,7 @@ class PaymentStatusService:
         cls, queryset: QuerySet[ShareOwner], at_date: datetime.date | None = None
     ) -> QuerySet[ShareOwner]:
         if at_date is None:
-            at_date = timezone.now().date()
+            at_date = timezone.localdate()
 
         # because of how annotations works, we need to use subqueries, see https://stackoverflow.com/a/56619484
         credited_payments_sum_queryset = queryset.annotate(

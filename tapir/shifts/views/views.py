@@ -42,10 +42,12 @@ from tapir.settings import (
     PERMISSION_TEAMLEADERPAGE_VIEW,
     PERMISSION_WELCOMEDESK_VIEW,
 )
+from tapir.shifts.emails.shifttemplate_ends import ShiftTemplateEndMail
 from tapir.shifts.emails.teamleader_page_updated_email import TeamleaderPageUpdatedEmail
 from tapir.shifts.forms import (
     CreateShiftAccountEntryForm,
     RecurringShiftWatchForm,
+    ShiftTemplateEndDateForm,
     ShiftUserDataForm,
     ShiftWatchForm,
     TeamleaderPageForm,
@@ -65,6 +67,7 @@ from tapir.shifts.models import (
     TeamleaderPageContentStatus,
     UpdateShiftUserDataLogEntry,
 )
+from tapir.shifts.services.shift_cancellation_service import ShiftCancellationService
 from tapir.shifts.services.shift_watch_creation_service import ShiftWatchCreator
 from tapir.shifts.templatetags.shifts import shift_name_as_class
 from tapir.utils.expection_utils import TapirException
@@ -339,6 +342,55 @@ class ShiftTemplateDetail(LoginRequiredMixin, SelectedUserViewMixin, DetailView)
         return queryset.prefetch_related(
             "slot_templates__attendance_template__user__share_owner"
         )
+
+
+class ShiftTemplateEndDateView(
+    LoginRequiredMixin,
+    PermissionRequiredMixin,
+    generic.UpdateView,
+):
+    permission_required = PERMISSION_SHIFTS_MANAGE
+    form_class = ShiftTemplateEndDateForm
+    template_name = "shifts/shift_template_set_end_date.html"
+    model = ShiftTemplate
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["shift_template"] = self.object
+        return context
+
+    def get_success_url(self):
+        return reverse("shifts:shift_template_detail", kwargs={"pk": self.object.pk})
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        end_date = form.cleaned_data["end_date"]
+        cancellation_reason = form.cleaned_data["cancellation_reason"]
+        with transaction.atomic():
+            shifts_to_cancel = Shift.objects.filter(
+                shift_template=self.object,
+                start_time__date__gt=end_date,
+                deleted=False,
+                cancelled=False,
+            )
+            for shift in shifts_to_cancel:
+                shift.cancelled_reason = cancellation_reason
+                ShiftCancellationService.cancel(
+                    shift, grant_shift_credits=False, send_mail=False
+                )
+        for user in TapirUser.objects.filter(
+            shift_attendance_templates__slot_template__shift_template=self.object
+        ).distinct():
+            email_builder = ShiftTemplateEndMail(
+                shifttemplate=self.object, cancellation_reason=cancellation_reason
+            )
+            SendMailService.send_to_tapir_user(
+                actor=None,
+                recipient=user,
+                email_builder=email_builder,
+            )
+
+        return response
 
 
 class ShiftUserDataTable(django_tables2.Table):

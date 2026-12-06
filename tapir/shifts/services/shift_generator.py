@@ -24,10 +24,10 @@ class ShiftGenerator:
         filter_shift_template_ids: set[int] = None,
     ):
         if start_date is None:
-            start_date = timezone.now().date()
+            start_date = timezone.localdate()
 
         if end_date is None:
-            end_date = timezone.now().date() + GENERATE_UP_TO
+            end_date = timezone.localdate() + GENERATE_UP_TO
 
         current_monday = get_monday(start_date)
         last_monday = get_monday(end_date)
@@ -57,8 +57,13 @@ class ShiftGenerator:
         start_date_in_the_past_or_null = Q(start_date__lte=at_date) | Q(
             start_date__isnull=True
         )
-        shift_templates = ShiftTemplate.objects.filter(group=group).filter(
-            start_date_in_the_past_or_null
+        end_date_in_the_future_or_null = Q(end_date__gte=at_date) | Q(
+            end_date__isnull=True
+        )
+        shift_templates = (
+            ShiftTemplate.objects.filter(group=group)
+            .filter(start_date_in_the_past_or_null)
+            .filter(end_date_in_the_future_or_null)
         )
 
         if filter_shift_template_ids is not None:

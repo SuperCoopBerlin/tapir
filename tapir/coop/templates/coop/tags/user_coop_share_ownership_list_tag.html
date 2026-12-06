@@ -26,13 +26,13 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <a class="dropdown-item"
+                                <a class="dropdown-item d-flex align-items-center gap-2"
                                    href="{% url 'coop:user_profile_pdf' share_owner.pk %}">
                                     <span class="material-icons">picture_as_pdf</span>{% translate "Summary" %}
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item {% if object.is_anonymized %}disabled{% endif %}"
+                                <a class="dropdown-item d-flex align-items-center gap-2 {% if object.is_anonymized %}disabled{% endif %}"
                                    href="{% url 'coop:shareowner_membership_confirmation' share_owner.pk %}">
                                     <span class="material-icons">file_present</span>{% translate "Membership confirmation" %}
                                 </a>

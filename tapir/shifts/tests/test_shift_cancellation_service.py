@@ -46,7 +46,7 @@ class TestShiftCancelService(TapirFactoryTestBase, TapirEmailTestMixin):
         self.login_as_member_office_user()
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=2)
+            timezone.localdate() + datetime.timedelta(days=2)
         )
         register_user_to_shift_template(self.client, user, shift_template)
 
@@ -70,7 +70,7 @@ class TestShiftCancelService(TapirFactoryTestBase, TapirEmailTestMixin):
         self.login_as_member_office_user()
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=2)
+            timezone.localdate() + datetime.timedelta(days=2)
         )
 
         ShiftCancellationService.cancel(shift)
@@ -100,7 +100,7 @@ class TestShiftCancelService(TapirFactoryTestBase, TapirEmailTestMixin):
         self.login_as_member_office_user()
         shift_template: ShiftTemplate = ShiftTemplateFactory.create()
         shift = shift_template.create_shift_if_necessary(
-            timezone.now().date() + datetime.timedelta(days=2)
+            timezone.localdate() + datetime.timedelta(days=2)
         )
         register_user_to_shift_template(self.client, tapir_user, shift_template)
 
