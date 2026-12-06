@@ -584,6 +584,10 @@ class DraftUser(models.Model):
     def get_is_company():
         return False
 
+    @property
+    def is_anonymized(self):
+        return False
+
 
 class IncomingPayment(models.Model):
     paying_member = models.ForeignKey(

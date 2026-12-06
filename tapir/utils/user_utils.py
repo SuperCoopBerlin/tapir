@@ -20,6 +20,7 @@ class UserUtils:
 
     @classmethod
     def build_display_name(cls, person, display_type: str):
+
         if person.get_is_company() and person.company_name:
             return cls.build_company_name(person, display_type)
 
@@ -40,6 +41,8 @@ class UserUtils:
 
         if display_name.strip() == "":
             display_name = _("NO NAME AVAILABLE")
+        if person.is_anonymized:
+            display_name = _("Deleted member")
         return display_name
 
     @classmethod
