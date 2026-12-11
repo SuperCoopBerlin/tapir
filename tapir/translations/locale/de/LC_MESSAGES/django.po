@@ -7,27 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:09+0100\n"
+"POT-Creation-Date: 2026-12-11 08:40+0100\n"
 "PO-Revision-Date: 2026-11-30 09:43+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
-"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
-"de/>\n"
+"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
-
-#: accounts/apps.py:18 core/apps.py:36 statistics/apps.py:15
-msgid "Miscellaneous"
-msgstr "Sonstiges"
-
-#: accounts/apps.py:21 accounts/templates/accounts/open_door_page.html:5
-#: accounts/templates/accounts/open_door_page.html:13
-#: accounts/templates/accounts/open_door_page.html:28
-msgid "Open Door"
-msgstr "Öffne Tür"
 
 #: accounts/custom_ldap_backend.py:11
 msgid "Invalid username or password"
@@ -249,14 +238,6 @@ msgstr "Vergiss nicht, dich für deine erste Schicht bei SuperCoop anzumelden!"
 msgid "Groups"
 msgstr "Gruppen"
 
-#: accounts/templates/accounts/open_door_page.html:19
-msgid "You must be a member to open the door."
-msgstr "Du musst Mitglied sein um die Tür öffnen zu können."
-
-#: accounts/templates/accounts/open_door_page.html:22
-msgid "Click the button below to open the door."
-msgstr "Klick den Button unten um die Tür zu öffnen."
-
 #: accounts/templates/accounts/purchase_tracking_card.html:5
 msgid "Member card"
 msgstr "Mitgliedskarte"
@@ -294,7 +275,7 @@ msgid "Enable"
 msgstr "Aktivieren"
 
 #: accounts/templates/accounts/purchase_tracking_card.html:58
-#: accounts/tests/test_financial_matters_visibility.py:66 accounts/views.py:216
+#: accounts/tests/test_financial_matters_visibility.py:66 accounts/views.py:212
 msgid "You can only look at your own barcode unless you have admin rights"
 msgstr "Du kannst nur deinen eigenen Strichcode sehen, es sei denn du hast Admin-Rechte"
 
@@ -519,22 +500,22 @@ msgstr "Schickt mir eine Anleitung!"
 msgid "Enter a valid username. This value may contain only letters, numbers, and ./-/_ characters."
 msgstr "Der angegebene Name ist ungültig. Er darf nur Buchstaben, Zahlen und die Symbole ./-/_ enthalten."
 
-#: accounts/views.py:129 accounts/views.py:134 coop/views/shareowner.py:286
+#: accounts/views.py:125 accounts/views.py:130 coop/views/shareowner.py:286
 #: coop/views/shareowner.py:291
 #, python-format
 msgid "Edit member: %(name)s"
 msgstr "Mitglied bearbeiten: %(name)s"
 
-#: accounts/views.py:172
+#: accounts/views.py:168
 msgid "Account welcome email sent."
 msgstr "Willkommens-E-Mail für Nutzer'*innenkonto gesendet."
 
-#: accounts/views.py:296 accounts/views.py:301
+#: accounts/views.py:292 accounts/views.py:297
 #, python-format
 msgid "Edit member groups: %(name)s"
 msgstr "Bearbeite Gruppen: %(name)s"
 
-#: accounts/views.py:395 accounts/views.py:400
+#: accounts/views.py:391 accounts/views.py:396
 #, python-format
 msgid "Notification settings for %(name)s"
 msgstr "Benachrichtungseinstellungen für %(name)s"
@@ -2785,6 +2766,10 @@ msgstr "E-Mails"
 msgid "Features"
 msgstr "Features"
 
+#: core/apps.py:36 statistics/apps.py:15
+msgid "Miscellaneous"
+msgstr "Sonstiges"
+
 #: core/apps.py:39
 msgid "Wiki"
 msgstr "Wiki"
@@ -3421,39 +3406,39 @@ msgstr "Zuweisung einer Benutzerberechtigung für Schichten"
 msgid "Shift User Capability Assignments"
 msgstr "Zuweisung von Benutzerberechtigungen für Schichten"
 
-#: shifts/models.py:1238
+#: shifts/models.py:1239
 msgid "Cycle start date"
 msgstr "Anfangsdatum"
 
-#: shifts/models.py:1259
+#: shifts/models.py:1260
 msgid "Shift is almost full, only one spot left."
 msgstr "Die Schicht ist fast voll, es ist nur noch ein Platz übrig."
 
-#: shifts/models.py:1260
+#: shifts/models.py:1261
 msgid "Shift is full now."
 msgstr "Die Schicht ist jetzt voll."
 
-#: shifts/models.py:1261
+#: shifts/models.py:1262
 msgid "The Shift is understaffed!"
 msgstr "Die Schicht ist jetzt unterbesetzt."
 
-#: shifts/models.py:1262
+#: shifts/models.py:1263
 msgid "Shift stable: not understaffed, not fully staffed."
 msgstr "Entwarnung. Die schicht ist nicht länger unterbesetzt, aber es noch Platz übrig"
 
-#: shifts/models.py:1264
+#: shifts/models.py:1265
 msgid "One new attendance or more registered, but the shift is neither understaffed nor full or almost full."
 msgstr "Ein Mitglied oder mehr hat sich registriert, aber die Schicht ist weder unterbesetzt noch (fast) voll"
 
-#: shifts/models.py:1267
+#: shifts/models.py:1268
 msgid "One attendance or more un-registered, but the shift is neither understaffed nor full or almost full."
 msgstr "Ein Mitglied oder mehr hat sich abgemeldet, aber die Schicht ist weder unterbesetzt noch (fast) voll"
 
-#: shifts/models.py:1369
+#: shifts/models.py:1370
 msgid "Live"
 msgstr "Live"
 
-#: shifts/models.py:1370
+#: shifts/models.py:1371
 msgid "Draft"
 msgstr "Entwurf"
 
@@ -4282,16 +4267,11 @@ msgstr "Bist du sicher, dass du diese Schicht löschen möchtest?"
 
 #: shifts/templates/shifts/shift_confirm_delete.html:19
 msgid "Deleting a shift removes it completely from the database. It should only be used for shifts that have been created by mistake."
-msgstr ""
-"Durch das Löschen einer Schicht wird diese vollständig aus der Datenbank "
-"entfernt. Diese Funktion sollte nur für Schichten verwendet werden, die "
-"versehentlich angelegt wurden."
+msgstr "Durch das Löschen einer Schicht wird diese vollständig aus der Datenbank entfernt. Diese Funktion sollte nur für Schichten verwendet werden, die versehentlich angelegt wurden."
 
 #: shifts/templates/shifts/shift_confirm_delete.html:25
 msgid "It is only possible to delete a shift if there are no members registered to it."
-msgstr ""
-"Eine Schicht kann nur gelöscht werden, wenn keine Mitglieder dafür "
-"registriert sind."
+msgstr "Eine Schicht kann nur gelöscht werden, wenn keine Mitglieder dafür registriert sind."
 
 #: shifts/templates/shifts/shift_day_cancel.html:7
 msgid "Cancel shifts:"
@@ -4577,15 +4557,11 @@ msgstr "Die Schicht wird beobachtet"
 
 #: shifts/templates/shifts/shift_form.html:20
 msgid "Be careful when creating a shift, as you won't be able to delete it afterwards."
-msgstr ""
-"Sei vorsichtig, wenn du eine Schicht anlegst, weil du ihn nachträglich nicht "
-"löschen kannst."
+msgstr "Sei vorsichtig, wenn du eine Schicht anlegst, weil du ihn nachträglich nicht löschen kannst."
 
 #: shifts/templates/shifts/shift_form.html:21
 msgid "Slots can be added to the shift after it has been created."
-msgstr ""
-"Schichtplätze können der Schicht hinzugefügt werden, nachdem diese angelegt "
-"wurde."
+msgstr "Schichtplätze können der Schicht hinzugefügt werden, nachdem diese angelegt wurde."
 
 #: shifts/templates/shifts/shift_management.html:16
 msgid "Add shifts"
@@ -4613,12 +4589,8 @@ msgstr ""
 #: shifts/templates/shifts/shift_management.html:47
 msgid "<p> For every member, checks if they should get the frozen status, if they should get unfrozen, or if they should get the warning that they will be frozen soon. </p> <p> This command is run automatically once per day. You can trigger it here manually for test purposes or to accelerate a status update. </p>"
 msgstr ""
-"<p> Für jedes Mitglied wird geprüft, ob es den Status „gesperrt“ erhalten "
-"soll, ob die Sperre aufgehoben werden soll oder ob es eine Warnung erhalten "
-"soll, dass es bald gesperrt wird. </p>\n"
-"<p> Dieser Befehl wird einmal täglich automatisch ausgeführt. Du kannst ihn "
-"hier manuell auslösen, um ihn zu testen oder eine Statusaktualisierung zu "
-"beschleunigen. </p>"
+"<p> Für jedes Mitglied wird geprüft, ob es den Status „gesperrt“ erhalten soll, ob die Sperre aufgehoben werden soll oder ob es eine Warnung erhalten soll, dass es bald gesperrt wird. </p>\n"
+"<p> Dieser Befehl wird einmal täglich automatisch ausgeführt. Du kannst ihn hier manuell auslösen, um ihn zu testen oder eine Statusaktualisierung zu beschleunigen. </p>"
 
 #: shifts/templates/shifts/shift_management.html:67
 msgid "Generate shifts from ABCD shifts"
@@ -4626,11 +4598,7 @@ msgstr "Erzeuge Schichten aus ABCD-Schichten"
 
 #: shifts/templates/shifts/shift_management.html:70
 msgid "<p>This generates shifts for the coming 200 days according to the ABCD-shift-calendar.</p> <p> This command is run automatically once per day. You can trigger it manually to see results faster. </p>"
-msgstr ""
-"<p>Hiermit werden die Schichten für die kommenden 200 Tage gemäß dem ABCD-"
-"Schichtkalender generiert.</p><p> Dieser Befehl wird einmal täglich "
-"automatisch ausgeführt. Du kannst ihn manuell auslösen, um die Ergebnisse "
-"schneller zu sehen.</p>"
+msgstr "<p>Hiermit werden die Schichten für die kommenden 200 Tage gemäß dem ABCD-Schichtkalender generiert.</p><p> Dieser Befehl wird einmal täglich automatisch ausgeführt. Du kannst ihn manuell auslösen, um die Ergebnisse schneller zu sehen.</p>"
 
 #: shifts/templates/shifts/shift_management.html:80
 msgid "Generate shifts"
@@ -5020,6 +4988,10 @@ msgstr "Keine beobachteten Schichten"
 msgid "General"
 msgstr "Allgemein"
 
+#: shifts/tests/test_teamleader_page.py:108 shifts/views/views.py:619
+msgid "No content published yet"
+msgstr "Kein Inhalt bisher veröffentlicht"
+
 #: shifts/views/attendance.py:215 shifts/views/attendance.py:365
 #, python-format
 msgid "Shift attendance: %(name)s"
@@ -5153,10 +5125,6 @@ msgstr "Bitte wähle entweder %(shift_template_group)s und/oder Wochentage oder 
 #, python-format
 msgid "Recurring Shiftwatch List of %(name)s"
 msgstr "Liste wiederholender Schichtbeobachtungen von %(name)s"
-
-#: shifts/views/views.py:619
-msgid "No content published yet"
-msgstr "Kein Inhalt bisher veröffentlicht"
 
 #: statistics/apps.py:18
 msgid "Statistics"
@@ -5315,9 +5283,7 @@ msgstr "Anzahl Mitglieder"
 
 #: statistics/services/data_providers/data_provider_total_members.py:17
 msgid "Ignoring status: investing and paused members are included"
-msgstr ""
-"Status wird ignoriert: Mitglieder mit dem Status „Investierend“ und „Pausiert"
-"“ werden berücksichtigt"
+msgstr "Status wird ignoriert: Mitglieder mit dem Status „Investierend“ und „Pausiert“ werden berücksichtigt"
 
 #: statistics/services/data_providers/data_provider_working_members.py:15
 #: statistics/templates/statistics/main_statistics.html:88
@@ -5401,13 +5367,8 @@ msgid ""
 "                            "
 msgstr ""
 "\n"
-"                                <p>Alle mitarbeitenden Mitglieder sowie alle "
-"Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). "
-"Mitglieder, die eingefroren sind (und sich noch nicht für ihre "
-"Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder "
-"länger nicht da sind) sind nicht einkaufsberechtigt.</p>\n"
-"<p>Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s</"
-"p>\n"
+"                                <p>Alle mitarbeitenden Mitglieder sowie alle Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). Mitglieder, die eingefroren sind (und sich noch nicht für ihre Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder länger nicht da sind) sind nicht einkaufsberechtigt.</p>\n"
+"<p>Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s</p>\n"
 "                            "
 
 #: statistics/templates/statistics/main_statistics.html:71
@@ -5459,9 +5420,7 @@ msgstr "Betrag"
 
 #: statistics/templates/statistics/tags/credit_account_card.html:22
 msgid "Balance shows the amount of money available in your account over time"
-msgstr ""
-"Der Kontostand gibt den Geldbetrag an, der im Laufe der Zeit auf deinem "
-"Konto verfügbar ist"
+msgstr "Der Kontostand gibt den Geldbetrag an, der im Laufe der Zeit auf deinem Konto verfügbar ist"
 
 #: statistics/templates/statistics/tags/credit_account_card.html:23
 msgid "Balance"
@@ -6526,6 +6485,15 @@ msgstr "%(name)s ist kein Mitglied der Genossenschaft. Vielleicht haben sie dere
 #, python-format
 msgid "%(name)s has not attended a welcome session yet. Make sure they plan to do it!"
 msgstr "%(name)s hat an dem Willkommenstreffen noch nicht teilgenommen. Stelle sicher, dass er*sie es entsprechend einplant!"
+
+#~ msgid "Open Door"
+#~ msgstr "Öffne Tür"
+
+#~ msgid "You must be a member to open the door."
+#~ msgstr "Du musst Mitglied sein um die Tür öffnen zu können."
+
+#~ msgid "Click the button below to open the door."
+#~ msgstr "Klick den Button unten um die Tür zu öffnen."
 
 #, python-format
 #~ msgid "<p> As you wished in your cancellation letter your membership will run until the end of the regular cancellation period specified in our Articles of Association, i.e. until the end of the financial year in three years. Please note the passage stated in our Articles of Association under <b>§4 Termination of membership, transfer of business assets, death and exclusion</b>. As a precaution, the articles of association are attached to this e-mail. </p> <p> <b>As your membership will continue to run as normal for the next three years and is still entered as \"active\" in Tapir, we would like to take this opportunity to point out that you can continue to complete shifts in the next three years and therefore retain your right to shop. If you no longer wish to complete shifts or shop in Supercoop, we would ask you to apply to the member-office (%(contact_email_address)s) to switch your membership to \"investing\". </b> </p> <p> This will prevent your shift backlog from going into the red and you from receiving emails with warnings from us in the future. </p>"
