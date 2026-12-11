@@ -3,27 +3,26 @@
 {% load utils %}
 {% block body %}
     {% include "core/includes/greeting.html" %}
-    {% blocktranslate %}
+
         <p>
+            {% blocktranslate %}
             This is an automatic e-mail from SuperCoop. We would like to inform you that a co-shopper has just been
-            added to your Tapir account.
+            added to your Tapir account. From now on the following persons can shop in the store using your membership number:
+            {% endblocktranslate %}
         </p>
-        <p>
-            From now on the following persons can shop in the store using your membership number:
-        </p>
-    {% endblocktranslate %}
     <ul>
         {% if tapir_user.co_purchaser %}<li>{{ tapir_user.co_purchaser }}</li>{% endif %}
         {% if tapir_user.co_purchaser_2 %}<li>{{ tapir_user.co_purchaser_2 }}</li>{% endif %}
     </ul>
-    {% blocktranslate with email_address_member_office=EMAIL_ADDRESS_MEMBER_OFFICE %}
+
         <p style="margin-top: 10px;">
+            {% blocktranslate with email_address_member_office=EMAIL_ADDRESS_MEMBER_OFFICE %}
             If this is an error and does not correspond to your request, please send a short
             <a href="mailto:{{ email_address_member_office }}">email to the Member Office</a> to let us know.
+            {% endblocktranslate %}
         </p>
-        <p>
-            Cooperative greetings,<br />
-            The Member Office
-        </p>
-    {% endblocktranslate %}
+
+    <p>
+        {% blocktranslate %}Cooperative Greetings,<br />The Membership Office{% endblocktranslate %}
+    </p>
 {% endblock body %}

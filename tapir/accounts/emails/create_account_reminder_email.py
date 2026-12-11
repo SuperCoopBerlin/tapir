@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 
 from tapir import settings
+from tapir.coop.config import URL_MEMBER_MANUAL
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
 
@@ -22,6 +23,8 @@ class CreateAccountReminderEmailBuilder(TapirEmailBuilderBase):
         return {
             "coop_street": settings.COOP_STREET,
             "coop_place": settings.COOP_PLACE,
+            "url_member_manual": URL_MEMBER_MANUAL,
+            "EMAIL_ADDRESS_MEMBER_OFFICE": settings.EMAIL_ADDRESS_MEMBER_OFFICE,
         }
 
     @classmethod

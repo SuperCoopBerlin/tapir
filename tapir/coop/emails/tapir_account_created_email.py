@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir import settings
 from tapir.accounts.models import TapirUser
+from tapir.coop.config import URL_MEMBER_MANUAL
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
 
@@ -41,6 +42,8 @@ class TapirAccountCreatedEmailBuilder(TapirEmailBuilderBase):
             "site_url": settings.SITE_URL,
             "uid": urlsafe_base64_encode(force_bytes(self.tapir_user.pk)),
             "token": default_token_generator.make_token(self.tapir_user),
+            "url_member_manual": URL_MEMBER_MANUAL,
+            "EMAIL_ADDRESS_MEMBER_OFFICE": settings.EMAIL_ADDRESS_MEMBER_OFFICE,
         }
 
     @classmethod
