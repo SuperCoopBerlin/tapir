@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 08:40+0100\n"
+"POT-Creation-Date: 2026-12-11 09:12+0100\n"
 "PO-Revision-Date: 2026-12-11 07:53+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
-"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
-"de/>\n"
+"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -357,8 +356,8 @@ msgstr "E-Mail-Adresse"
 #: coop/templates/coop/shareowner_detail.html:62
 #: coop/templates/coop/shareowner_detail.html:72
 #: shifts/templates/shifts/user_shifts_overview_tag.html:45
-#: statistics/templates/statistics/main_statistics.html:76
-#: statistics/templates/statistics/main_statistics.html:108
+#: statistics/templates/statistics/main_statistics.html:72
+#: statistics/templates/statistics/main_statistics.html:104
 msgid "Missing"
 msgstr "Fehlend"
 
@@ -2572,9 +2571,7 @@ msgstr "Schichten"
 #| msgid "last year"
 #| msgid_plural "max. last %(years)s years"
 msgid "last year"
-msgid_plural ""
-"max. last\n"
-"        %(years)s years"
+msgid_plural "max. last %(years)s years"
 msgstr[0] "letztes Jahr"
 msgstr[1] "max. die letzten %(years)s Jahre"
 
@@ -3576,31 +3573,19 @@ msgstr ""
 "\n"
 "\n"
 "        <p>\n"
-"            dies ist eine automatische E-Mail von %(coop_name)s. Wir möchten "
-"dich darüber informieren, dass dein Schichtkonto %(account_balance)s "
-"erreicht hat.\n"
+"            dies ist eine automatische E-Mail von %(coop_name)s. Wir möchten dich darüber informieren, dass dein Schichtkonto %(account_balance)s erreicht hat.\n"
 "        </p>\n"
 "        <p>\n"
-"            Du hast nun %(freeze_after_days)s Tage Zeit, dich für die "
-"ausstehenden Schichten als Nachholschichten anzumelden. Diese Schichten "
-"müssen innerhalb der nächsten %(nb_weeks_in_the_future)s Wochen liegen.\n"
+"            Du hast nun %(freeze_after_days)s Tage Zeit, dich für die ausstehenden Schichten als Nachholschichten anzumelden. Diese Schichten müssen innerhalb der nächsten %(nb_weeks_in_the_future)s Wochen liegen.\n"
 "        </p>\n"
 "        <p>\n"
-"            Bitte beachte: Wenn du dich nicht innerhalb der nächsten %"
-"(freeze_after_days)s Tage für deine Nachholschichten anmeldest, wird dein "
-"Konto eingefroren. Das bedeutet, dass du weder einkaufen noch an den "
-"Mitgliederversammlungen teilnehmen kannst. Um dein Konto wieder freizugeben, "
-"musst du dich für deine ausstehenden Schichten anmelden.\n"
+"            Bitte beachte: Wenn du dich nicht innerhalb der nächsten %(freeze_after_days)s Tage für deine Nachholschichten anmeldest, wird dein Konto eingefroren. Das bedeutet, dass du weder einkaufen noch an den Mitgliederversammlungen teilnehmen kannst. Um dein Konto wieder freizugeben, musst du dich für deine ausstehenden Schichten anmelden.\n"
 "        </p>\n"
 "        <p>\n"
-"            Wenn du ein ABCD-Mitglied bist und weder deine Nachholschichten "
-"noch deine regulären Schichten ableistest, wirst du aus deiner ABCD-Schicht "
-"gestrichen.\n"
+"            Wenn du ein ABCD-Mitglied bist und weder deine Nachholschichten noch deine regulären Schichten ableistest, wirst du aus deiner ABCD-Schicht gestrichen.\n"
 "        </p>\n"
 "        <p>\n"
-"            Melde dich also bitte so bald wie möglich für deine ausstehenden "
-"Schichten an. Weitere Informationen über das Schichtsystem findest du im <a "
-"href=\"%(url_member_manual)s\">Mitgliederhandbuch</a>.\n"
+"            Melde dich also bitte so bald wie möglich für deine ausstehenden Schichten an. Weitere Informationen über das Schichtsystem findest du im <a href=\"%(url_member_manual)s\">Mitgliederhandbuch</a>.\n"
 "        </p>\n"
 "        <p>\n"
 "            Vielen Dank!\n"
@@ -5135,7 +5120,7 @@ msgid "Same as active members, but also had an account at the given date. Some m
 msgstr "Genau wie aktive Mitglieder, die jedoch zu dem angegebenen Zeitpunkt auch ein Konto hatten. Manche Mitglieder geben bei ihrem Beitritt zur Genossenschaft an, aktiv zu sein, aktivieren ihr Konto jedoch nie."
 
 #: statistics/services/data_providers/data_provider_co_purchasers.py:18
-#: statistics/templates/statistics/main_statistics.html:139
+#: statistics/templates/statistics/main_statistics.html:135
 msgid "Co-purchasers"
 msgstr "Miteinkäufer*innen"
 
@@ -5180,8 +5165,8 @@ msgid "Flying members"
 msgstr "Fliegendes Mitglied"
 
 #: statistics/services/data_providers/data_provider_frozen_members.py:16
-#: statistics/templates/statistics/main_statistics.html:118
-#: statistics/templates/statistics/main_statistics.html:129
+#: statistics/templates/statistics/main_statistics.html:114
+#: statistics/templates/statistics/main_statistics.html:125
 #: statistics/views/main_view.py:417
 msgid "Frozen members"
 msgstr "Eingefrorene Mitglieder"
@@ -5266,7 +5251,7 @@ msgid "Ignoring status: investing and paused members are included"
 msgstr "Status wird ignoriert: Mitglieder mit dem Status „Investierend“ und „Pausiert“ werden berücksichtigt"
 
 #: statistics/services/data_providers/data_provider_working_members.py:15
-#: statistics/templates/statistics/main_statistics.html:88
+#: statistics/templates/statistics/main_statistics.html:84
 msgid "Working members"
 msgstr "Mitarbeitende Mitglieder"
 
@@ -5333,47 +5318,36 @@ msgstr "Einkaufsberechtigte Mitglieder"
 #| "                                    Target number of purchasing members for break-even: %(target_count)s.\n"
 #| "                                </p>\n"
 #| "                            "
-msgid ""
-"\n"
-"                                <p>\n"
-"                                    All working members and all members who have an exemption (such as parental leave,\n"
-"                                    over 70, etc.). Members who are frozen (and have not yet signed up for their\n"
-"                                    make-up shifts) or on break (3 shift cycles or longer away) are not eligible to\n"
-"                                    purchase.\n"
-"                                </p>\n"
-"                                <p>\n"
-"                                    Target number of purchasing members for break-even: %(target_count)s.\n"
-"                                </p>\n"
-"                            "
+msgid "All working members and all members who have an exemption (such as parental leave, over 70, etc.). Members who are frozen (and have not yet signed up for their make-up shifts) or on break (3 shift cycles or longer away) are not eligible to purchase. Target number of purchasing members for break-even: %(target_count)s."
 msgstr ""
 "\n"
 "                                <p>Alle mitarbeitenden Mitglieder sowie alle Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). Mitglieder, die eingefroren sind (und sich noch nicht für ihre Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder länger nicht da sind) sind nicht einkaufsberechtigt.</p>\n"
 "<p>Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s</p>\n"
 "                            "
 
-#: statistics/templates/statistics/main_statistics.html:71
-#: statistics/templates/statistics/main_statistics.html:103
+#: statistics/templates/statistics/main_statistics.html:67
+#: statistics/templates/statistics/main_statistics.html:99
 msgid "Current"
 msgstr "Aktuelle"
 
-#: statistics/templates/statistics/main_statistics.html:92
+#: statistics/templates/statistics/main_statistics.html:88
 #, python-format
 msgid "Working members are active members who do not have an exemption. Exemptions are, for example, one year of parental leave, prolonged illness or members over 70 years of age. Required number of working members to fulfil all shift placements: %(target_count)s."
 msgstr "Alle aktiven Mitglieder, die keine Befreiung haben. Befreiungen sind bspw. ein Jahr Elternzeit, längere Krankheit oder Mitglieder über 70 Jahre. Erforderliche Anzahl von mitarbeitende Mitglieder, um alle Schicht-Platzen zu erfüllen: %(target_count)s."
 
-#: statistics/templates/statistics/main_statistics.html:122
+#: statistics/templates/statistics/main_statistics.html:118
 msgid "Any member who is registered as an active member but is 4 or more shifts short and therefore not eligible to purchase again until they sign up for the appropriate make-up shifts."
 msgstr "Alle Mitglieder, die als aktives Mitglied eingetragen sind, aber 4 oder mehr Schichten im Minus sind und deshalb erst wieder einkaufsberechtigt sind, wenn sie sich für die entsprechenden Nachholschichten eintragen."
 
-#: statistics/templates/statistics/main_statistics.html:143
+#: statistics/templates/statistics/main_statistics.html:139
 msgid "Each member can designate one person (whether in their own household or not) to shop under the same membership number. This can be investing members or non-members."
 msgstr "Jedes Mitglied kann eine Person (egal, ob im eigenen Haushalt oder nicht) bestimmen, die unter der gleichen Mitgliedsnummer einkaufen kann. Das können investierende Mitglieder oder Nichtmitglieder sein."
 
-#: statistics/templates/statistics/main_statistics.html:149
+#: statistics/templates/statistics/main_statistics.html:145
 msgid "Co-Purchasers"
 msgstr "Miteinkäufer*innen"
 
-#: statistics/templates/statistics/main_statistics.html:163
+#: statistics/templates/statistics/main_statistics.html:159
 msgid "Here you can follow the progress of the funding campaign. Both additional shares (all shares that are subscribed to over and above the compulsory share) and subordinated loans are counted. The period runs from 12.09.2023 - 09.12.2023. What one person can't achieve, many can!"
 msgstr "Hier könnt ihr den Fortschritt der Finanzierungskampagne verfolgen. Es werden sowohl weitere Anteile gezählt (alle Anteile, die über den Pflichtanteil hinaus gezeichnet werden) als auch Nachrangdarlehen. Der Zeitraum läuft vom 12.09.2023 - 09.12.2023. Was eine:r nicht schafft, schaffen viele!"
 

@@ -51,16 +51,12 @@
                     <li class="list-group-item">
                         <h5>{% translate "Members eligible to purchase" %}</h5>
                         <p>
-                            {% blocktranslate with target_count=purchasing_members.target_count current_count=purchasing_members.current_count %}
-                                <p>
-                                    All working members and all members who have an exemption (such as parental leave,
-                                    over 70, etc.). Members who are frozen (and have not yet signed up for their
-                                    make-up shifts) or on break (3 shift cycles or longer away) are not eligible to
-                                    purchase.
-                                </p>
-                                <p>
-                                    Target number of purchasing members for break-even: {{ target_count }}.
-                                </p>
+                            {% blocktranslate with target_count=purchasing_members.target_count current_count=purchasing_members.current_count trimmed %}
+                                All working members and all members who have an exemption (such as parental leave,
+                                over 70, etc.). Members who are frozen (and have not yet signed up for their
+                                make-up shifts) or on break (3 shift cycles or longer away) are not eligible to
+                                purchase.
+                                Target number of purchasing members for break-even: {{ target_count }}.
                             {% endblocktranslate %}
                         </p>
                         <p>
