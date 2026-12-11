@@ -3,6 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from tapir.coop.models import ShareOwner
 from tapir.core.tapir_email_builder_base import TapirEmailBuilderBase
+from tapir.settings import EXPIRATION_SOON_WEEKS
 from tapir.shifts.models import UserCapabilityValidity
 
 
@@ -22,8 +23,9 @@ class CapabilityExpiresEmailBuilder(TapirEmailBuilderBase):
     @classmethod
     def get_description(cls) -> str:
         return _(
-            "Sent to a member 8 weeks before their qualificiation is about to expire. Only if member currently has this Capability."
-        )
+            "Sent to a member %(weeks)s weeks before their qualification is about to expire. "
+            "Only if member currently has this Capability."
+        ) % {"weeks": EXPIRATION_SOON_WEEKS}
 
     def get_subject_templates(self) -> list:
         return [
