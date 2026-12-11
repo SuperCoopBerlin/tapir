@@ -38,9 +38,13 @@
                         Use the filter to show only active qualifications, for example.
                         For qualifications with an expiration date, the <span class="material-icons align-middle">list</span>
                         button displays all validity periods.
-                        Member office staff can use the <span class="material-icons align-middle">add</span> button to add a
-                        validity period for a qualification and user.
                     {% endblocktranslate %}
+                    {% if perms.accounts.manage %}
+                        {% blocktranslate trimmed %}
+                            Member office staff can use the <span class="material-icons align-middle">add</span> button to add a
+                            validity period for a qualification and user.
+                        {% endblocktranslate %}
+                    {% endif %}
                 </p>
             </li>
             <li class="list-group-item collapse" id="collapseFilter">
