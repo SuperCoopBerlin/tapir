@@ -42,10 +42,10 @@ class Command(BaseCommand):
         with transaction.atomic():
             email_builder = CapabilityExpiresEmailBuilder(validity=validity)
             user = validity.shift_user_data.user
+            validity.reminder_sent_at = timezone.now()
+            validity.save(update_fields=["reminder_sent_at"])
             SendMailService.send_to_tapir_user(
                 actor=None, recipient=user, email_builder=email_builder
             )
-            validity.reminder_sent_at = timezone.now()
-            validity.save(update_fields=["reminder_sent_at"])
 
         time.sleep(0.1)
