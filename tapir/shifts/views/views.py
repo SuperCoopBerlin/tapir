@@ -999,19 +999,32 @@ class UserCapabilityValidityCreateView(
     form_class = UserCapabilityValidityForm
     permission_required = PERMISSION_SHIFTS_MANAGE
 
+    def get_tapir_user(self) -> TapirUser:
+        return get_object_or_404(TapirUser, pk=self.kwargs["user_pk"])
+
     def get_initial(self):
         initial = super().get_initial()
-        if "user_pk" in self.kwargs:
-            initial["user"] = self.kwargs["user_pk"]
+        initial["user"] = self.kwargs["user_pk"]
         if "capability_pk" in self.kwargs:
             initial["capability"] = self.kwargs["capability_pk"]
         return initial
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context["page_title"] = _("Create validity period for qualification")
-        context["card_title"] = _("Create validity period for qualification")
-
+        context["page_title"] = _(
+            "Create validity period for qualification: %(name)s"
+        ) % {
+            "name": UserUtils.build_display_name_for_viewer(
+                self.get_tapir_user(), self.request.user
+            )
+        }
+        context["card_title"] = _(
+            "Create validity period for qualification: %(name)s"
+        ) % {
+            "name": UserUtils.build_display_name_for_viewer(
+                self.get_tapir_user(), self.request.user
+            )
+        }
         return context
 
     def get_success_url(self):

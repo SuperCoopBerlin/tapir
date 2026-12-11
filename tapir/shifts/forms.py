@@ -954,9 +954,7 @@ class ShiftUserDataChoiceField(forms.ModelChoiceField):
 
 
 class UserCapabilityValidityForm(forms.ModelForm):
-    user = UserChoiceField(
-        queryset=TapirUser.objects.all(), label=_("Member"), required=True
-    )
+
     capability = CapabilityChoiceField(
         queryset=Capability.objects.filter(can_expire=True).prefetch_related(
             "capabilitytranslation_set"
@@ -980,7 +978,7 @@ class UserCapabilityValidityForm(forms.ModelForm):
 
     class Meta:
         model = UserCapabilityValidity
-        fields = ["user", "capability", "start_date", "end_date"]
+        fields = ["capability", "start_date", "end_date"]
 
     class Media:
         js = ("shifts/usercapabilityvalidity_form.js",)
@@ -991,8 +989,9 @@ class UserCapabilityValidityForm(forms.ModelForm):
             self.initial["start_date"] = timezone.localdate()
         capability = self.initial.get("capability")
         user = self.initial.get("user")
+        self.shift_user_data = get_object_or_404(ShiftUserData, user=user)
 
-        if user and capability:
+        if capability:
             # set day after last available validity period
             user_capability = UserCapability.objects.filter(
                 shift_user_data=get_object_or_404(ShiftUserData, user=user),
@@ -1017,20 +1016,18 @@ class UserCapabilityValidityForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        user = cleaned_data.get("user")
         capability = cleaned_data.get("capability")
         start_date = cleaned_data.get("start_date")
         end_date = cleaned_data.get("end_date")
-        if not user or not capability:
+        if not capability:
             return cleaned_data
 
-        shift_user_data = get_object_or_404(ShiftUserData, user=user)
-        self.instance.shift_user_data = shift_user_data
+        self.instance.shift_user_data = self.shift_user_data
         self.instance.capability = capability
 
         if start_date and end_date:
             overlapping = UserCapabilityValidity.objects.filter(
-                shift_user_data=shift_user_data,
+                shift_user_data=self.shift_user_data,
                 capability=capability,
             ).exclude(Q(end_date__lt=start_date) | Q(start_date__gt=end_date))
 
@@ -1046,10 +1043,10 @@ class UserCapabilityValidityForm(forms.ModelForm):
 
     def save(self, commit=True):
         with transaction.atomic():
+            instance = super().save(commit=commit)
             if commit:
-                instance = super().save(commit=True)
                 UserCapability.objects.get_or_create(
-                    shift_user_data=self.instance.shift_user_data,
-                    capability=self.instance.capability,
+                    shift_user_data=instance.shift_user_data,
+                    capability=instance.capability,
                 )
         return instance
