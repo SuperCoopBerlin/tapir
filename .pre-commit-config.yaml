@@ -2,6 +2,11 @@ exclude: .*migrations\/.*
 default_language_version:
   python: python3.14
 repos:
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: 1.33.0
+    hooks:
+      - id: django-upgrade
+        args: [ --target-version, "6.1" ]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
