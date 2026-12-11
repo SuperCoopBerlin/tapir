@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:36+0100\n"
+"POT-Creation-Date: 2026-12-11 20:42+0100\n"
 "PO-Revision-Date: 2026-12-11 07:53+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
@@ -152,7 +152,7 @@ msgstr "<p>Dein vorheriger Nutzername ist %(old_username)s.</p><p> Solltest du m
 msgid "Save"
 msgstr "Speichern"
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:8
+#: accounts/templates/accounts/email/create_account_reminder.body.html:7
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -168,7 +168,7 @@ msgstr ""
 "        <p>wir haben festgestellt, dass du bereits seit einem Monat/einer Woche Mitglied bei SuperCoop bist, aber noch kein Tapir Konto eingerichtet hast, um dich für deine erste Schicht anzumelden.</p>\n"
 "    "
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:14
+#: accounts/templates/accounts/email/create_account_reminder.body.html:13
 #, fuzzy, python-format
 #| msgid ""
 #| "\n"
@@ -186,22 +186,22 @@ msgstr ""
 "        eingerichtet und du wirst durch die Schritte zur Auswahl deiner Schicht und Arbeitsgruppe geführt.\n"
 "        "
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:23
+#: accounts/templates/accounts/email/create_account_reminder.body.html:22
 #, python-format
 msgid "For general questions about your membership, please contact the Member Office by email <a href=\"mailto:%(mail_address_member_office)s\">(%(mail_address_member_office)s)</a> or feel free to drop by and meet other SuperCoopies in person! Opening hours are:"
 msgstr ""
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:28
+#: accounts/templates/accounts/email/create_account_reminder.body.html:27
 msgid "<li>Monday - Friday from 16:30 to 19:30</li> <li>Saturdays from 11:00 to 14:00</li>"
 msgstr ""
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:35
+#: accounts/templates/accounts/email/create_account_reminder.body.html:34
 #, python-format
 msgid "You can find our shop at %(coop_street)s, %(coop_place)s."
 msgstr ""
 
-#: accounts/templates/accounts/email/create_account_reminder.body.html:41
-#: coop/templates/coop/email/co_purchaser_updated.body.html:26
+#: accounts/templates/accounts/email/create_account_reminder.body.html:39
+#: coop/templates/coop/email/co_purchaser_updated.body.html:23
 #: coop/templates/coop/email/membership_confirmation.active.body.html:212
 #: coop/templates/coop/email/tapir_account_created.body.html:58
 #: shifts/templates/shifts/email/shift_cancelled.body.html:22
@@ -1118,7 +1118,7 @@ msgstr "Diese Mail wird automatisch jeden Sonntag verschickt. Kontaktiere das Ta
 msgid "Accounting recap"
 msgstr "Übersicht Buchhaltung"
 
-#: coop/templates/coop/email/co_purchaser_updated.body.html:8
+#: coop/templates/coop/email/co_purchaser_updated.body.html:7
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -1145,7 +1145,7 @@ msgstr ""
 "        </p>\n"
 "    "
 
-#: coop/templates/coop/email/co_purchaser_updated.body.html:19
+#: coop/templates/coop/email/co_purchaser_updated.body.html:17
 #, fuzzy, python-format
 #| msgid ""
 #| "\n"
@@ -3441,18 +3441,26 @@ msgid "This will cancel the entire shift for that day. It will not affect other 
 msgstr "Dies sagt alle Schichten des ganzen Tages ab. Es hat keinen Effekt auf andere Schichten derselben ABCD-Schicht."
 
 #: shifts/templates/shifts/cancel_shift.html:22
-msgid ""
-"\n"
-"                            Cancelling a shift is used for example for holidays. It has the following consequences :\n"
-"                            <ul>\n"
-"                                <li>It is not possible to register to the shift anymore.</li>\n"
-"                                <li>Members who are registered from their ABCD shift get a shift point.</li>\n"
-"                                <li>Members who registered just to this shift don't get a point.</li>\n"
-"                            </ul>\n"
-"                        "
+msgid "Cancelling a shift is used for example for holidays. It has the following consequences:"
 msgstr ""
 
-#: shifts/templates/shifts/cancel_shift.html:38
+#: shifts/templates/shifts/cancel_shift.html:24
+#, fuzzy
+#| msgid "This shift has been deleted. It is not possible to register to it."
+msgid "It is not possible to register to the shift anymore."
+msgstr "Diese Schicht wurde gelöscht. Es ist nicht möglich sich für diese zu registrieren."
+
+#: shifts/templates/shifts/cancel_shift.html:25
+#, fuzzy
+#| msgid "I am aware that the member will be unregistered from their ABCD shift"
+msgid "Members who are registered from their ABCD shift get a shift point."
+msgstr "Ich bin mir bewusst, dass das Mitglied von der ABCD-Schicht abgemeldet wird."
+
+#: shifts/templates/shifts/cancel_shift.html:26
+msgid "Members who registered just to this shift don't get a point."
+msgstr ""
+
+#: shifts/templates/shifts/cancel_shift.html:36
 #: shifts/templates/shifts/shift_day_cancel.html:41
 msgid "Confirm cancellation"
 msgstr "Absage bestätigen"
