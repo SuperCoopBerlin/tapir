@@ -18,16 +18,16 @@ repos:
       - id: debug-statements
   # Using this mirror lets us use mypyc-compiled black, which is about 2x faster
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.5
+    rev: v1.54.8
     hooks:
       - id: djlint-reformat-django
       - id: djlint-django
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: [ --fix, "--select=F401,F841,I001,UP,T201" ]
