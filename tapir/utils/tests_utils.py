@@ -169,37 +169,58 @@ class TapirFactoryTestBase(TestCase):
         factory.random.reseed_random(self.__class__.__name__)
         self.client = Client()
 
-    def login_as_user(self, user: TapirUser):
-        success = self.client.login(username=user.username, password=user.username)
+    def login_as_user(self, user: TapirUser) -> None:
+        success = self.client.login(
+            username=user.username,
+            password=user.username,
+        )
         self.assertTrue(success, f"User {user.username} should be able to log in.")
 
-    def login_as_vorstand(self) -> TapirUser:
-        user = TapirUserFactory.create(is_in_vorstand=True)
+    def login_as_vorstand(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_in_vorstand=True,
+        )
         self.login_as_user(user)
         return user
 
-    def login_as_member_office_user(self, **kwargs) -> TapirUser:
-        user = TapirUserFactory.create(is_in_member_office=True, **kwargs)
+    def login_as_member_office_user(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_in_member_office=True,
+        )
         self.login_as_user(user)
         return user
 
-    def login_as_normal_user(self, **kwargs) -> TapirUser:
-        user = TapirUserFactory.create(is_in_member_office=False, **kwargs)
+    def login_as_normal_user(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_in_member_office=False,
+        )
         self.login_as_user(user)
         return user
 
-    def login_as_shift_manager(self) -> TapirUser:
-        user = TapirUserFactory.create(is_shift_manager=True)
+    def login_as_shift_manager(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_shift_manager=True,
+        )
         self.login_as_user(user)
         return user
 
-    def login_as_accounting_team(self) -> TapirUser:
-        user = TapirUserFactory.create(is_in_accounting_team=True)
+    def login_as_accounting_team(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_in_accounting_team=True,
+        )
         self.login_as_user(user)
         return user
 
-    def login_as_employee(self) -> TapirUser:
-        user = TapirUserFactory.create(is_employee=True)
+    def login_as_employee(self, **user_kwargs) -> TapirUser:
+        user = TapirUserFactory.create(
+            **user_kwargs,
+            is_employee=True,
+        )
         self.login_as_user(user)
         return user
 
