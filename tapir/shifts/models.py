@@ -1425,7 +1425,8 @@ class ShiftExemption(DurationModelMixin, models.Model):
                     slot__shift__start_time__gte=start_time,
                 )
             )
-        return attendances
+        # The default ordering on a related field is not supported on union querysets.
+        return attendances.order_by()
 
     @staticmethod
     def must_unregister_from_abcd_shift(

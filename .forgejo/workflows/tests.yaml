@@ -7,7 +7,7 @@ jobs:
     runs-on: codeberg-medium-lazy
     services:
       db:
-        image: postgres:14
+        image: postgres:16-alpine
         env:
           POSTGRES_DB: tapir
           POSTGRES_PASSWORD: tapir

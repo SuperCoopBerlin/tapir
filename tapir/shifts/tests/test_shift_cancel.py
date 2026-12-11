@@ -94,7 +94,7 @@ class TestShiftCancel(PermissionTestMixin, TapirFactoryTestBase, TapirEmailTestM
     )
     def test_CancelShiftView_apply_SMTPError(self, mock_send: Mock):
 
-        self.login_as_member_office_user()
+        self.login_as_member_office_user(preferred_language="en")
         shift = ShiftFactory.create()
         tapir_user = TapirUserFactory.create()
 
