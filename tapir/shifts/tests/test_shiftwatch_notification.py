@@ -122,7 +122,9 @@ class ShiftWatchCommandTests(TapirFactoryTestBase, TapirEmailTestMixin):
 
     def test_handle_initialWatchUnderstaffedShift_noInitialMailIsSent(self):
         # No initial message should be sent, even if the shift is understaffed
-        user = TapirUserFactory.create(email=self.USER_EMAIL_ADDRESS)
+        user = TapirUserFactory.create(
+            email=self.USER_EMAIL_ADDRESS, preferred_language="en"
+        )
 
         shift_understaffed, slots = create_shift_with_attendance(
             self.NUM_REQUIRED_ATTENDANCE - 1

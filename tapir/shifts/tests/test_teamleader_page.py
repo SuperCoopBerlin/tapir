@@ -2,6 +2,7 @@ import datetime
 
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from rest_framework import status
 
 from tapir.settings import PERMISSION_TEAMLEADERPAGE_VIEW, PERMISSION_WELCOMEDESK_VIEW
@@ -91,7 +92,7 @@ class TestTeamleaderPage(TapirFactoryTestBase):
         self.assertEqual(updated_on, response.context_data["updated_on"])
 
     def test_get_noLiveContent_hasPlaceholderContextData(self):
-        user = self.login_as_vorstand()
+        user = self.login_as_vorstand(preferred_language="en")
         TeamleaderPageContent.objects.create(
             content="DRAFT_CONTENT",
             updated_by=user,
@@ -104,7 +105,7 @@ class TestTeamleaderPage(TapirFactoryTestBase):
             response=response, expected_status_code=status.HTTP_200_OK
         )
         self.assertEqual(
-            "No content published yet", response.context_data["page_content"]
+            _("No content published yet"), response.context_data["page_content"]
         )
 
     def test_get_teamleaderDuringActiveShift_keepsTeamleaderAccess(self):

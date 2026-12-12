@@ -496,7 +496,7 @@ class DraftUser(models.Model):
     )
     registration_origin = models.CharField(
         _("Registration origin"),
-        choices=RegistrationOriginChoices.choices,
+        choices=RegistrationOriginChoices,
         max_length=40,
         default=RegistrationOriginChoices.PAPER,
     )

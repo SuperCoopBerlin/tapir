@@ -19,14 +19,12 @@
                         {% endblocktranslate %}
                     </p>
                     <p>
-                        {% blocktranslate %}
-                            Cancelling a shift is used for example for holidays. It has the following consequences :
-                            <ul>
-                                <li>It is not possible to register to the shift anymore.</li>
-                                <li>Members who are registered from their ABCD shift get a shift point.</li>
-                                <li>Members who registered just to this shift don't get a point.</li>
-                            </ul>
-                        {% endblocktranslate %}
+                        {% translate "Cancelling a shift is used for example for holidays. It has the following consequences:" %}
+                        <ul>
+                            <li>{% translate "It is not possible to register to the shift anymore." %}</li>
+                            <li>{% translate "Members who are registered from their ABCD shift get a shift point." %}</li>
+                            <li>{% translate "Members who registered just to this shift don't get a point." %}</li>
+                        </ul>
                     </p>
                 </div>
                 <form method="post">

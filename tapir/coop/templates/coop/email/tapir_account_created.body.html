@@ -3,13 +3,16 @@
 {% load utils %}
 {% block body %}
     {% include "core/includes/greeting.html" %}
-    {% blocktranslate %}
-        <p>we just created an account for you in our SuperCoop member system. Here you can view your upcoming shifts,
+    <p>
+        {% blocktranslate with url_member_manual=url_member_manual trimmed %}
+            we just created an account for you in our SuperCoop member system. Here you can view your upcoming shifts,
             book an additional shift if you'd like or mark your shift as “looking for a stand-in” (for example when you
-            go on vacation). <br />
-            Please see the <a href="https://wiki.supercoop.de/wiki/Member_Manual">Member Manual</a> section III for more
-            information on the Stand-in System.</p>
-    {% endblocktranslate %}
+            go on vacation).
+            <br />
+            Please see the <a href="{{ url_member_manual }}">Member Manual</a> section III for more
+            information on the Stand-in System.
+        {% endblocktranslate %}
+    </p>
     <p>
         {% if tapir_user.shift_user_data.attendance_mode == "regular" %}
             {% if tapir_user.shift_attendance_templates.first %}
@@ -19,29 +22,39 @@
                 {% endblocktranslate %}
             {% endif %}
         {% else %}
-            {% blocktranslate trimmed %}
+            {% blocktranslate with url_member_manual=url_member_manual trimmed %}
                 Flying members: Please keep in mind that you must have at least one shift “banked” for each shift cycle.
                 For more information please see the
-                <a href="https://wiki.supercoop.de/wiki/Member_Manual">Member Manual</a> .
+                <a href="{{ url_member_manual }}">Member Manual</a> .
             {% endblocktranslate %}
         {% endif %}
     </p>
     {% url "password_reset_confirm" uidb64=uid token=token as password_reset_confirm_url %}
     {% url "password_reset" as password_reset_request_url %}
     <p>
-        {% blocktranslate with username=tapir_user.username %}
-            <p>Your username is *{{ username }}* . In order to login to your account, you first have to set a password :
-                <a href="{{ site_url }}{{ password_reset_confirm_url }}">Click here to set your password</a></p>
-            <p>This link is only valid for a few weeks. Should it expire, you can get a new one here : <a href="{{ site_url }}{{ password_reset_request_url }}">Click here to get a new link</a></p>
-            <p>You can also login to the SuperCoop wiki with that account.</p>
-            <p>Alternatively, as for any other question, you can always contact the <a href="https://wiki.supercoop.de/wiki/Mitgliederb%C3%BCro_-_Member_Office">Member Office</a></p>
-        {% endblocktranslate %}
+        <p>
+            {% blocktranslate with username=tapir_user.username trimmed %}
+                Your username is *{{ username }}* . In order to login to your account, you first have to set a password :
+                <a href="{{ site_url }}{{ password_reset_confirm_url }}">Click here to set your password</a>
+            {% endblocktranslate %}
+        </p>
+        <p>
+            {% blocktranslate trimmed %}
+                This link is only valid for a few weeks. Should it expire, you can get a new one here : <a href="{{ site_url }}{{ password_reset_request_url }}">Click here to get a new link</a>
+            {% endblocktranslate %}
+        </p>
+        <p>
+            {% blocktranslate trimmed %}
+                You can also login to the SuperCoop wiki with that account.
+            {% endblocktranslate %}
+        </p>
+        <p>
+            {% blocktranslate with mail_address_member_office=EMAIL_ADDRESS_MEMBER_OFFICE trimmed %}
+                Alternatively, as for any other question, you can always contact the Member Office by email <a href="mailto:{{ mail_address_member_office }}">({{ mail_address_member_office }})</a>
+            {% endblocktranslate %}
+        </p>
     </p>
     <p>
-        {% blocktranslate trimmed %}
-            Cooperative regards,
-            <br />
-            Your SuperCoop Berlin Member Office team.
-        {% endblocktranslate %}
+        {% blocktranslate %}Cooperative Greetings,<br />The Membership Office{% endblocktranslate %}
     </p>
 {% endblock body %}
