@@ -67,13 +67,13 @@ from tapir.coop.models import (
     ExtraSharesForAccountingRecap,
     MemberStatus,
     ShareOwner,
+    ShareownerAnonymizedLogEntry,
     ShareOwnership,
     UpdateShareOwnerLogEntry,
     UpdateShareOwnershipLogEntry,
 )
 from tapir.coop.services.anonymization import (
     AnonymizationService,
-    ShareownerDeletedLogEntry,
 )
 from tapir.coop.services.investing_status_service import InvestingStatusService
 from tapir.coop.services.membership_pause_service import MembershipPauseService
@@ -1161,7 +1161,7 @@ class AnonymizeView(PermissionRequiredMixin, View):
             messages.info(request, _("Already anonymised"))
         elif request.POST.get("confirm") == "yes":
             AnonymizationService(share_owner).anonymize()
-            ShareownerDeletedLogEntry().populate(
+            ShareownerAnonymizedLogEntry().populate(
                 actor=self.request.user, share_owner=share_owner
             ).save()
             messages.success(request, _("The personal data has been deleted."))

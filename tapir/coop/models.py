@@ -892,3 +892,11 @@ class MembershipResignationDeleteLogEntry(ModelLogEntry):
         return super().populate_base(
             actor=actor, share_owner=model.share_owner, model=model
         )
+
+
+class ShareownerAnonymizedLogEntry(LogEntry):
+    template_name = "coop/log/shareowner_anonymized_log_entry.html"
+
+    def populate(self, actor: TapirUser, share_owner):
+        self.date_of_anonymization = timezone.localdate()
+        return super().populate_base(actor=actor, share_owner=share_owner)
