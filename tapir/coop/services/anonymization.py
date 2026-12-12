@@ -13,21 +13,6 @@ from tapir.utils.shortcuts import get_admin_ldap_connection
 logger = logging.getLogger(__name__)
 
 
-class AnonymizationService:
-
-    def __init__(self, person: TapirUser | ShareOwner):
-        self.person = person.get_info()
-
-    def anonymize(self):
-        if self.person.is_anonymized:
-            return
-
-        if isinstance(self.person, ShareOwner):
-            ShareOwnerAnonymizationService(self.person).anonymize()
-        elif isinstance(self.person, TapirUser):
-            UserAnonymizationService(self.person).anonymize()
-
-
 PERSONAL_FIELDS = {
     "first_name": "",
     "last_name": "",
@@ -42,6 +27,21 @@ PERSONAL_FIELDS = {
     "city": "",
     "country": "",
 }
+
+
+class AnonymizationService:
+
+    def __init__(self, person: TapirUser | ShareOwner):
+        self.person = person.get_info()
+
+    def anonymize(self):
+        if self.person.is_anonymized:
+            return
+
+        if isinstance(self.person, ShareOwner):
+            ShareOwnerAnonymizationService(self.person).anonymize()
+        elif isinstance(self.person, TapirUser):
+            UserAnonymizationService(self.person).anonymize()
 
 
 class BaseAnonymizationService:
