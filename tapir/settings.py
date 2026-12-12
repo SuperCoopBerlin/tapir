@@ -431,7 +431,7 @@ DJANGO_VITE = {
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 if DEBUG:
-    LOG_LEVEL = env.str("LOG_LEVEL", default="DEBUG")
+    LOG_LEVEL = env.str("LOG_LEVEL", default="INFO")
     LOGGING = {
         "version": 1,
         "disable_existing_loggers": False,

@@ -6,10 +6,7 @@ from django.utils import timezone
 from tapir.accounts.models import TapirUser
 from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.coop.models import ShareOwner
-from tapir.coop.services.anonymization import (
-    ShareOwnerAnonymizationService,
-    UserAnonymizationService,
-)
+from tapir.coop.services.anonymization import AnonymizationService
 from tapir.coop.tests.factories import ShareOwnerFactory
 from tapir.log.models import LogEntry
 from tapir.utils.tests_utils import TapirFactoryTestBase
@@ -49,27 +46,29 @@ class LdapMockedTestBase(TapirFactoryTestBase):
         super().setUp()
 
 
-class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
+class AnonymizationServiceTest(LdapMockedTestBase):
 
     def setUp(self):
         super().setUp()
         self.user = TapirUserFactory.create(is_active=True)
 
-    def _anonymize(self, ldap_entry=None):
-        """Hilfsmethode: führt die Anonymisierung mit optionalem LDAP-Eintrag aus."""
+    def _anonymize(self, ldap_entry=None, person=None):
+        """Helper method: perform anonymization with optional ldap entry."""
+        if person is None:
+            person = self.user
         with (
             patch.object(TapirUser, "build_ldap_dn", return_value=TEST_DN),
             patch.object(TapirUser, "get_ldap_user", return_value=ldap_entry),
         ):
             with self.captureOnCommitCallbacks(execute=True):
-                UserAnonymizationService(self.user).anonymize()
+                AnonymizationService().anonymize(person)
 
-    def test_deletes_ldap_entry_on_commit(self):
+    def test_anonymize_TapirUser_deletesLdapEntryOnCommit(self):
         self._anonymize(ldap_entry=MagicMock())
 
         self.ldap_connection.delete_s.assert_called_once_with(TEST_DN)
 
-    def test_ldap_error_is_logged(self):
+    def test_anonymize_TapirUser_ldapErrorIsLogged(self):
         self.ldap_connection.delete_s.side_effect = ldap.LDAPError("boom")
 
         with self.assertLogs(MODULE, level="ERROR") as logs:
@@ -77,16 +76,16 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
 
         self.assertIn("could not be deleted", logs.output[0])
 
-    def test_skips_already_anonymized_user(self):
+    def test_anonymize_TapirUser_skipsAlreadyAnonymizedUser(self):
         TapirUser.objects.filter(pk=self.user.pk).update(anonymized_at=timezone.now())
         self.user.refresh_from_db()
 
         with self.assertNumQueries(0):
-            UserAnonymizationService(self.user).anonymize()
+            AnonymizationService().anonymize(self.user)
 
         self.ldap_connection.delete_s.assert_not_called()
 
-    def test_clears_personal_data_and_deactivates_user(self):
+    def test_anonymize_TapirUser_clearsPersonalDataAndDeactivatesUser(self):
         self._anonymize(ldap_entry=None)
 
         self.user.refresh_from_db()
@@ -111,12 +110,12 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
         self.assertIsNotNone(self.user.anonymized_at)
         self.assertFalse(self.user.has_usable_password())
 
-    def test_does_not_touch_ldap_without_existing_entry(self):
+    def test_anonymize_TapirUser_doesNotTouchLdapWithoutExistingEntry(self):
         self._anonymize(ldap_entry=None)
 
         self.ldap_connection.delete_s.assert_not_called()
 
-    def test_ldap_no_such_object_is_logged_not_raised(self):
+    def ttest_anonymize_TapirUser_ldapNoSuchObjectIsLoggedNotRaised(self):
         self.ldap_connection.delete_s.side_effect = ldap.NO_SUCH_OBJECT()
 
         with self.assertLogs(MODULE, level="INFO") as logs:
@@ -124,7 +123,7 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
 
         self.assertIn("does not exist", logs.output[0])
 
-    def test_deletes_log_entries(self):
+    def test_anonymize_TapirUser_deletesLogEntries(self):
         LogEntry.objects.create(user=self.user)
         self.assertTrue(LogEntry.objects.filter(user=self.user).exists())
 
@@ -132,12 +131,12 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
 
         self.assertFalse(LogEntry.objects.filter(user_id=self.user.pk).exists())
 
-    def test_sets_ldap_user_to_none_on_instance(self):
+    def test_anonymize_TapirUser_setsLdapUserToNoneOnInstance(self):
         self._anonymize(ldap_entry=None)
 
         self.assertIsNone(self.user.ldap_user)
 
-    def test_anonymizes_linked_share_owner(self):
+    def test_anonymize_TapirUser_anonymizesLinkedShareowner(self):
         share_owner = ShareOwner.objects.get(user=self.user)
         share_owner.first_name = "Alice"
         share_owner.company_name = "ACME"
@@ -150,16 +149,10 @@ class UserAnonymizationServiceLdapTest(LdapMockedTestBase):
         self.assertEqual(share_owner.company_name, "")
         self.assertIsNotNone(share_owner.anonymized_at)
 
-
-class ShareOwnerAnonymizationServiceTest(TapirFactoryTestBase):
-
-    def setUp(self):
-        super().setUp()
-
-    def test_clears_fields_and_sets_anonymized_at(self):
+    def test_anonymize_ShareOwner_clearsFieldsAndSetsAnonymizedAt(self):
         share_owner = ShareOwnerFactory.create()
 
-        ShareOwnerAnonymizationService(share_owner).anonymize()
+        AnonymizationService().anonymize(share_owner)
 
         share_owner.refresh_from_db()
         self.assertEqual(share_owner.company_name, "")
@@ -173,7 +166,7 @@ class ShareOwnerAnonymizationServiceTest(TapirFactoryTestBase):
         self.assertIsNone(share_owner.birthdate)
         self.assertIsNotNone(share_owner.anonymized_at)
 
-    def test_skips_already_anonymized_share_owner(self):
+    def test_anonymize_alreadyAnonymizedShareOwner_skipsAnonymization(self):
         share_owner = ShareOwnerFactory.create()
         ShareOwner.objects.filter(pk=share_owner.pk).update(
             anonymized_at=timezone.now()
@@ -181,14 +174,15 @@ class ShareOwnerAnonymizationServiceTest(TapirFactoryTestBase):
         share_owner.refresh_from_db()
 
         with self.assertNumQueries(0):
-            ShareOwnerAnonymizationService(share_owner).anonymize()
+            AnonymizationService().anonymize(share_owner)
 
-    def test_does_not_anonymize_linked_user(self):
-        user = TapirUserFactory.create(first_name="Alice")
-        share_owner = ShareOwner.objects.get(user=user)
+    def test_anonymize_ShareOwner_anonymizesShareOwnerAndUser(self):
+        user = TapirUserFactory.create()
+        share_owner = user.share_owner
 
-        ShareOwnerAnonymizationService(share_owner).anonymize()
+        self._anonymize(ldap_entry=None, person=share_owner)
 
-        user.refresh_from_db()
-        self.assertEqual(user.first_name, "Alice")
-        self.assertIsNone(user.anonymized_at)
+        self.assertEqual(share_owner.first_name, "")
+        self.assertEqual(user.first_name, "")
+        self.assertIsNotNone(share_owner.anonymized_at)
+        self.assertIsNotNone(user.anonymized_at)

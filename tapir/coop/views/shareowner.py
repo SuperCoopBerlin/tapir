@@ -1160,7 +1160,7 @@ class AnonymizeView(PermissionRequiredMixin, View):
         if share_owner.is_anonymized:
             messages.info(request, _("Already anonymised"))
         elif request.POST.get("confirm") == "yes":
-            AnonymizationService(share_owner).anonymize()
+            AnonymizationService().anonymize(share_owner)
             ShareownerAnonymizedLogEntry().populate(
                 actor=self.request.user, share_owner=share_owner
             ).save()
