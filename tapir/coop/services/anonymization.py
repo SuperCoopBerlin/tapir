@@ -56,7 +56,6 @@ class BaseAnonymizationService:
     def get_update_fields(self) -> dict:
         return {**self.CLEARED_FIELDS, "anonymized_at": timezone.now()}
 
-    # Hooks für Unterklassen
     def before_anonymize(self):
         pass
 
@@ -108,7 +107,7 @@ class UserAnonymizationService(BaseAnonymizationService):
 
     def before_anonymize(self):
         user = self.instance
-        # DN und LDAP-Status müssen vor dem Umbenennen (username) ermittelt werden
+        # DN and LDAP Status has to be fetched before renaming
         self._old_dn = user.build_ldap_dn()
         ldap_user = user.get_ldap_user()
 
