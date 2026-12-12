@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:42+0100\n"
+"POT-Creation-Date: 2026-12-12 10:00+0100\n"
 "PO-Revision-Date: 2026-12-12 08:51+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
-"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
-"de/>\n"
+"Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -155,36 +154,21 @@ msgstr "Speichern"
 
 #: accounts/templates/accounts/email/create_account_reminder.body.html:7
 msgid "We've noticed that you've been a SuperCoop member for a month/week but haven't set up a Tapir account to sign up for your first shift."
-msgstr ""
-"wir haben festgestellt, dass du bereits seit einem Monat/einer Woche "
-"Mitglied bei SuperCoop bist, aber noch kein Tapir Konto eingerichtet hast, "
-"um dich für deine erste Schicht anzumelden."
+msgstr "wir haben festgestellt, dass du bereits seit einem Monat/einer Woche Mitglied bei SuperCoop bist, aber noch kein Tapir Konto eingerichtet hast, um dich für deine erste Schicht anzumelden."
 
 #: accounts/templates/accounts/email/create_account_reminder.body.html:13
 #, python-format
 msgid "As a reminder, to sign up for your first shift (or indicate that you are eligible for an <a href=\"%(url_member_manual)s\">exemption</a>), please visit the Member Office in our shop. There, an account will be set up for you on Tapir, our online shift management system, and you will be guided through the steps to select your shift and working group."
-msgstr ""
-"Zur Erinnerung: Um dich für deine erste Schicht anzumelden (oder anzugeben, "
-"dass du für eine <a href=\"%(url_member_manual)s\">Ausnahmeregelung</a> in "
-"Frage kommst), besuche bitte das Mitgliederbüro in unserem Laden. Dort wird "
-"ein Konto für dich auf Tapir, unserem Online-Schichtverwaltungssystem, "
-"eingerichtet und du wirst durch die Schritte zur Auswahl deiner Schicht und "
-"Arbeitsgruppe geführt."
+msgstr "Zur Erinnerung: Um dich für deine erste Schicht anzumelden (oder anzugeben, dass du für eine <a href=\"%(url_member_manual)s\">Ausnahmeregelung</a> in Frage kommst), besuche bitte das Mitgliederbüro in unserem Laden. Dort wird ein Konto für dich auf Tapir, unserem Online-Schichtverwaltungssystem, eingerichtet und du wirst durch die Schritte zur Auswahl deiner Schicht und Arbeitsgruppe geführt."
 
 #: accounts/templates/accounts/email/create_account_reminder.body.html:22
 #, python-format
 msgid "For general questions about your membership, please contact the Member Office by email <a href=\"mailto:%(mail_address_member_office)s\">(%(mail_address_member_office)s)</a> or feel free to drop by and meet other SuperCoopies in person! Opening hours are:"
-msgstr ""
-"Bei allgemeinen Fragen zu deiner Mitgliedschaft wende dich bitte an das "
-"Mitgliederbüro per E-Mail <a href=\"mailto:%(mail_address_member_office)s\">"
-"(%(mail_address_member_office)s)</a> oder komme gerne vorbei und lerne "
-"andere SuperCoopies persönlich kennen! Die Öffnungszeiten sind:"
+msgstr "Bei allgemeinen Fragen zu deiner Mitgliedschaft wende dich bitte an das Mitgliederbüro per E-Mail <a href=\"mailto:%(mail_address_member_office)s\">(%(mail_address_member_office)s)</a> oder komme gerne vorbei und lerne andere SuperCoopies persönlich kennen! Die Öffnungszeiten sind:"
 
 #: accounts/templates/accounts/email/create_account_reminder.body.html:27
 msgid "<li>Monday - Friday from 16:30 to 19:30</li> <li>Saturdays from 11:00 to 14:00</li>"
-msgstr ""
-"<li>Montag bis Freitag von 16:30 Uhr bis 19:30 Uhr</li> <li>Samstag von 11 "
-"Uhr bis 14 Uhr</li>"
+msgstr "<li>Montag bis Freitag von 16:30 Uhr bis 19:30 Uhr</li> <li>Samstag von 11 Uhr bis 14 Uhr</li>"
 
 #: accounts/templates/accounts/email/create_account_reminder.body.html:34
 #, python-format
@@ -195,6 +179,8 @@ msgstr "Unseren Laden findest du in der %(coop_street)s, %(coop_place)s."
 #: coop/templates/coop/email/co_purchaser_updated.body.html:23
 #: coop/templates/coop/email/membership_confirmation.active.body.html:212
 #: coop/templates/coop/email/tapir_account_created.body.html:58
+#: shifts/templates/shifts/email/freeze_warning.body.html:36
+#: shifts/templates/shifts/email/member_frozen.body.html:28
 #: shifts/templates/shifts/email/shift_cancelled.body.html:22
 msgid "Cooperative Greetings,<br />The Membership Office"
 msgstr "Kooperative Grüße,<br />Das Mitgliederbüro"
@@ -1110,32 +1096,29 @@ msgid "Accounting recap"
 msgstr "Übersicht Buchhaltung"
 
 #: coop/templates/coop/email/co_purchaser_updated.body.html:7
-msgid ""
-"\n"
-"            This is an automatic e-mail from SuperCoop. We would like to inform you that a co-shopper has just been\n"
-"            added to your Tapir account. From now on the following persons can shop in the store using your membership number:\n"
-"            "
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "            This is an automatic e-mail from SuperCoop. We would like to inform you that a co-shopper has just been\n"
+#| "            added to your Tapir account. From now on the following persons can shop in the store using your membership number:\n"
+#| "            "
+msgid "This is an automatic e-mail from SuperCoop. We would like to inform you that a co-shopper has just been added to your Tapir account. From now on the following persons can shop in the store using your membership number:"
 msgstr ""
 "\n"
-"            dies ist eine automatische E-Mail von SuperCoop. Wir möchten "
-"dich darüber informieren, dass soeben ein*e Miteinkäufer*in zu deinem Tapir-"
-"Konto hinzugefügt wurde. Von nun an können folgende Personen mit deiner "
-"Mitgliedsnummer im Laden einkaufen.\n"
+"            dies ist eine automatische E-Mail von SuperCoop. Wir möchten dich darüber informieren, dass soeben ein*e Miteinkäufer*in zu deinem Tapir-Konto hinzugefügt wurde. Von nun an können folgende Personen mit deiner Mitgliedsnummer im Laden einkaufen.\n"
 "            "
 
 #: coop/templates/coop/email/co_purchaser_updated.body.html:17
-#, python-format
-msgid ""
-"\n"
-"            If this is an error and does not correspond to your request, please send a short\n"
-"            <a href=\"mailto:%(email_address_member_office)s\">email to the Member Office</a> to let us know.\n"
-"            "
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "            If this is an error and does not correspond to your request, please send a short\n"
+#| "            <a href=\"mailto:%(email_address_member_office)s\">email to the Member Office</a> to let us know.\n"
+#| "            "
+msgid "If this is an error and does not correspond to your request, please send a short <a href=\"mailto:%(email_address_member_office)s\">email to the Member Office</a> to let us know."
 msgstr ""
 "\n"
-"            Sollte dies ein Fehler sein und nicht deiner Anfrage "
-"entsprechen, sende bitte eine kurze E-Mail an <a href=\"mailto:%"
-"(email_address_member_office)s\"> das Mitgliederbüro</a>, um uns dies "
-"mitzuteilen.\n"
+"            Sollte dies ein Fehler sein und nicht deiner Anfrage entsprechen, sende bitte eine kurze E-Mail an <a href=\"mailto:%(email_address_member_office)s\"> das Mitgliederbüro</a>, um uns dies mitzuteilen.\n"
 "            "
 
 #: coop/templates/coop/email/extra_shares_bought.body.html:6
@@ -2013,13 +1996,7 @@ msgstr "Wir haben die Bewerbung für eine Mitgliedschaft für %(coop_name)s erha
 #: coop/templates/coop/email/tapir_account_created.body.html:7
 #, python-format
 msgid "we just created an account for you in our SuperCoop member system. Here you can view your upcoming shifts, book an additional shift if you'd like or mark your shift as “looking for a stand-in” (for example when you go on vacation). <br /> Please see the <a href=\"%(url_member_manual)s\">Member Manual</a> section III for more information on the Stand-in System."
-msgstr ""
-"wir haben soeben ein Konto für dich in unserem SuperCoop Mitgliedersystem "
-"erstellt. Hier kannst du deine anstehenden Schichten einsehen, eine "
-"zusätzliche Schicht buchen, wenn du möchtest, oder deine Schicht als „"
-"Vertretung gesucht“ markieren (z.B. wenn du in Urlaub gehst).<br /> Weitere "
-"Informationen zum Vertretungssystem findest du im <a href=\"%"
-"(url_member_manual)s\">Mitgliederhandbuch</a>."
+msgstr "wir haben soeben ein Konto für dich in unserem SuperCoop Mitgliedersystem erstellt. Hier kannst du deine anstehenden Schichten einsehen, eine zusätzliche Schicht buchen, wenn du möchtest, oder deine Schicht als „Vertretung gesucht“ markieren (z.B. wenn du in Urlaub gehst).<br /> Weitere Informationen zum Vertretungssystem findest du im <a href=\"%(url_member_manual)s\">Mitgliederhandbuch</a>."
 
 #: coop/templates/coop/email/tapir_account_created.body.html:19
 #, python-format
@@ -2029,27 +2006,17 @@ msgstr "Deine regelmäßige ABCD-Schicht ist: %(slot_display_name)s. Vor deiner 
 #: coop/templates/coop/email/tapir_account_created.body.html:25
 #, python-format
 msgid "Flying members: Please keep in mind that you must have at least one shift “banked” for each shift cycle. For more information please see the <a href=\"%(url_member_manual)s\">Member Manual</a> ."
-msgstr ""
-"Fliegende Mitglieder: Bitte achtet darauf, zu jedem Zyklus-Ende mindestens "
-"ein Schichtguthaben auf eurem Schichtkonto zu haben. Mehr Infos findet ihr "
-"im <a href=\"%(url_member_manual)s\">Mitgliederhandbuch</a>."
+msgstr "Fliegende Mitglieder: Bitte achtet darauf, zu jedem Zyklus-Ende mindestens ein Schichtguthaben auf eurem Schichtkonto zu haben. Mehr Infos findet ihr im <a href=\"%(url_member_manual)s\">Mitgliederhandbuch</a>."
 
 #: coop/templates/coop/email/tapir_account_created.body.html:36
 #, python-format
 msgid "Your username is *%(username)s* . In order to login to your account, you first have to set a password : <a href=\"%(site_url)s%(password_reset_confirm_url)s\">Click here to set your password</a>"
-msgstr ""
-"Dein Nutzer*innenname ist *%(username)s* . Um dein Konto nutzen zu können, "
-"musst du zuerst ein Passwort festlegen: <a href=\"%(site_url)s%"
-"(password_reset_confirm_url)s\">Klick hier um dein Passwort zu setzen.</a>"
+msgstr "Dein Nutzer*innenname ist *%(username)s* . Um dein Konto nutzen zu können, musst du zuerst ein Passwort festlegen: <a href=\"%(site_url)s%(password_reset_confirm_url)s\">Klick hier um dein Passwort zu setzen.</a>"
 
 #: coop/templates/coop/email/tapir_account_created.body.html:42
 #, python-format
 msgid "This link is only valid for a few weeks. Should it expire, you can get a new one here : <a href=\"%(site_url)s%(password_reset_request_url)s\">Click here to get a new link</a>"
-msgstr ""
-"Dieser Link ist nur einige Wochen gültig. Sollte er abgelaufen sein, kannst "
-"du einen neuen Link anfordern: <a href=\"%(site_url)s%"
-"(password_reset_request_url)s\">Klick hier um einen neuen Link zu bekommen</"
-"a>"
+msgstr "Dieser Link ist nur einige Wochen gültig. Sollte er abgelaufen sein, kannst du einen neuen Link anfordern: <a href=\"%(site_url)s%(password_reset_request_url)s\">Klick hier um einen neuen Link zu bekommen</a>"
 
 #: coop/templates/coop/email/tapir_account_created.body.html:47
 msgid "You can also login to the SuperCoop wiki with that account."
@@ -2058,10 +2025,7 @@ msgstr "Mit diesem Konto kannst du dich auch in unser Wiki einloggen."
 #: coop/templates/coop/email/tapir_account_created.body.html:52
 #, python-format
 msgid "Alternatively, as for any other question, you can always contact the Member Office by email <a href=\"mailto:%(mail_address_member_office)s\">(%(mail_address_member_office)s)</a>"
-msgstr ""
-"Alternativ, und auch bei allen anderen Fragen, kannst du dich jederzeit an "
-"das Mitgliederbüro per E-Mail <a href=\"mailto:%(mail_address_member_office)"
-"s\">(%(mail_address_member_office)s)</a> wenden"
+msgstr "Alternativ, und auch bei allen anderen Fragen, kannst du dich jederzeit an das Mitgliederbüro per E-Mail <a href=\"mailto:%(mail_address_member_office)s\">(%(mail_address_member_office)s)</a> wenden"
 
 #: coop/templates/coop/email/tapir_account_created.subject.html:2
 #, python-format
@@ -3401,9 +3365,7 @@ msgstr "Dies sagt alle Schichten des ganzen Tages ab. Es hat keinen Effekt auf a
 
 #: shifts/templates/shifts/cancel_shift.html:22
 msgid "Cancelling a shift is used for example for holidays. It has the following consequences:"
-msgstr ""
-"Das Absagen einer Schicht wird beispielsweise im Urlaub genutzt. Dies hat "
-"folgende Konsequenzen:"
+msgstr "Das Absagen einer Schicht wird beispielsweise im Urlaub genutzt. Dies hat folgende Konsequenzen:"
 
 #: shifts/templates/shifts/cancel_shift.html:24
 msgid "It is not possible to register to the shift anymore."
@@ -3411,15 +3373,11 @@ msgstr "Es ist nicht mehr möglich, sich für die Schicht anzumelden."
 
 #: shifts/templates/shifts/cancel_shift.html:25
 msgid "Members who are registered from their ABCD shift get a shift point."
-msgstr ""
-"Mitglieder, die sich über ihre ABCD-Schicht angemeldet haben, erhalten einen "
-"Schichtpunkt."
+msgstr "Mitglieder, die sich über ihre ABCD-Schicht angemeldet haben, erhalten einen Schichtpunkt."
 
 #: shifts/templates/shifts/cancel_shift.html:26
 msgid "Members who registered just to this shift don't get a point."
-msgstr ""
-"Mitglieder, die sich nur für diese Schicht angemeldet haben, erhalten keinen "
-"Punkt."
+msgstr "Mitglieder, die sich nur für diese Schicht angemeldet haben, erhalten keinen Punkt."
 
 #: shifts/templates/shifts/cancel_shift.html:36
 #: shifts/templates/shifts/shift_day_cancel.html:41
@@ -3494,7 +3452,40 @@ msgid "Sign up for your next SuperCoop shift"
 msgstr "Melde dich für deine nächste SuperCoop-Schicht an"
 
 #: shifts/templates/shifts/email/freeze_warning.body.html:7
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "\n"
+#| "        <p>\n"
+#| "            This is an automated email from %(coop_name)s. This is to kindly inform you that your shift log has\n"
+#| "            reached %(account_balance)s.\n"
+#| "        </p>\n"
+#| "\n"
+#| "        <p>\n"
+#| "            You now have %(freeze_after_days)s days to register for the outstanding shifts as make-up shifts. These shifts\n"
+#| "            must be within the next %(nb_weeks_in_the_future)s weeks.\n"
+#| "        </p>\n"
+#| "        <p>\n"
+#| "            Please note: If you do not sign up for your make-up shifts within the next %(freeze_after_days)s days,\n"
+#| "            your account will be frozen. This means you will not be able to shop or vote in general meetings. To\n"
+#| "            unfreeze your account, you will need to sign up for your outstanding shifts.\n"
+#| "        </p>\n"
+#| "        <p>\n"
+#| "            If you are an ABCD member and do not complete your make-up shifts, nor your regular shifts, you will be\n"
+#| "            removed from your ABCD shift.\n"
+#| "        </p>\n"
+#| "        <p>\n"
+#| "            So please sign up for your outstanding shifts as soon as possible. For more information on the shift system,\n"
+#| "            please see the <a href=\"%(url_member_manual)s\">Member Manual</a>.\n"
+#| "        </p>\n"
+#| "        <p>\n"
+#| "            Thank you!\n"
+#| "        </p>\n"
+#| "        <p>\n"
+#| "            Cooperative greetings,<br />\n"
+#| "            The member office\n"
+#| "        </p>\n"
+#| "    "
 msgid ""
 "\n"
 "\n"
@@ -3523,11 +3514,7 @@ msgid ""
 "        <p>\n"
 "            Thank you!\n"
 "        </p>\n"
-"        <p>\n"
-"            Cooperative greetings,<br />\n"
-"            The member office\n"
-"        </p>\n"
-"    "
+"        "
 msgstr ""
 "\n"
 "\n"
@@ -3588,32 +3575,7 @@ msgstr "Dein Schichtprotokoll hat %(account_balance)s Schichten erreicht"
 #| "            The Member Office\n"
 #| "        </p>\n"
 #| "    "
-msgid ""
-"\n"
-"        <p>\n"
-"            This is an automated email from %(coop_name)s. This is to kindly inform you that your Tapir account at\n"
-"            SuperCoop has been temporarily frozen. Unfortunately, your shift log has been below %(freeze_threshold)s\n"
-"            shifts for more than %(freeze_after_days)s days.\n"
-"        </p>\n"
-"        <p>\n"
-"            While your account is frozen, you cannot shop or vote in the General Assembly.\n"
-"        </p>\n"
-"        <p>\n"
-"            To unfreeze your account, simply sign up for your outstanding shifts as make-up shifts. Please note that\n"
-"            these shifts must be within the next %(nb_weeks_in_the_future_for_make_up_shifts)s weeks.\n"
-"        </p>\n"
-"        <p>\n"
-"            So please sign up for your outstanding shifts as soon as possible. For more information on the shift system,\n"
-"            please see the <a href=\"%(url_member_manual)s\">Member Manual</a>.\n"
-"        </p>\n"
-"        <p>\n"
-"            Thank you very much!\n"
-"        </p>\n"
-"        <p>\n"
-"            Cooperative greetings,<br />\n"
-"            The Member Office\n"
-"        </p>\n"
-"    "
+msgid "<p> This is an automated email from %(coop_name)s. This is to kindly inform you that your Tapir account at SuperCoop has been temporarily frozen. Unfortunately, your shift log has been below %(freeze_threshold)s shifts for more than %(freeze_after_days)s days. </p> <p> While your account is frozen, you cannot shop or vote in the General Assembly. </p> <p> To unfreeze your account, simply sign up for your outstanding shifts as make-up shifts. Please note that these shifts must be within the next %(nb_weeks_in_the_future_for_make_up_shifts)s weeks. </p> <p> So please sign up for your outstanding shifts as soon as possible. For more information on the shift system, please see the <a href=\"%(url_member_manual)s\">Member Manual</a>. </p> <p> Thank you very much! </p>"
 msgstr ""
 "\n"
 "        <p>\n"
@@ -3690,17 +3652,13 @@ msgstr "Deine Schicht %(shift_name)s wurde abgesagt! Grund: %(reason)s."
 #: shifts/templates/shifts/email/shift_cancelled.body.html:14
 #, fuzzy
 #| msgid "Since this is your ABCD shift, you have been credited one shift point."
-msgid ""
-"Since this is your ABCD shift, you have been credited one shift\n"
-"            point."
+msgid "Since this is your ABCD shift, you have been credited one shift point."
 msgstr "Weil das deine ABCD-Schicht ist, wurde dir ein Schichtpunkt gutgeschrieben."
 
 #: shifts/templates/shifts/email/shift_cancelled.body.html:17
 #, fuzzy
 #| msgid "Since you are a flying member (or you're ABCD but this is not your ABCD shift), you generally won't be credited with a shift point."
-msgid ""
-"Since you are a flying member (or you're ABCD but this is not your ABCD shift), you\n"
-"            generally won't be credited with a shift point."
+msgid "Since you are a flying member (or you're ABCD but this is not your ABCD shift), you generally won't be credited with a shift point."
 msgstr "Da du fliegendes Mitglied bist (oder du normalerweise ABCD-Schichten machst aber dies keine ABCD-Schicht ist), wird dir normalerweise kein Schichtpunkt gutgeschrieben."
 
 #: shifts/templates/shifts/email/shift_cancelled.body.html:20
@@ -5266,13 +5224,7 @@ msgstr "Einkaufsberechtigte Mitglieder"
 #: statistics/templates/statistics/main_statistics.html:54
 #, python-format
 msgid "All working members and all members who have an exemption (such as parental leave, over 70, etc.). Members who are frozen (and have not yet signed up for their make-up shifts) or on break (3 shift cycles or longer away) are not eligible to purchase. Target number of purchasing members for break-even: %(target_count)s."
-msgstr ""
-"Alle mitarbeitenden Mitglieder sowie alle Mitglieder, die eine Befreiung "
-"haben (wie Elternzeit, über 70 Jahre, etc.). Mitglieder, die eingefroren "
-"sind (und sich noch nicht für ihre Nachholschichten angemeldet haben) oder "
-"pausieren (3 Schichtzyklen oder länger nicht da sind) sind nicht "
-"einkaufsberechtigt. Zielanzahl der kaufenden Mitglieder für den Break-even: %"
-"(target_count)s."
+msgstr "Alle mitarbeitenden Mitglieder sowie alle Mitglieder, die eine Befreiung haben (wie Elternzeit, über 70 Jahre, etc.). Mitglieder, die eingefroren sind (und sich noch nicht für ihre Nachholschichten angemeldet haben) oder pausieren (3 Schichtzyklen oder länger nicht da sind) sind nicht einkaufsberechtigt. Zielanzahl der kaufenden Mitglieder für den Break-even: %(target_count)s."
 
 #: statistics/templates/statistics/main_statistics.html:67
 #: statistics/templates/statistics/main_statistics.html:99
