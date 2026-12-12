@@ -26,9 +26,7 @@ class LdapMockedTestBase(TapirFactoryTestBase):
         # When creating the user, the factory calls `set_password`, and this method calls `get_ldap_user()`.
         # Because the mocked LDAP server does not return an entry, `get_ldap_user()` returns `None`,
         # and `ldap_user.connection` fails.
-        set_password_patcher = patch.object(TapirUser, "set_password")
-        set_password_patcher.start()
-        self.addCleanup(set_password_patcher.stop)
+        self.enterContext(patch.object(TapirUser, "set_password"))
 
         self.ldap_connection = MagicMock()
 
@@ -115,7 +113,7 @@ class AnonymizationServiceTest(LdapMockedTestBase):
 
         self.ldap_connection.delete_s.assert_not_called()
 
-    def ttest_anonymize_TapirUser_ldapNoSuchObjectIsLoggedNotRaised(self):
+    def test_anonymize_TapirUser_ldapNoSuchObjectIsLoggedNotRaised(self):
         self.ldap_connection.delete_s.side_effect = ldap.NO_SUCH_OBJECT()
 
         with self.assertLogs(MODULE, level="INFO") as logs:
