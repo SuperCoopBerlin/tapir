@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
 from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.db.models import F, OuterRef, Q, Subquery
@@ -33,7 +34,7 @@ from django_filters import BooleanFilter, CharFilter, ChoiceFilter
 from django_filters.views import FilterView
 from django_tables2 import SingleTableView
 from django_tables2.export import ExportMixin
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied as DRFPermissionDenied
 
 from tapir.accounts.models import TapirUser
 from tapir.coop import config, pdfs
@@ -1046,7 +1047,7 @@ class RequestShareView(LoginRequiredMixin, generic.FormView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         if not FeatureFlag.get_flag_value(feature_flag_buy_shares):
-            raise PermissionDenied("The feature to buy shares is disabled.")
+            raise DRFPermissionDenied("The feature to buy shares is disabled.")
         context["share_owner"] = self.get_share_owner()
         context["COOP_SHARE_PRICE"] = config.COOP_SHARE_PRICE
         return context
@@ -1141,7 +1142,12 @@ class AnonymizeView(PermissionRequiredMixin, View):
         return self.get_object().get_absolute_url()
 
     def get_object(self) -> ShareOwner:
-        return get_object_or_404(ShareOwner, pk=self.kwargs["pk"])
+        share_owner = get_object_or_404(ShareOwner, pk=self.kwargs["pk"])
+        if share_owner.user is not None and share_owner.user == self.request.user:
+            raise DjangoPermissionDenied(
+                _("You cannot anonymize your own share-owner.")
+            )
+        return share_owner
 
     def get(self, request, *args, **kwargs):
         obj = self.get_object()
