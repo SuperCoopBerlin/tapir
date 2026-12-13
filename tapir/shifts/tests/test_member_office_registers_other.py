@@ -1,5 +1,6 @@
 import datetime
 
+import pytest
 from django.urls import reverse
 from django.utils import timezone
 
@@ -27,7 +28,7 @@ from tapir.shifts.tests.utils import (
 from tapir.utils.tests_utils import TapirFactoryTestBase
 
 
-class TestMemberRegistersOther(TapirFactoryTestBase):
+class TestMemberOfficeRegistersOther(TapirFactoryTestBase):
     def test_member_registers_other_flying(self):
         user = TapirUserFactory.create()
         shift = ShiftFactory.create()
@@ -236,4 +237,30 @@ class TestMemberRegistersOther(TapirFactoryTestBase):
         self.assertTrue(
             ShiftAttendance.objects.filter(user=user, slot__shift=shift_3).exists(),
             "There third shift is after the exemption, it should have an attendance.",
+        )
+
+    @pytest.mark.xfail
+    def test_member_cannot_register_same_user_to_two_slots_in_shift(self):
+        user = TapirUserFactory.create()
+        shift = ShiftFactory.create(nb_slots=3)
+        slots = list(ShiftSlot.objects.filter(shift=shift))
+        first_slot, second_slot = slots[0], slots[1]
+
+        self.login_as_member_office_user()
+        self.client.post(
+            reverse("shifts:slot_register", args=[first_slot.id]), {"user": user.id}
+        )
+        self.assertTrue(
+            ShiftAttendance.objects.filter(user=user, slot=first_slot).exists(),
+            "The first registration should have worked.",
+        )
+
+        self.client.post(
+            reverse("shifts:slot_register", args=[second_slot.id]), {"user": user.id}
+        )
+
+        self.assertEqual(
+            ShiftAttendance.objects.filter(user=user, slot__shift=shift).count(),
+            1,
+            "The user must not be registered to a second slot in the same shift.",
         )

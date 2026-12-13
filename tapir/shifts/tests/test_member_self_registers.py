@@ -3,6 +3,7 @@ import datetime
 from django.urls import reverse
 from django.utils import timezone
 
+from tapir.accounts.tests.factories.factories import TapirUserFactory
 from tapir.shifts.models import (
     ShiftAttendance,
     ShiftAttendanceTemplate,
@@ -100,6 +101,21 @@ class TestMemberSelfRegisters(TapirFactoryTestBase):
             response.status_code,
             403,
             "Normal users should not be able to register themselves to a shifts that are in the past.",
+        )
+
+    def test_normal_user_cannot_register_other_user(self):
+        other_user = TapirUserFactory.create()
+        shift = ShiftFactory.create()
+        slot = ShiftSlot.objects.filter(shift=shift).first()
+
+        self.login_as_normal_user()
+        self.client.post(
+            reverse("shifts:slot_register", args=[slot.id]), {"user": other_user.id}
+        )
+
+        self.assertFalse(
+            ShiftAttendance.objects.filter(user=other_user).exists(),
+            "A user without shifts.manage must not register someone else.",
         )
 
     def test_member_self_registers_to_abcd_shift(self):
