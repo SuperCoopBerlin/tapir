@@ -10,7 +10,6 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
 
 jobs:
   prepare-changelog-and-changelog:
