@@ -30,4 +30,4 @@ repos:
     rev: v0.17.7
     hooks:
       - id: ruff-check
-        args: [ --fix, "--select=F401,F841,I001,UP,T201" ]
+        args: [ --fix, "--select=DJ012,F401,F841,I001,UP,T201" ]

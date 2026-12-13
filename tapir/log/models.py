@@ -11,12 +11,6 @@ from tapir.log.util import freeze_for_log
 
 
 class LogEntry(models.Model):
-    class Meta:
-        indexes = [
-            models.Index(fields=["user"]),
-            models.Index(fields=["share_owner"]),
-            models.Index(fields=["created_date"]),
-        ]
 
     created_date = models.DateTimeField(
         auto_now_add=True, verbose_name=_("Creation Date")
@@ -50,13 +44,14 @@ class LogEntry(models.Model):
         ContentType, on_delete=models.PROTECT, related_name="+"
     )
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["user"]),
+            models.Index(fields=["share_owner"]),
+            models.Index(fields=["created_date"]),
+        ]
+
     # Not abstract to be able to query all log entries, see https://stackoverflow.com/questions/3797982/how-to-query-abstract-class-based-objects-in-django
-
-    def clean(self):
-        super().clean()
-        if bool(self.user) == bool(self.share_owner):
-            raise ValidationError("Exactly one of user and share_owner must be set.")
-
     def save(self, *args, **kwargs):
         if not hasattr(self, "log_class_type"):
             # for_concrete_model=False makes this also works for proxy models (that don't add any fields themselves
@@ -66,6 +61,11 @@ class LogEntry(models.Model):
             )
 
         super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        if bool(self.user) == bool(self.share_owner):
+            raise ValidationError("Exactly one of user and share_owner must be set.")
 
     def as_leaf_class(self):
         """

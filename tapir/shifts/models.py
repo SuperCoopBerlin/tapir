@@ -570,6 +570,9 @@ class Shift(models.Model):
 
         return f"{display_name} (#{self.id})"
 
+    def get_absolute_url(self):
+        return reverse("shifts:shift_detail", args=[self.pk])
+
     def get_display_name(self):
         display_name = "{} {} - {}".format(
             self.name,
@@ -580,9 +583,6 @@ class Shift(models.Model):
             display_name = f"{display_name} ({self.shift_template.group.name})"
 
         return display_name
-
-    def get_absolute_url(self):
-        return reverse("shifts:shift_detail", args=[self.pk])
 
     def get_display_url(self):
         display_name = self.get_display_name()
@@ -680,6 +680,9 @@ class ShiftSlot(RequiredCapabilitiesMixin, models.Model):
         blank=True,
         null=False,
     )
+
+    def __str__(self):
+        return f"{self.name}, {self.shift} (#{self.id})"
 
     def get_display_name(self):
         display_name = self.shift.get_display_name()
@@ -811,9 +814,6 @@ class ShiftSlot(RequiredCapabilitiesMixin, models.Model):
         self.warnings = self.slot_template.warnings
         self.save()
 
-    def __str__(self):
-        return f"{self.name}, {self.shift} (#{self.id})"
-
 
 class ShiftAccountEntry(models.Model):
     """ShiftAccountEntry represents and entry to the shift "bank account" of a user.
@@ -840,15 +840,6 @@ class ShiftAccountEntry(models.Model):
 
 
 class ShiftAttendance(models.Model):
-    class Meta:
-        ordering = ["slot__shift__start_time"]
-        indexes = [models.Index(fields=["slot"]), models.Index(fields=["state"])]
-
-    class ShiftAttendanceQuerySet(models.QuerySet):
-        def with_valid_state(self):
-            return self.filter(state__in=ShiftAttendance.VALID_STATES)
-
-    objects = ShiftAttendanceQuerySet.as_manager()
 
     user = models.ForeignKey(
         TapirUser, related_name="shift_attendances", on_delete=models.CASCADE
@@ -901,19 +892,29 @@ class ShiftAttendance(models.Model):
         related_name="shift_attendance",
     )
 
+    class ShiftAttendanceQuerySet(models.QuerySet):
+        def with_valid_state(self):
+            return self.filter(state__in=ShiftAttendance.VALID_STATES)
+
+    objects = ShiftAttendanceQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["slot__shift__start_time"]
+        indexes = [models.Index(fields=["slot"]), models.Index(fields=["state"])]
+
     def __str__(self):
         return f"Member:{self.user} State:{self.get_state_display()} Slot:{self.slot.get_display_name()} (#{self.id})"
+
+    def get_absolute_url(self):
+        return reverse(
+            "shifts:update_shift_attendance_state_with_form", args=[self.pk, self.state]
+        )
 
     def get_state_display(self):
         return SHIFT_ATTENDANCE_STATES[self.state]
 
     def is_valid(self):
         return self.state in ShiftAttendance.VALID_STATES
-
-    def get_absolute_url(self):
-        return reverse(
-            "shifts:update_shift_attendance_state_with_form", args=[self.pk, self.state]
-        )
 
     # helper function for less boilerplate in serialization
     def get_shift(self):
@@ -1223,13 +1224,6 @@ class UpdateExemptionLogEntry(UpdateModelLogEntry):
 
 
 class ShiftCycleEntry(models.Model):
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["shift_user_data", "cycle_start_date"],
-                name="user_date_constraint",
-            )
-        ]
 
     SHIFT_CYCLE_DURATION = 28
 
@@ -1243,6 +1237,14 @@ class ShiftCycleEntry(models.Model):
         on_delete=models.SET_NULL,
         null=True,
     )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["shift_user_data", "cycle_start_date"],
+                name="user_date_constraint",
+            )
+        ]
 
 
 class SolidarityShift(models.Model):
@@ -1310,6 +1312,14 @@ class ShiftWatch(models.Model):
 
     watched_capabilities = models.ManyToManyField(Capability)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "shift"],
+                name="shift_watch_constraint",
+            )
+        ]
+
     def __str__(self):
         staffing_statuses = ", ".join(status for status in self.staffing_status)
         watched_caps = ", ".join(
@@ -1324,14 +1334,6 @@ class ShiftWatch(models.Model):
             staffing_statuses,
             watched_caps,
         )
-
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["user", "shift"],
-                name="shift_watch_constraint",
-            )
-        ]
 
 
 class RecurringShiftWatch(models.Model):

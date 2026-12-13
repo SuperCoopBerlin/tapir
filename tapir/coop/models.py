@@ -38,9 +38,6 @@ class ShareOwner(models.Model):
     represent a person or company that does not have their own account.
     """
 
-    class Meta:
-        indexes = [models.Index(fields=["is_investing"])]
-
     # Only for owners that have a user account
     user = models.OneToOneField(
         TapirUser,
@@ -178,6 +175,17 @@ class ShareOwner(models.Model):
 
     objects = ShareOwnerQuerySet.as_manager()
 
+    class Meta:
+        indexes = [models.Index(fields=["is_investing"])]
+
+    def __str__(self):
+        return self.get_info().get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)
+
+    def get_absolute_url(self):
+        if self.user:
+            return self.user.get_absolute_url()
+        return reverse("coop:shareowner_detail", args=[self.pk])
+
     def blank_info_fields(self):
         """Used after a ShareOwner is linked to a user, which is used as the source for user info instead."""
         self.first_name = ""
@@ -232,11 +240,6 @@ class ShareOwner(models.Model):
 
     def get_info(self):
         return self.user if self.user else self
-
-    def get_absolute_url(self):
-        if self.user:
-            return self.user.get_absolute_url()
-        return reverse("coop:shareowner_detail", args=[self.pk])
 
     def get_oldest_active_share_ownership(self):
         # This is equivalent to:
@@ -337,9 +340,6 @@ class ShareOwner(models.Model):
         return shares_starting_in_the_future.aggregate(Min("start_date"))[
             "start_date__min"
         ]
-
-    def __str__(self):
-        return self.get_info().get_display_name(UserUtils.DISPLAY_NAME_TYPE_FULL)
 
 
 class MemberStatus:
@@ -730,13 +730,14 @@ class ExtraSharesForAccountingRecap(models.Model):
 
 
 class MembershipPause(DurationModelMixin, models.Model):
-    class Meta:
-        indexes = [models.Index(fields=["share_owner"])]
 
     share_owner = models.ForeignKey(
         ShareOwner, on_delete=models.deletion.CASCADE, verbose_name=_("Member")
     )
     description = models.CharField(max_length=1000)
+
+    class Meta:
+        indexes = [models.Index(fields=["share_owner"])]
 
 
 class MembershipPauseCreatedLogEntry(ModelLogEntry):
