@@ -497,8 +497,12 @@ class WatchShiftView(LoginRequiredMixin, TapirFormMixin, CreateView):
         return reverse_lazy("shifts:shift_detail", args=[self.kwargs["shift"]])
 
     def form_valid(self, form):
-        form.instance.shift = Shift.objects.get(id=self.kwargs["shift"])
+        shift = get_object_or_404(Shift, id=self.kwargs["shift"])
+        form.instance.shift = shift
         form.instance.user = self.request.user
+
+        if ShiftWatch.objects.filter(shift=shift, user=self.request.user).exists():
+            return redirect(self.get_success_url())
 
         # set initial status to avoid initial notifications
         status = ShiftWatchCreator.get_initial_staffing_status_for_shift(
