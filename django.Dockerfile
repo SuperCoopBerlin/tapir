@@ -4,10 +4,10 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
-    PIP_DEFAULT_TIMEOUT=100 
+    PIP_DEFAULT_TIMEOUT=100
 ENV POETRY_VIRTUALENVS_IN_PROJECT=true \
     POETRY_VIRTUALENVS_CREATE=true \
-    POETRY_NO_INTERACTION=1 
+    POETRY_NO_INTERACTION=1
 
 
 RUN apt-get update \
@@ -52,7 +52,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 COPY Makefile manage.py ./
 COPY tapir ./tapir
 
-RUN poetry run python manage.py compilemessages
+RUN SECRET_KEY=build-only poetry run python manage.py compilemessages
 
 
 FROM python:3.14-slim AS prod

@@ -37,7 +37,8 @@ If you're interested in using Tapir for your own cooperative, we'd be happy to h
 git clone https://github.com/SuperCoopBerlin/tapir.git
 ```
 
-2. Run `docker compose up -d`. The first time may take a while, following runs will be much shorter
+2. Copy .env.example to .env (`cp .env.example .env`) and replace the value for `SECRET_KEY`. You can generate a suitable key with: `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`
+3. Run `docker compose up -d`. The first time may take a while, following runs will be much shorter
 3. Install migrations and generate test data:
 
 ```bash

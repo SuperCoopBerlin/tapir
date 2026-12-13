@@ -56,6 +56,10 @@ familiar with the technology stack and dependencies we use for Tapir
 
 ## Getting started
 
+1. Copy .env.example to .env (`cp .env.example .env`)
+2. Replace the value for `SECRET_KEY`. Tapir will refuse to start if this is not set. Use any sequence of characters. The more, the better. You don't need to remember this. You can generate a suitable key with: `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`
+
+
 There are many feature requests and ideas for new features in the issue tracker which you can use. If you have own ideas
 on how to improve this app and want to make sure that the pull request will be merged, it is strongly suggested you open
 an issue first to discuss the feature. If you want to claim an issue for yourself, let us know by commenting the issue
@@ -200,7 +204,7 @@ Please check, if applications runs (again).
 
 We use a slightly customized version of the boostrap buttons, typically using those HTML
 classes: `btn tapir-btn btn-[BOOTSTRAP COLOR]`.
-Each button should have an icon, we use material-icons.  
+Each button should have an icon, we use material-icons.
 We use outlined buttons for links that have no consequences (for example, going to an edit page), and filled buttons
 when there are consequences (for example, a save button, or sending an email).
 Use the following template tags :

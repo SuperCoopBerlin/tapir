@@ -16,6 +16,7 @@ from pathlib import Path
 import celery.schedules
 import environ
 import ldap
+from django.core.exceptions import ImproperlyConfigured
 from django_auth_ldap.config import GroupOfNamesType, LDAPSearch
 
 env = environ.Env()
@@ -27,9 +28,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env(
-    "SECRET_KEY", default="fl%20e9dbkh4mosi5$i$!5&+f^ic5=7^92hrchl89x+)k0ctsn"
-)
+SECRET_KEY = env("SECRET_KEY")
+
+if not (SECRET_KEY or "").strip() or SECRET_KEY == "change-me":
+    raise ImproperlyConfigured(
+        "SECRET_KEY is not set or is the default 'change-me' value. "
+        'Generate one with: python3 -c "import secrets; print(secrets.token_urlsafe(64))"',
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env("DEBUG", cast=bool, default=False)
