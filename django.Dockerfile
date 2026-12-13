@@ -83,6 +83,6 @@ COPY --chown=root:root --chmod=755  manage.py ./
 COPY --chown=root:root --chmod=755 dist ./dist
 COPY --chown=root:root --chmod=755 tapir ./tapir
 
-RUN python manage.py compilemessages
+RUN SECRET_KEY=build-only python manage.py compilemessages
 
 USER appuser
