@@ -10,6 +10,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
 
 jobs:
   prepare-changelog-and-changelog:
@@ -95,7 +96,7 @@ jobs:
           target: prod
           tags: ${{ steps.meta.outputs.tags }}
           build-args: |
-            ARG_VERSION=${{ env.VERSION }} 
+            ARG_VERSION=${{ env.VERSION }}
             POETRY_INSTALL_DEV=false
           labels: |
             ${{ steps.meta.outputs.labels }}

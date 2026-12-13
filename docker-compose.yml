@@ -19,7 +19,8 @@ services:
       target: dev
       dockerfile: ./django.Dockerfile
     env_file:
-      - .env
+    - path: .env
+      required: false
     command: bash -c "python manage.py runserver_plus 0.0.0.0:80"
     volumes:
       - ./tapir:/app/tapir
@@ -33,6 +34,7 @@ services:
       VIRTUAL_HOST: localhost
       DEBUG: 1
       DJANGO_VITE_DEBUG: 1
+      SECRET_KEY: ${SECRET_KEY}
     depends_on:
       - openldap
       - db
