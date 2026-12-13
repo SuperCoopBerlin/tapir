@@ -80,6 +80,9 @@ relative_files = true
 DJANGO_SETTINGS_MODULE = "tapir.settings"
 python_files = ["tests.py", "test_*.py", "tests_*.py"]
 testpaths = "tapir"
+markers = [
+    "selenium: Django test tag for selenium tests",
+]
 
 
 [tool.ruff]
