@@ -491,6 +491,12 @@ SUBDIV_FOR_HOLIDAYS_AUTO_CANCEL = env.str(
 
 SESSION_COOKIE_AGE = 86400  # one day
 
+# Mark the session and CSRF cookies as Secure, so browsers only send
+# them over HTTPS. Off by default, as it breaks any access over plain HTTP.
+COOKIE_SECURE = env.bool("TAPIR_COOKIE_SECURE", False)
+SESSION_COOKIE_SECURE = COOKIE_SECURE
+CSRF_COOKIE_SECURE = COOKIE_SECURE
+
 # Duration of years, after which shifts are not relevant enough to be saved
 SHIFT_RETENTION_YEARS = 8
 
