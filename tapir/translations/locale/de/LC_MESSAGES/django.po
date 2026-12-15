@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 19:14+0100\n"
+"POT-Creation-Date: 2026-12-15 19:30+0100\n"
 "PO-Revision-Date: 2026-12-12 15:10+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/de/>\n"
@@ -6004,6 +6004,18 @@ msgstr "%(name)s ist kein Mitglied der Genossenschaft. Vielleicht haben sie dere
 msgid "%(name)s has not attended a welcome session yet. Make sure they plan to do it!"
 msgstr "%(name)s hat an dem Willkommenstreffen noch nicht teilgenommen. Stelle sicher, dass er*sie es entsprechend einplant!"
 
+#, python-brace-format
+#~ msgid "The selected user is missing the required qualification for this shift : {missing_capabilities}"
+#~ msgstr "Ausgewählte Nutzer*in hat nicht die erforderliche Qualifikation für diese Schicht: {missing_capabilities}"
+
+#, python-brace-format
+#~ msgid "{own_name} is already partner of {partner_of_name}, they can't have a partner of their own"
+#~ msgstr "{own_name} ist bereits Partner von {partner_of_name}, sie können nicht Partner von sich selbst sein"
+
+#, python-brace-format
+#~ msgid "The member will be unregistered from the following shifts because they are within the range of the exemption : {attendances_display}"
+#~ msgstr "Das Mitglied wird abgemeldet von der folgende Schichten weil die innerhalb der Befreiung sind : {attendances_display}"
+
 #, fuzzy, python-format
 #~| msgid ""
 #~| "\n"
@@ -6514,18 +6526,6 @@ msgstr "%(name)s hat an dem Willkommenstreffen noch nicht teilgenommen. Stelle s
 
 #~ msgid "Latest changes"
 #~ msgstr "Letzte Änderungen"
-
-#, python-brace-format
-#~ msgid "The selected user is missing the required qualification for this shift : {missing_capabilities}"
-#~ msgstr "Ausgewählte Nutzer*in hat nicht die erforderliche Qualifikation für diese Schicht: {missing_capabilities}"
-
-#, python-brace-format
-#~ msgid "{own_name} is already partner of {partner_of_name}, they can't have a partner of their own"
-#~ msgstr "{own_name} ist bereits Partner von {partner_of_name}, sie können nicht Partner von sich selbst sein"
-
-#, python-brace-format
-#~ msgid "The member will be unregistered from the following shifts because they are within the range of the exemption : {attendances_display}"
-#~ msgstr "Das Mitglied wird abgemeldet von der folgende Schichten weil die innerhalb der Befreiung sind : {attendances_display}"
 
 #~ msgid "Paid Shares"
 #~ msgstr "Anteil(e) bezahlt"
