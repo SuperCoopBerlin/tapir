@@ -22,12 +22,12 @@ repos:
     hooks:
       - id: black
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.8
+    rev: v1.54.17
     hooks:
       - id: djlint-reformat-django
       - id: djlint-django
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [ --fix, "--select=DJ012,F401,F841,I001,UP,T201" ]
