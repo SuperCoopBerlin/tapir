@@ -96,8 +96,6 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           build-args: |
             ARG_VERSION=${{ env.VERSION }}
-            POETRY_INSTALL_DEV=false
-          labels: |
-            ${{ steps.meta.outputs.labels }}
+          labels: ${{ steps.meta.outputs.labels }}
           no-cache: true
           file: django.Dockerfile
