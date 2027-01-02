@@ -147,11 +147,10 @@ secret
 [![Translation status](https://translate.codeberg.org/widget/tapir/tapir/matrix-auto.svg)](https://translate.codeberg.org/widget/tapir/tapir)
 
 https://translate.codeberg.org/widget/tapir/tapir/matrix-auto.svg
-To generate the translation files, first use "makemessages" and specify the language you want to generate:
+To generate the translation files run:
 
 ```sh
-docker compose exec -w /app/tapir web poetry run python ../manage.py makemessages --no-wrap -l de
-docker compose run --rm -w /app web poetry run python manage.py makemessages --no-wrap -l de -d djangojs
+/bin/sh scripts/update_translation_files.sh
 ```
 
 Update tapir/translations/locale/de/LC_MESSAGES/django.po with your translations.
