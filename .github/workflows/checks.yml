@@ -5,6 +5,8 @@ on: push
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SECRET_KEY: "dummy-secret-key-for-ci-checks"
     steps:
       - uses: actions/checkout@v7
         with:
