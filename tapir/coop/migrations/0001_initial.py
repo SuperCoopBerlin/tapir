@@ -84,7 +84,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "country",
-                    tapir.utils.models.CountryField(
+                    models.CharField(
                         blank=True,
                         choices=[
                             ("AD", "Andorra"),

@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "django_vite",
+    "django_countries",
 ]
 
 if ENABLE_SILK_PROFILING:

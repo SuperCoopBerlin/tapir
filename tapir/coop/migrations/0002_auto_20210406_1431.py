@@ -24,7 +24,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="shareowner",
             name="country",
-            field=tapir.utils.models.CountryField(
+            field=models.CharField(
                 blank=True,
                 choices=[
                     ("AD", "Andorra"),

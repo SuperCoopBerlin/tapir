@@ -8,6 +8,7 @@ from django.db.models import Max, Min, PositiveIntegerField, Q, Sum
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django_countries.fields import CountryField
 from phonenumber_field.modelfields import PhoneNumberField
 
 from tapir import utils
@@ -20,7 +21,6 @@ from tapir.core.config import help_text_displayed_name
 from tapir.log.models import LogEntry, ModelLogEntry, UpdateModelLogEntry
 from tapir.utils.expection_utils import TapirException
 from tapir.utils.models import (
-    CountryField,
     DurationModelMixin,
     positive_number_validator,
 )

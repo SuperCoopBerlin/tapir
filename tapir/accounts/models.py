@@ -1,6 +1,10 @@
 import logging
 from typing import TYPE_CHECKING
 
+from django_countries.fields import CountryField
+
+from tapir.utils.models import PREFERRED_LANGUAGES
+
 if TYPE_CHECKING:
     # ignore at runtime to avoid circular import
     from tapir.shifts.models import Capability
@@ -18,7 +22,7 @@ from ldap import modlist
 from ldap.ldapobject import LDAPObject
 from phonenumber_field.modelfields import PhoneNumberField
 
-from tapir import settings, utils
+from tapir import settings
 from tapir.coop.config import get_ids_of_users_registered_to_a_shift_with_capability
 from tapir.core.config import help_text_displayed_name
 from tapir.log.models import UpdateModelLogEntry
@@ -28,7 +32,6 @@ from tapir.settings import (
     REG_PERSON_BASE_DN,
     REG_PERSON_OBJECT_CLASSES,
 )
-from tapir.utils.models import CountryField
 from tapir.utils.shortcuts import get_admin_ldap_connection, get_html_link
 from tapir.utils.user_utils import UserUtils
 
@@ -89,7 +92,7 @@ class TapirUser(AbstractUser):
 
     preferred_language = models.CharField(
         _("Preferred Language"),
-        choices=utils.models.PREFERRED_LANGUAGES,
+        choices=PREFERRED_LANGUAGES,
         default="de",
         max_length=16,
     )
