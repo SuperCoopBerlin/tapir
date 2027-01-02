@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 10:00+0100\n"
-"PO-Revision-Date: 2026-12-12 15:10+0000\n"
+"PO-Revision-Date: 2027-01-02 12:12+0000\n"
 "Last-Translator: crosspolar <crosspolar@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/tapir/tapir/"
 "de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: accounts/custom_ldap_backend.py:11
 msgid "Invalid username or password"
@@ -741,7 +741,7 @@ msgstr "Benutzerinformationen sollten im Tapir-Konto gespeichert werden"
 
 #: coop/models.py:368
 msgid "Not a member"
-msgstr "Kein Mitlied"
+msgstr "Kein Mitglied"
 
 #: coop/models.py:369 coop/templates/coop/draftuser_detail.html:170
 msgid "Investing"
@@ -1991,7 +1991,7 @@ msgstr "Aktualisierte Zahlung:"
 
 #: coop/templates/coop/log/update_membership_pause_log_entry.html:2
 msgid "Updated membership pause:"
-msgstr "Aktualisierte Mitgliedschaftspause"
+msgstr "Aktualisierte Mitgliedschaftspause:"
 
 #: coop/templates/coop/log/update_resignmember_log_entry.html:2
 msgid "Updated resigned membership:"
@@ -2054,7 +2054,14 @@ msgstr "Werde SuperCoop-Mitglied!"
 
 #: coop/templates/coop/member_self_registration_language.html:29
 msgid "As a member of SuperCoop, you can buy regional and healthy food, be part of our active community and have a say in all decisions. The co-op is a vibrant marketplace. You support day-to-day operations (or other working groups) by putting in three hours’ work per month alongside other members in a great atmosphere. In working groups, you can champion the issues that matter to you and play an active role in shaping the future of the co-op."
-msgstr "Du kannst als Mitglied in der SuperCoop regionale und gesunde Lebensmittel einkaufen, bist Teil unserer aktiven Community und hast bei allen Entscheidungen eine Stimme. Die Coop ist ein lebendiger Marktplatz. Du unterstützt das Alltagsgeschäft (oder andere Arbeitsgruppen) mit drei Stunden Arbeit pro Monat mit anderen Mitgliedern in einer tollen Atmosphäre. In AG’s kannst du deine Themen voranbringen und aktiv die Coop weiterentwickeln."
+msgstr ""
+"Du kannst als Mitglied in der SuperCoop regionale und gesunde Lebensmittel "
+"einkaufen, bist Teil unserer aktiven Community und hast bei allen "
+"Entscheidungen eine Stimme. Die Coop ist ein lebendiger Marktplatz. Du "
+"unterstützt das Alltagsgeschäft (oder andere Arbeitsgruppen) mit drei "
+"Stunden Arbeit pro Monat mit anderen Mitgliedern in einer tollen Atmosphäre. "
+"In Arbeitsgemeinschaften kannst du deine Themen voranbringen und aktiv die "
+"Coop weiterentwickeln."
 
 #: coop/templates/coop/membership_pause/membership_pause_list.html:34
 msgid "Create a new pause"
@@ -2096,7 +2103,9 @@ msgstr "Bestätigen Sie die Rücknahme der Kündigung"
 #: coop/templates/coop/membershipresignation_detail.html:28
 #, python-format
 msgid "Are you sure you want to cancel the resignation of %(member_name)s? The person's shares will be reactivated."
-msgstr "BBist du sicher, dass du den Rücktritt von %(member_name)s abbrechen möchtest? Die Anteile der Person werden reaktiviert."
+msgstr ""
+"Bist du sicher, dass du den Rücktritt von %(member_name)s abbrechen "
+"möchtest? Die Anteile der Person werden reaktiviert."
 
 #: coop/templates/coop/membershipresignation_detail.html:61
 #: shifts/models.py:553
@@ -3214,7 +3223,9 @@ msgstr "Die Schicht ist jetzt unterbesetzt."
 
 #: shifts/models.py:1263
 msgid "Shift stable: not understaffed, not fully staffed."
-msgstr "Entwarnung. Die schicht ist nicht länger unterbesetzt, aber es noch Platz übrig"
+msgstr ""
+"Entwarnung. Die Schicht ist nicht länger unterbesetzt, aber es ist noch "
+"Platz übrig"
 
 #: shifts/models.py:1265
 msgid "One new attendance or more registered, but the shift is neither understaffed nor full or almost full."
@@ -4407,7 +4418,7 @@ msgstr "und der ABCD-Woche:"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:44
 msgid "You are observing all shifts based on the ABCD-Week:"
-msgstr "Du beobachtest alle Schichten basierend auf der ABCD-Woche"
+msgstr "Du beobachtest alle Schichten basierend auf der ABCD-Woche:"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:47
 msgid "You are observing all shifts on the weekdays:"
@@ -4415,7 +4426,7 @@ msgstr "Du beobachtest alle Schichten an folgenden Wochentagen:"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:50
 msgid "You are observing all shifts based on the shift templates:"
-msgstr "Du beobachtest alle Schichten basierend auf der ABCD-Schicht"
+msgstr "Du beobachtest alle Schichten basierend auf der ABCD-Schicht:"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:58
 msgid "You are not observing any shifts."
@@ -4423,7 +4434,7 @@ msgstr "Du beobachtest keine Schichten"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:62
 msgid "Observed changes:"
-msgstr "Beobachtete Änderungen"
+msgstr "Beobachtete Änderungen:"
 
 #: shifts/templates/shifts/shiftwatch_overview.html:76
 msgid "Shift Watches"
